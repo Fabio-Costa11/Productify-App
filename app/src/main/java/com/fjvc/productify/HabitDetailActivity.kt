@@ -88,8 +88,10 @@ class HabitDetailActivity : AppCompatActivity() {
 
     private fun updateUi(habit: Habit) {
         supportActionBar?.title = habit.name
-        binding.currentStreakText.text = getString(R.string.habit_streak_days_format, habit.getCurrentStreak())
-        binding.bestStreakText.text = getString(R.string.habit_streak_days_format, habit.getBestStreak())
+        val currentStreak = habit.getCurrentStreak()
+        val bestStreak = habit.getBestStreak()
+        binding.currentStreakText.text = resources.getQuantityString(R.plurals.habit_streak_days, currentStreak, currentStreak)
+        binding.bestStreakText.text = resources.getQuantityString(R.plurals.habit_streak_days, bestStreak, bestStreak)
         highlightCheckInDays(habit)
     }
 

@@ -73,11 +73,14 @@
     <string name="quantitative">Quantitative</string>
     <string name="goal_hint">Goal (e.g., 8)</string>
     <string name="save_habit_button">Save Habit</string>
-    <string name="habit_streak_format">🔥 %d days</string>
+    <string name="habit_streak_format">🔥 %1$s</string>
     <string name="habit_progress_format">%d / %d</string>
     <string name="habit_current_streak">🔥 Current Streak</string>
     <string name="habit_best_streak">🏆 Best Streak</string>
-    <string name="habit_streak_days_format">%d days</string>
+    <plurals name="habit_streak_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     <string name="delete_habit_dialog_title">Delete Habit</string>
     <string name="delete_habit_dialog_message">Are you sure you want to delete the habit \'%1$s\'? This action cannot be undone.</string>
     

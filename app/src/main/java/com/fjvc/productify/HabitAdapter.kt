@@ -67,7 +67,9 @@ class HabitAdapter(
                 binding.decrementButton.setOnClickListener { onDecrementClick(habit) }
             }
             
-            binding.habitStreak.text = context.getString(R.string.habit_streak_format, habit.getCurrentStreak())
+            val streak = habit.getCurrentStreak()
+            val streakDays = context.resources.getQuantityString(R.plurals.habit_streak_days, streak, streak)
+            binding.habitStreak.text = context.getString(R.string.habit_streak_format, streakDays)
             updateWeeklyProgress(habit)
         }
         

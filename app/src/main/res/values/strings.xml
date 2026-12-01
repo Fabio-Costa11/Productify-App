@@ -73,11 +73,14 @@
     <string name="quantitative">Quantitativo</string>
     <string name="goal_hint">Objetivo (ex: 8)</string>
     <string name="save_habit_button">Guardar Hábito</string>
-    <string name="habit_streak_format">🔥 %d dias</string>
+    <string name="habit_streak_format">🔥 %1$s</string>
     <string name="habit_progress_format">%d / %d</string>
     <string name="habit_current_streak">🔥 Sequência Atual</string>
     <string name="habit_best_streak">🏆 Melhor Sequência</string>
-    <string name="habit_streak_days_format">%d dias</string>
+    <plurals name="habit_streak_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
     <string name="delete_habit_dialog_title">Apagar Hábito</string>
     <string name="delete_habit_dialog_message">Tem a certeza de que quer apagar o hábito \'%1$s\'? Esta ação não pode ser desfeita.</string>
     
