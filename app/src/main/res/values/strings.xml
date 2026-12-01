@@ -1,0 +1,127 @@
+<resources>
+    <string name="app_name">Productify</string>
+
+    <!-- Navigation Titles -->
+    <string name="title_tasks">Tarefas</string>
+    <string name="title_habits">Hábitos</string>
+
+    <!-- Toolbar Menu Titles -->
+    <string name="menu_sort">Ordenar</string>
+    <string name="menu_filter">Filtrar</string>
+    <string name="menu_history">Histórico</string>
+    <string name="menu_settings">Definições</string>
+    <string name="menu_edit">Editar</string>
+    <string name="menu_delete">Apagar</string>
+
+    <!-- Sort & Filter Dialogs -->
+    <string name="sort_by_title">Ordenar Por</string>
+    <string name="sort_by_priority">Prioridade</string>
+    <string name="sort_by_due_date">Prazo</string>
+    <string name="sort_by_creation_date">Data de Criação</string>
+    <string name="filter_by_title">Filtrar por Prioridade</string>
+    <string name="filter_all">Todos</string>
+
+    <!-- Toasts & Snackbars -->
+    <string name="toast_habit_check_in_success">Check-in feito!</string>
+    <string name="toast_habit_check_in_failed">Já fez check-in hoje.</string>
+    <string name="toast_error_task_id_not_found">Erro: ID da tarefa não encontrado.</string>
+    <string name="toast_error_habit_id_not_found">Erro: ID do hábito não encontrado.</string>
+
+    <!-- Content Descriptions (for Accessibility) -->
+    <string name="cd_add_task">Adicionar nova tarefa</string>
+    <string name="cd_add_habit">Adicionar novo hábito</string>
+    <string name="cd_add_category">Adicionar nova categoria</string>
+    <string name="cd_delete_category">Apagar categoria</string>
+    <string name="cd_select_category">Selecionar categoria</string>
+    <string name="cd_select_due_date">Selecionar prazo</string>
+    <string name="cd_go_to_focus_mode">Foco</string>
+    <string name="cd_delete_item">Apagar item</string>
+
+    <!-- Task Screens (Add/Edit) -->
+    <string name="add_task_title">Nova Tarefa</string>
+    <string name="edit_task_title">Editar Tarefa</string>
+    <string name="task_name_hint">O que precisa ser feito?</string>
+    <string name="task_empty_error">A tarefa não pode estar vazia</string>
+    <string name="priority_label">🚩 Prioridade</string>
+    <string name="priority_high">Alta</string>
+    <string name="priority_medium">Média</string>
+    <string name="priority_low">Baixa</string>
+    <string name="category_label">🏷️ Categoria</string>
+    <string name="no_category">Sem Categoria</string>
+    <string name="due_date_label">📅 Prazo</string>
+    <string name="no_due_date">Nenhum</string>
+    <string name="reminder_label">🔔 Lembrete</string>
+    <string name="save_task_button">Guardar Tarefa</string>
+    <string name="save_changes_button">Guardar Alterações</string>
+
+    <!-- Tasks Screen -->
+    <string name="tasks_empty_title">Tudo em dia!</string>
+    <string name="tasks_empty_message">Toque em + para adicionar uma nova tarefa e organizar o seu dia.</string>
+
+    <!-- Habits Screen -->
+    <string name="habits_empty_title">Crie Bons Hábitos</string>
+    <string name="habits_empty_message">Toque em + para adicionar o seu primeiro hábito e começar a sua jornada.</string>
+    <string name="add_habit_title">Novo Hábito</string>
+    <string name="edit_habit_title">Editar Hábito</string>
+    <string name="habit_name_hint">Nome do Hábito</string>
+    <string name="habit_empty_error">O nome do hábito não pode estar vazio.</string>
+    <string name="frequency_label">Frequência</string>
+    <string name="daily">Diariamente</string>
+    <string name="weekly">Semanalmente</string>
+    <string name="habit_type_label">Tipo de Hábito</string>
+    <string name="yes_no">Sim/Não</string>
+    <string name="quantitative">Quantitativo</string>
+    <string name="goal_hint">Objetivo (ex: 8)</string>
+    <string name="save_habit_button">Guardar Hábito</string>
+    <string name="habit_streak_format">🔥 %d dias</string>
+    <string name="habit_progress_format">%d / %d</string>
+    <string name="habit_current_streak">🔥 Sequência Atual</string>
+    <string name="habit_best_streak">🏆 Melhor Sequência</string>
+    <string name="habit_streak_days_format">%d dias</string>
+    <string name="delete_habit_dialog_title">Apagar Hábito</string>
+    <string name="delete_habit_dialog_message">Tem a certeza de que quer apagar o hábito \'%1$s\'? Esta ação não pode ser desfeita.</string>
+    
+    <!-- History Screen -->
+    <string name="history_title">Histórico de Tarefas</string>
+    <string name="completed_tasks_header">Tarefas Concluídas</string>
+    <string name="history_empty_title">Ainda sem histórico</string>
+    <string name="history_empty_message">Quando completar tarefas, elas aparecerão aqui.</string>
+    <string name="delete_history_item_dialog_title">Apagar do Histórico</string>
+    <string name="delete_history_item_dialog_message">Tem a certeza de que quer apagar a tarefa \'%1$s\' do seu histórico?</string>
+    
+    <!-- Settings Screen -->
+    <string name="settings_title">Definições</string>
+    <string name="appearance_category">Aparência</string>
+    <string name="theme_title">Tema da Aplicação</string>
+    <string name="data_category">Dados</string>
+    <string name="clear_history_title">Limpar Histórico</string>
+    <string name="clear_history_summary">Apaga permanentemente todas as tarefas concluídas.</string>
+    <string name="clear_history_dialog_title">Limpar Histórico</string>
+    <string name="clear_history_dialog_message">Tem a certeza de que quer apagar permanentemente todas as tarefas concluídas? Esta ação não pode ser desfeita.</string>
+    <string name="delete">Apagar</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Category Screen -->
+    <string name="select_category_title">Selecionar Categoria</string>
+    <string name="add_category_hint">Adicionar nova categoria</string>
+    <string name="delete_category_dialog_title">Apagar Categoria</string>
+    <string name="delete_category_dialog_message">Tem a certeza de que quer apagar a categoria \'%1$s\'?</string>
+
+    <!-- Focus Mode Screen -->
+    <string name="focus_mode_title">Modo Foco</string>
+    <string name="focus_on_task_label">A focar em:</string>
+    <string name="timer_state_focus">Foco</string>
+    <string name="timer_state_short_break">Pausa Curta</string>
+    <string name="timer_state_long_break">Pausa Longa</string>
+    <string name="timer_start">Começar</string>
+    <string name="timer_pause">Pausar</string>
+    <string name="timer_resume">Retomar</string>
+    <string name="timer_stop">Parar</string>
+    <string name="timer_session_complete_title">Sessão Completa!</string>
+    <string name="timer_session_complete_message">Bom trabalho! O que quer fazer a seguir?</string>
+    <string name="timer_start_short_break">Começar Pausa Curta</string>
+    <string name="timer_start_long_break">Começar Pausa Longa</string>
+    <string name="ok">OK</string>
+
+
+</resources>

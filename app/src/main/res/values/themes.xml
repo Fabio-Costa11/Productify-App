@@ -1,0 +1,56 @@
+<resources>
+    <!-- Base application theme (Light Mode). -->
+    <style name="Theme.FlowTask" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Font Family -->
+        <item name="android:fontFamily">@font/inter</item>
+
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/flowtask_blue_main</item>
+        <item name="colorPrimaryVariant">@color/flowtask_blue_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/flowtask_blue_light</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/light_background</item>
+        <item name="colorSurface">@color/light_cards</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/light_text_primary</item>
+        <item name="android:textColorSecondary">@color/light_text_secondary</item>
+        <item name="android:textColorHint">@color/light_text_secondary</item>
+
+        <!-- Border color -->
+        <item name="colorOutline">@color/light_borders</item>
+        
+        <!-- MaterialCalendarView specific attributes -->
+        <item name="mcv_dateTextAppearance">@style/CalendarDayText</item>
+    </style>
+    
+    <!-- Splash Screen Theme -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/light_background</item> <!-- Fundo mais suave -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_splash</item> <!-- Usar a nova imagem -->
+        <item name="postSplashScreenTheme">@style/Theme.FlowTask</item>
+    </style>
+
+    <!-- Custom style for Bottom Navigation View text -->
+    <style name="App.BottomNavigationView.Text" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Style for the Calendar text -->
+    <style name="CalendarDayText" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textColor">?attr/android:textColorPrimary</item>
+    </style>
+
+    <!-- Custom style for AlertDialog background -->
+    <style name="ProductifyAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@drawable/dialog_rounded_background</item>
+        <item name="android:textColorPrimary">@color/white_faded</item>
+        <item name="android:textColorAlertDialogListItem">@color/white_faded</item>
+    </style>
+
+</resources>

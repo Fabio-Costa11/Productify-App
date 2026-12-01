@@ -1,0 +1,38 @@
+<resources>
+    <!-- Base application theme (Dark Mode). -->
+    <style name="Theme.FlowTask" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Font Family -->
+        <item name="android:fontFamily">@font/inter</item>
+
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/flowtask_blue_main</item>
+        <item name="colorPrimaryVariant">@color/flowtask_blue_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/flowtask_blue_light</item>
+        <item name="colorOnSecondary">@color/dark_text_primary</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/dark_background</item>
+        <item name="colorSurface">@color/dark_cards</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/dark_text_secondary</item>
+        <item name="android:textColorHint">@color/dark_text_secondary</item>
+
+        <!-- Border color -->
+        <item name="colorOutline">@color/dark_borders</item>
+
+        <!-- MaterialCalendarView specific attributes -->
+        <item name="mcv_dateTextAppearance">@style/CalendarDayText</item>
+    </style>
+
+    <!-- Custom style for AlertDialog background in Dark Mode -->
+    <style name="ProductifyAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@drawable/dialog_rounded_background</item>
+        <item name="android:textColorPrimary">@color/white_faded</item>
+        <item name="android:textColorAlertDialogListItem">@color/white_faded</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_tasks"
+        android:icon="@drawable/ic_tasks_list"
+        android:title="@string/title_tasks" />
+    <item
+        android:id="@+id/navigation_habits"
+        android:icon="@drawable/ic_habits"
+        android:title="@string/title_habits" />
+</menu>

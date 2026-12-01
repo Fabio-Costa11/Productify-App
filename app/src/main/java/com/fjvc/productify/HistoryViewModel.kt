@@ -1,0 +1,100 @@
+package com.fjvc.productify
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+import javax.inject.Inject
+
+sealed class HistoryListItem {
+    data class DateItem(val date: String) : HistoryListItem()
+    data class TaskItem(val completedTask: CompletedTask) : HistoryListItem()
+}
+
+@HiltViewModel
+class HistoryViewModel @Inject constructor(
+    private val completedTaskDao: CompletedTaskDao
+) : ViewModel() {
+
+    private val _completedTasks = completedTaskDao.getAllCompletedTasks()
+    private val _groupedCompletedTasks = MediatorLiveData<List<HistoryListItem>>()
+    val groupedCompletedTasks: LiveData<List<HistoryListItem>> get() = _groupedCompletedTasks
+
+    private val _tasksPerDay = MediatorLiveData<Map<String, Int>>()
+    val tasksPerDay: LiveData<Map<String, Int>> get() = _tasksPerDay
+
+    init {
+        _groupedCompletedTasks.addSource(_completedTasks) { tasks ->
+            _groupedCompletedTasks.value = groupTasksByDate(tasks)
+            _tasksPerDay.value = calculateTasksPerDay(tasks)
+        }
+    }
+
+    fun deleteFromHistory(completedTask: CompletedTask) {
+        viewModelScope.launch {
+            completedTaskDao.delete(completedTask)
+        }
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch {
+            completedTaskDao.clearHistory()
+        }
+    }
+
+    private fun groupTasksByDate(tasks: List<CompletedTask>): List<HistoryListItem> {
+        if (tasks.isEmpty()) {
+            return emptyList()
+        }
+
+        val groupedItems = mutableListOf<HistoryListItem>()
+        val groupedByDate = tasks.sortedByDescending { it.completionDate }
+            .groupBy { formatDate(it.completionDate) }
+
+        groupedByDate.forEach { (date, taskItems) ->
+            groupedItems.add(HistoryListItem.DateItem(date))
+            groupedItems.addAll(taskItems.map { HistoryListItem.TaskItem(it) })
+        }
+        return groupedItems
+    }
+
+    private fun calculateTasksPerDay(tasks: List<CompletedTask>): Map<String, Int> {
+        val dailyCounts = mutableMapOf<String, Int>()
+        val calendar = Calendar.getInstance()
+
+        for (i in 6 downTo 0) {
+            val day = (calendar.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -i) }
+            dailyCounts[SimpleDateFormat("EEE", Locale.getDefault()).format(day.time)] = 0
+        }
+
+        tasks.forEach { task ->
+            val taskDay = Calendar.getInstance().apply { timeInMillis = task.completionDate }
+            val dayKey = SimpleDateFormat("EEE", Locale.getDefault()).format(taskDay.time)
+            dailyCounts[dayKey] = (dailyCounts[dayKey] ?: 0) + 1
+        }
+
+        return dailyCounts
+    }
+
+    private fun formatDate(timestamp: Long): String {
+        val today = Calendar.getInstance()
+        val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
+        val taskDate = Calendar.getInstance().apply { timeInMillis = timestamp }
+
+        return when {
+            isSameDay(today, taskDate) -> "Hoje"
+            isSameDay(yesterday, taskDate) -> "Ontem"
+            else -> SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(timestamp)
+        }
+    }
+
+    private fun isSameDay(cal1: Calendar, cal2: Calendar): Boolean {
+        return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR) &&
+                cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR)
+    }
+}
