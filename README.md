@@ -1,5 +1,7 @@
 # Productify
 
+[![Android CI](https://github.com/Fabio-Costa11/Productify-App/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/Fabio-Costa11/Productify-App/actions/workflows/android.yml)
+
 App Android de produtividade para gerir tarefas e acompanhar hábitos diários. Desenvolvida em Kotlin, com interface em XML (View Binding).
 
 ## Capturas de ecrã
@@ -66,9 +68,17 @@ Todo o código está no pacote `com.fjvc.productify`:
 
 ## Limitações e próximos passos
 
-- Ainda não tem testes automáticos (só os exemplos gerados pelo Android Studio).
-- A base de dados não exporta o esquema (`exportSchema = false`), o que dificulta migrações futuras.
-- Planeado: exportar e importar dados e mais estatísticas de hábitos.
+**Testes automáticos**
+
+- **Com testes unitários** (JVM, 72 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas e `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias). O GitHub Actions corre-os em cada push e pull request para `main`.
+- **Com testes instrumentados** (emulador ou dispositivo, 38 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias. Ainda não correm no CI.
+- **Ainda sem testes:** interface (Activities, Fragments, adapters), `TaskViewModel`, `HabitViewModel` e `CategoryViewModel`, notificações (`NotificationScheduler`, `NotificationReceiver`), temporizador de foco e migrações da base de dados.
+
+**Outras limitações**
+
+- A base de dados não exporta o esquema (`exportSchema = false`), o que dificulta migrações futuras e impede testá-las.
+- Alguns textos ("Hoje", "Ontem", "Sem Categoria") estão fixos no código e aparecem em português mesmo com a interface em inglês.
+- Planeado: exportar e importar dados, mais estatísticas de hábitos e correr os testes instrumentados no CI.
 
 ## Autor
 
