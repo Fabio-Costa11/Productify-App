@@ -72,7 +72,13 @@ class HistoryViewModel @Inject constructor(
             dailyCounts[SimpleDateFormat("EEE", Locale.getDefault()).format(day.time)] = 0
         }
 
+        // Só contam as tarefas dos últimos 7 dias; sem isto, tarefas de semanas anteriores
+        // somavam-se à barra do mesmo dia da semana.
+        val today = dayIndex(calendar.timeInMillis)
+        val lastSevenDays = (today - 6)..today
+
         tasks.forEach { task ->
+            if (dayIndex(task.completionDate) !in lastSevenDays) return@forEach
             val taskDay = Calendar.getInstance().apply { timeInMillis = task.completionDate }
             val dayKey = SimpleDateFormat("EEE", Locale.getDefault()).format(taskDay.time)
             dailyCounts[dayKey] = (dailyCounts[dayKey] ?: 0) + 1
