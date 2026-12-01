@@ -2,6 +2,14 @@
 
 App Android de produtividade para gerir tarefas e acompanhar hábitos diários. Desenvolvida em Kotlin, com interface em XML (View Binding).
 
+## Capturas de ecrã
+
+<p>
+  <img src="docs/screenshots/tarefas.png" width="230" alt="Lista de tarefas com categorias e botão de foco">
+  <img src="docs/screenshots/habitos.png" width="230" alt="Hábito quantitativo com progresso diário">
+</p>
+<img src="docs/screenshots/tablet.png" width="470" alt="Ecrã de tarefas vazio em tablet, interface em inglês">
+
 ## Funcionalidades
 
 **Tarefas**
