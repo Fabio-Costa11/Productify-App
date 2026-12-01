@@ -44,20 +44,7 @@ class TaskViewModel @Inject constructor(
         val filter = _currentFilter.value
         val sortOrder = _currentSortOrder.value ?: SortOrder.BY_PRIORITY
 
-        val filteredTasks = if (filter == null) tasks else tasks.filter { it.priority == filter }
-
-        val tasksWithCategory = filteredTasks.map { task ->
-            val categoryName = categories.find { it.id == task.categoryId }?.name ?: "Sem Categoria"
-            TaskWithCategory(task, categoryName)
-        }
-
-        val sortedTasks = when (sortOrder) {
-            SortOrder.BY_PRIORITY -> tasksWithCategory.sortedWith(compareBy({ it.task.priority }, { -it.task.creationDate }))
-            SortOrder.BY_DUE_DATE -> tasksWithCategory.sortedWith(compareBy(nullsLast()) { it.task.dueDate })
-            SortOrder.BY_CREATION_DATE -> tasksWithCategory.sortedByDescending { it.task.creationDate }
-        }
-
-        _filteredTasksWithCategory.value = sortedTasks
+        _filteredTasksWithCategory.value = filterAndSortTasks(tasks, categories, filter, sortOrder)
     }
 
     fun getTaskById(taskId: String): LiveData<Task> = taskDao.getTaskById(taskId)
@@ -88,5 +75,29 @@ class TaskViewModel @Inject constructor(
 
     fun setSortOrder(sortOrder: SortOrder) {
         _currentSortOrder.value = sortOrder
+    }
+}
+
+/**
+ * Filtra por prioridade (null = todas), junta o nome da categoria e ordena.
+ * Função pura, separada do TaskViewModel para poder ser testada sem Android.
+ */
+internal fun filterAndSortTasks(
+    tasks: List<Task>,
+    categories: List<Category>,
+    filter: Priority?,
+    sortOrder: SortOrder
+): List<TaskWithCategory> {
+    val filteredTasks = if (filter == null) tasks else tasks.filter { it.priority == filter }
+
+    val tasksWithCategory = filteredTasks.map { task ->
+        val categoryName = categories.find { it.id == task.categoryId }?.name ?: "Sem Categoria"
+        TaskWithCategory(task, categoryName)
+    }
+
+    return when (sortOrder) {
+        SortOrder.BY_PRIORITY -> tasksWithCategory.sortedWith(compareBy({ it.task.priority }, { -it.task.creationDate }))
+        SortOrder.BY_DUE_DATE -> tasksWithCategory.sortedWith(compareBy(nullsLast()) { it.task.dueDate })
+        SortOrder.BY_CREATION_DATE -> tasksWithCategory.sortedByDescending { it.task.creationDate }
     }
 }

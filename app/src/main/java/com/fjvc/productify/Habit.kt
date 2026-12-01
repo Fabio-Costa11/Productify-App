@@ -26,7 +26,8 @@ data class Habit(
     val frequency: HabitFrequency = HabitFrequency.DAILY,
     val goal: Int = 1
 ) {
-    fun getCurrentStreak(): Int {
+    // nowMillis existe para os testes poderem fixar o dia de "hoje"; a app usa o valor por omissão.
+    fun getCurrentStreak(nowMillis: Long = System.currentTimeMillis()): Int {
         if (checkIns.isEmpty()) return 0
 
         val progressByDay = getProgressByDay()
@@ -34,7 +35,7 @@ data class Habit(
         if (completedDays.isEmpty()) return 0
 
         var streak = 0
-        val today = Calendar.getInstance()
+        val today = Calendar.getInstance().apply { timeInMillis = nowMillis }
         var currentDayOfYear = today.get(Calendar.YEAR) * 365 + today.get(Calendar.DAY_OF_YEAR)
 
         val yesterday = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
