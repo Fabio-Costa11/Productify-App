@@ -3,7 +3,8 @@ package com.fjvc.productify
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
-import java.util.Calendar
+import java.time.Instant
+import java.time.ZoneId
 import java.util.UUID
 
 enum class HabitType {
@@ -35,20 +36,17 @@ data class Habit(
         if (completedDays.isEmpty()) return 0
 
         var streak = 0
-        val today = Calendar.getInstance().apply { timeInMillis = nowMillis }
-        var currentDayOfYear = today.get(Calendar.YEAR) * 365 + today.get(Calendar.DAY_OF_YEAR)
+        var currentDay = dayIndex(nowMillis)
+        val yesterday = currentDay - 1
 
-        val yesterday = (today.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
-        val yesterdayDayOfYear = yesterday.get(Calendar.YEAR) * 365 + yesterday.get(Calendar.DAY_OF_YEAR)
-
-        if (completedDays.first() < yesterdayDayOfYear) {
+        if (completedDays.first() < yesterday) {
             return 0 // Streak broken if the last completed day was before yesterday
         }
 
         for (day in completedDays) {
-            if (day == currentDayOfYear || day == yesterdayDayOfYear) {
+            if (day == currentDay || day == yesterday) {
                 streak++
-                currentDayOfYear = day - 1
+                currentDay = day - 1
             } else {
                 break
             }
@@ -65,7 +63,7 @@ data class Habit(
 
         var bestStreak = 0
         var currentStreak = 0
-        var expectedDay = -1
+        var expectedDay = -1L
 
         for (day in completedDays) {
             if (currentStreak == 0) {
@@ -81,14 +79,19 @@ data class Habit(
         return maxOf(bestStreak, currentStreak)
     }
 
-    private fun getProgressByDay(): Map<Int, Int> {
-        return checkIns.groupBy {
-            val cal = Calendar.getInstance().apply { timeInMillis = it }
-            cal.get(Calendar.YEAR) * 365 + cal.get(Calendar.DAY_OF_YEAR)
-        }.mapValues { it.value.size }
+    private fun getProgressByDay(): Map<Long, Int> {
+        return checkIns.groupBy { dayIndex(it) }.mapValues { it.value.size }
     }
     
-    private fun getCompletedDays(progressByDay: Map<Int, Int>): List<Int> {
+    private fun getCompletedDays(progressByDay: Map<Long, Int>): List<Long> {
         return progressByDay.filter { it.value >= goal }.keys.sortedDescending()
     }
 }
+
+/**
+ * Número do dia (dias desde 1970-01-01) no fuso horário do telemóvel.
+ * Dias seguidos diferem sempre em 1, também na viragem de um ano bissexto,
+ * ao contrário da fórmula antiga ano * 365 + dia do ano (31/12/2024 e 01/01/2025 davam o mesmo número).
+ */
+internal fun dayIndex(timestamp: Long): Long =
+    Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()

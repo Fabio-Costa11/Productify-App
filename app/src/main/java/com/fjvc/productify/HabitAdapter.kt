@@ -103,10 +103,7 @@ class HabitAdapter(
             startOfWeek.firstDayOfWeek = Calendar.SUNDAY
             startOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
             
-            val progressByDay = habit.checkIns.groupBy {
-                val cal = Calendar.getInstance().apply { timeInMillis = it }
-                cal.get(Calendar.YEAR) * 365 + cal.get(Calendar.DAY_OF_YEAR)
-            }.mapValues { it.value.size }
+            val progressByDay = habit.checkIns.groupBy { dayIndex(it) }.mapValues { it.value.size }
 
             for (i in 0..6) {
                 val day = startOfWeek.clone() as Calendar
@@ -114,8 +111,7 @@ class HabitAdapter(
                 val dayTextView = LayoutInflater.from(itemView.context).inflate(R.layout.day_of_week, binding.weekProgressView, false) as TextView
                 dayTextView.text = daysOfWeek[day.get(Calendar.DAY_OF_WEEK) - 1]
                 
-                val dayOfYear = day.get(Calendar.YEAR) * 365 + day.get(Calendar.DAY_OF_YEAR)
-                val progress = progressByDay[dayOfYear] ?: 0
+                val progress = progressByDay[dayIndex(day.timeInMillis)] ?: 0
 
                 if (progress >= habit.goal) {
                     dayTextView.setBackgroundResource(R.drawable.day_checked_background)

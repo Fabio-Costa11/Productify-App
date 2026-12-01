@@ -303,4 +303,27 @@ class HabitStreakTest {
         assertThat(habit.getCurrentStreak(now)).isEqualTo(0)
         assertThat(habit.getBestStreak()).isEqualTo(0)
     }
+
+    // ---------- dayIndex (também usado na barra semanal da lista de hábitos) ----------
+
+    @Test
+    fun `numero do dia avanca 1 em cada dia incluindo 31 de dezembro de ano bissexto`() {
+        val days = listOf(
+            dayAt(2024, Calendar.DECEMBER, 30),
+            dayAt(2024, Calendar.DECEMBER, 31),
+            dayAt(2025, Calendar.JANUARY, 1),
+            dayAt(2025, Calendar.JANUARY, 2)
+        ).map { dayIndex(it) }
+
+        assertThat(days.zipWithNext { a, b -> b - a }).containsExactly(1L, 1L, 1L)
+    }
+
+    @Test
+    fun `inicio e fim do mesmo dia tem o mesmo numero do dia`() {
+        val morning = dayAt(2026, Calendar.MARCH, 29, hour = 0)                     // dia da mudança para a hora de verão
+        val night = dayAt(2026, Calendar.MARCH, 29, hour = 23) + 59 * 60 * 1000L    // 23:59
+
+        assertThat(dayIndex(morning)).isEqualTo(dayIndex(night))
+        assertThat(dayIndex(night + 60 * 1000L)).isEqualTo(dayIndex(morning) + 1)   // 00:00 do dia seguinte
+    }
 }
