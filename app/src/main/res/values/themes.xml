@@ -23,7 +23,10 @@
 
         <!-- Border color -->
         <item name="colorOutline">@color/light_borders</item>
-        
+
+        <!-- Status bar icons: dark on Android 15+ (edge-to-edge, light background behind the bar) -->
+        <item name="android:windowLightStatusBar">@bool/light_status_bar</item>
+
         <!-- MaterialCalendarView specific attributes -->
         <item name="mcv_dateTextAppearance">@style/CalendarDayText</item>
     </style>

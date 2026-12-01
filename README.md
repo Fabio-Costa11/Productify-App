@@ -5,10 +5,12 @@ App Android de produtividade para gerir tarefas e acompanhar hábitos diários. 
 ## Capturas de ecrã
 
 <p>
-  <img src="docs/screenshots/tarefas.png" width="230" alt="Lista de tarefas com categorias e botão de foco">
-  <img src="docs/screenshots/habitos.png" width="230" alt="Hábito quantitativo com progresso diário">
+  <img src="docs/screenshots/tarefas.png" width="200" alt="Lista de tarefas com prioridades, categorias e prazos">
+  <img src="docs/screenshots/habitos.png" width="200" alt="Lista de hábitos com progresso e check-ins">
+  <img src="docs/screenshots/habito-detalhe.png" width="200" alt="Detalhe de um hábito com sequências e calendário">
+  <img src="docs/screenshots/tema-escuro.png" width="200" alt="Lista de tarefas em tema escuro">
 </p>
-<img src="docs/screenshots/tablet.png" width="470" alt="Ecrã de tarefas vazio em tablet, interface em inglês">
+<img src="docs/screenshots/tablet.png" width="420" alt="Ecrã de tarefas em tablet, interface em inglês">
 
 ## Funcionalidades
 

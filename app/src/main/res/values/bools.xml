@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Until Android 14 the status bar is colorPrimaryVariant (dark blue): keep white icons. -->
+    <bool name="light_status_bar">false</bool>
+</resources>
