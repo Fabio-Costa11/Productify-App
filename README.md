@@ -71,7 +71,7 @@ Todo o código está no pacote `com.fjvc.productify`:
 **Testes automáticos**
 
 - **Com testes unitários** (JVM, 72 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas e `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias). O GitHub Actions corre-os em cada push e pull request para `main`.
-- **Com testes instrumentados** (emulador ou dispositivo, 38 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias. Ainda não correm no CI.
+- **Com testes instrumentados** (emulador ou dispositivo, 42 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias. Ainda não correm no CI.
 - **Ainda sem testes:** interface (Activities, Fragments, adapters), `TaskViewModel`, `HabitViewModel` e `CategoryViewModel`, notificações (`NotificationScheduler`, `NotificationReceiver`), temporizador de foco e migrações da base de dados.
 
 **Outras limitações**

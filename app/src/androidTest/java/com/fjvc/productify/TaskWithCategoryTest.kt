@@ -89,6 +89,29 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
+    fun voltar_a_inserir_uma_categoria_existente_nao_tira_a_categoria_as_tarefas() = runTest {
+        insertAll()
+
+        // Gravar de novo uma categoria que já existe (mesmo id, por exemplo para a renomear).
+        // Se o DAO recusar a gravação, aceita-se; o que não pode acontecer é a tarefa perder a categoria.
+        runCatching { categoryDao.insert(work.copy(name = "Emprego")) }
+
+        assertThat(taskDao.getTaskById("t1").getOrAwaitValue().categoryId).isEqualTo(work.id)
+        assertThat(taskDao.getAllTasks().getOrAwaitValue()).hasSize(3)
+    }
+
+    @Test
+    fun editar_o_nome_da_categoria_mantem_as_tarefas_e_mostra_o_nome_novo() = runTest {
+        insertAll()
+
+        categoryDao.update(work.copy(name = "Emprego"))
+
+        assertThat(taskDao.getTaskById("t1").getOrAwaitValue().categoryId).isEqualTo(work.id)
+        val names = tasksWithCategoryFromDatabase().associate { it.task.id to it.categoryName }
+        assertThat(names["t1"]).isEqualTo("Emprego")
+    }
+
+    @Test
     fun mudar_a_categoria_de_uma_tarefa_atualiza_o_nome_mostrado() = runTest {
         insertAll()
 

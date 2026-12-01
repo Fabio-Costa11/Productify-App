@@ -1,5 +1,6 @@
 package com.fjvc.productify
 
+import android.database.sqlite.SQLiteConstraintException
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
@@ -39,12 +40,31 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_com_o_mesmo_id_substitui_o_nome() = runTest {
+    fun inserir_com_um_id_que_ja_existe_e_rejeitado_e_mantem_a_categoria() = runTest {
         categoryDao.insert(work)
 
-        categoryDao.insert(work.copy(name = "Emprego"))
+        val error = runCatching { categoryDao.insert(work.copy(name = "Emprego")) }.exceptionOrNull()
 
-        assertThat(categoryDao.getAllCategories().getOrAwaitValue()).containsExactly(Category("c1", "Emprego"))
+        assertThat(error).isInstanceOf(SQLiteConstraintException::class.java)
+        assertThat(categoryDao.getAllCategories().getOrAwaitValue()).containsExactly(work)
+    }
+
+    @Test
+    fun atualizar_categoria_muda_o_nome() = runTest {
+        categoryDao.insert(work)
+        categoryDao.insert(home)
+
+        categoryDao.update(work.copy(name = "Emprego"))
+
+        assertThat(categoryDao.getAllCategories().getOrAwaitValue())
+            .containsExactly(Category("c1", "Emprego"), home)
+    }
+
+    @Test
+    fun atualizar_categoria_inexistente_nao_a_cria() = runTest {
+        categoryDao.update(work)
+
+        assertThat(categoryDao.getAllCategories().getOrAwaitValue()).isEmpty()
     }
 
     @Test
