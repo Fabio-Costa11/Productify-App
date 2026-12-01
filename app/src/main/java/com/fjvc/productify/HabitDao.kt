@@ -19,7 +19,8 @@ interface HabitDao {
     @Delete
     suspend fun delete(habit: Habit)
 
-    @Query("SELECT * FROM habits ORDER BY name ASC")
+    // LOCALIZED: ordem alfabética da língua do telemóvel ("Água" antes de "Beber", sem separar maiúsculas de minúsculas)
+    @Query("SELECT * FROM habits ORDER BY name COLLATE LOCALIZED ASC")
     fun getAllHabits(): LiveData<List<Habit>>
 
     @Query("SELECT * FROM habits WHERE id = :habitId")

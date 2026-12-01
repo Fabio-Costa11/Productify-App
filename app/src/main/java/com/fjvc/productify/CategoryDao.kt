@@ -15,6 +15,7 @@ interface CategoryDao {
     @Delete
     suspend fun delete(category: Category)
 
-    @Query("SELECT * FROM categories ORDER BY name ASC")
+    // LOCALIZED: ordem alfabética da língua do telemóvel ("estudos" e "Ócio" antes de "Trabalho")
+    @Query("SELECT * FROM categories ORDER BY name COLLATE LOCALIZED ASC")
     fun getAllCategories(): LiveData<List<Category>>
 }
