@@ -22,7 +22,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_e_ler_categorias() = runTest {
+    fun insertedCategories_areReadBack() = runTest {
         categoryDao.insert(work)
         categoryDao.insert(home)
 
@@ -30,7 +30,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun apagar_categoria_remove_so_essa() = runTest {
+    fun deleteCategory_removesOnlyThatOne() = runTest {
         categoryDao.insert(work)
         categoryDao.insert(home)
 
@@ -40,7 +40,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_com_um_id_que_ja_existe_e_rejeitado_e_mantem_a_categoria() = runTest {
+    fun insertWithExistingId_isRejectedAndKeepsCategory() = runTest {
         categoryDao.insert(work)
 
         val error = runCatching { categoryDao.insert(work.copy(name = "Emprego")) }.exceptionOrNull()
@@ -50,7 +50,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun atualizar_categoria_muda_o_nome() = runTest {
+    fun updateCategory_changesName() = runTest {
         categoryDao.insert(work)
         categoryDao.insert(home)
 
@@ -61,14 +61,14 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun atualizar_categoria_inexistente_nao_a_cria() = runTest {
+    fun updateNonexistentCategory_doesNotCreateIt() = runTest {
         categoryDao.update(work)
 
         assertThat(categoryDao.getAllCategories().getOrAwaitValue()).isEmpty()
     }
 
     @Test
-    fun lista_de_categorias_vem_ordenada_por_nome() = runTest {
+    fun categoryList_isSortedByName() = runTest {
         listOf("Trabalho", "Estudos", "Casa", "Pessoal").forEachIndexed { i, name ->
             categoryDao.insert(Category(id = "c$i", name = name))
         }
@@ -79,7 +79,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_categorias_ordena_minusculas_e_acentos_como_em_portugues() = runTest {
+    fun categoryList_sortsLowercaseAndAccentsAsInPortuguese() = runTest {
         listOf("Trabalho", "Ócio", "estudos", "Casa").forEachIndexed { i, name ->
             categoryDao.insert(Category(id = "c$i", name = name))
         }
@@ -90,7 +90,7 @@ class CategoryDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_categorias_observada_atualiza_depois_de_apagar() = runTest {
+    fun observedCategoryList_updatesAfterDelete() = runTest {
         categoryDao.insert(work)
         categoryDao.insert(home)
         val liveCategories = categoryDao.getAllCategories()

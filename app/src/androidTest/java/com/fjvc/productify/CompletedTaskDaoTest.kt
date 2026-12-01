@@ -22,14 +22,14 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_e_ler_tarefa_concluida_com_todos_os_campos() = runTest {
+    fun insertedCompletedTask_isReadBackWithAllFields() = runTest {
         completedTaskDao.insert(older)
 
         assertThat(completedTaskDao.getAllCompletedTasks().getOrAwaitValue()).containsExactly(older)
     }
 
     @Test
-    fun historico_vem_da_mais_recente_para_a_mais_antiga() = runTest {
+    fun history_isOrderedFromNewestToOldest() = runTest {
         completedTaskDao.insert(newer)
         completedTaskDao.insert(older)
         completedTaskDao.insert(newest)
@@ -40,7 +40,7 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun apagar_uma_tarefa_do_historico_remove_so_essa() = runTest {
+    fun deleteTaskFromHistory_removesOnlyThatOne() = runTest {
         listOf(older, newer, newest).forEach { completedTaskDao.insert(it) }
 
         completedTaskDao.delete(newer)
@@ -49,7 +49,7 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun limpar_historico_apaga_todas_as_tarefas_concluidas() = runTest {
+    fun clearHistory_deletesAllCompletedTasks() = runTest {
         listOf(older, newer, newest).forEach { completedTaskDao.insert(it) }
 
         completedTaskDao.clearHistory()
@@ -58,7 +58,7 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun limpar_historico_nao_mexe_nas_tarefas_por_fazer() = runTest {
+    fun clearHistory_leavesToDoTasksUntouched() = runTest {
         val pending = Task(id = "t1", title = "Por fazer", priority = Priority.MEDIUM)
         db.taskDao().insert(pending)
         completedTaskDao.insert(older)
@@ -69,8 +69,8 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun concluir_tarefa_como_no_view_model_passa_a_do_quadro_para_o_historico() = runTest {
-        // Mesma sequência de TaskViewModel.completeTask(): grava no histórico e apaga a tarefa
+    fun completeTaskAsInViewModel_movesItFromBoardToHistory() = runTest {
+        // Same sequence as TaskViewModel.completeTask(): saves to history and deletes the task
         val task = Task(id = "t1", title = "Enviar fatura", priority = Priority.HIGH)
         db.taskDao().insert(task)
 

@@ -10,8 +10,8 @@ import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
 /**
- * Troca Dispatchers.Main (usado pelo viewModelScope) por um dispatcher de teste.
- * Com UnconfinedTestDispatcher, o código lançado em viewModelScope.launch corre logo, na thread do teste.
+ * Replaces Dispatchers.Main (used by viewModelScope) with a test dispatcher.
+ * With UnconfinedTestDispatcher, code launched in viewModelScope.launch runs immediately, on the test thread.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(

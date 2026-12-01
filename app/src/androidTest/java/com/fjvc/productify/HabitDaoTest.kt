@@ -29,31 +29,31 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_e_ler_habito_por_id_com_todos_os_campos() = runTest {
+    fun insertedHabit_isReadByIdWithAllFields() = runTest {
         habitDao.insert(reading)
         habitDao.insert(water)
 
-        // check-ins (List<Long> via Converters), tipo, frequência e objetivo
+        // check-ins (List<Long> via Converters), type, frequency and goal
         assertThat(habitDao.getHabitById("h1")).isEqualTo(reading)
         assertThat(habitDao.getHabitById("h2")).isEqualTo(water)
     }
 
     @Test
-    fun habito_inexistente_por_id_devolve_null() = runTest {
+    fun nonexistentHabitById_returnsNull() = runTest {
         habitDao.insert(reading)
 
         assertThat(habitDao.getHabitById("nao-existe")).isNull()
     }
 
     @Test
-    fun habito_sem_check_ins_guarda_lista_vazia() = runTest {
+    fun habitWithoutCheckIns_storesEmptyList() = runTest {
         habitDao.insert(Habit(id = "h3", name = "Meditar"))
 
         assertThat(habitDao.getHabitById("h3")!!.checkIns).isEmpty()
     }
 
     @Test
-    fun habito_com_um_ano_de_check_ins_faz_ida_e_volta() = runTest {
+    fun habitWithOneYearOfCheckIns_roundTrips() = runTest {
         val manyCheckIns = List(365) { 1_735_689_600_000L + it * 86_400_000L }
         habitDao.insert(reading.copy(checkIns = manyCheckIns))
 
@@ -61,7 +61,7 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun atualizar_habito_guarda_novos_check_ins_e_objetivo() = runTest {
+    fun updateHabit_savesNewCheckInsAndGoal() = runTest {
         habitDao.insert(water)
         val updated = water.copy(checkIns = water.checkIns + 1_767_398_400_000L, goal = 10)
 
@@ -71,7 +71,7 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun apagar_habito_remove_so_esse() = runTest {
+    fun deleteHabit_removesOnlyThatOne() = runTest {
         habitDao.insert(reading)
         habitDao.insert(water)
 
@@ -82,7 +82,7 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_com_o_mesmo_id_substitui_o_habito() = runTest {
+    fun insertWithSameId_replacesHabit() = runTest {
         habitDao.insert(reading)
 
         habitDao.insert(reading.copy(name = "Ler 20 páginas"))
@@ -93,7 +93,7 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_habitos_vem_ordenada_por_nome() = runTest {
+    fun habitList_isSortedByName() = runTest {
         listOf("Correr", "Alongar", "Ler", "Beber").forEachIndexed { i, name ->
             habitDao.insert(Habit(id = "h$i", name = name))
         }
@@ -104,8 +104,8 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_habitos_ordena_minusculas_e_acentos_como_em_portugues() = runTest {
-        // Nomes reais numa app em português: com acento inicial e escritos em minúsculas
+    fun habitList_sortsLowercaseAndAccentsAsInPortuguese() = runTest {
+        // Real names in a Portuguese app: with a leading accent and written in lowercase
         listOf("Correr", "Água", "ler", "Beber chá").forEachIndexed { i, name ->
             habitDao.insert(Habit(id = "h$i", name = name))
         }
@@ -116,7 +116,7 @@ class HabitDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_habitos_observada_atualiza_depois_de_um_check_in() = runTest {
+    fun observedHabitList_updatesAfterCheckIn() = runTest {
         habitDao.insert(reading)
         val liveHabits = habitDao.getAllHabits()
         assertThat(liveHabits.getOrAwaitValue().single().checkIns).hasSize(2)

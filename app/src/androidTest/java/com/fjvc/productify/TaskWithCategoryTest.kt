@@ -9,8 +9,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Relação tarefa -> categoria: a chave estrangeira Task.categoryId (ON DELETE SET NULL)
- * e a lista TaskWithCategory que a app monta a partir das duas tabelas.
+ * Task -> category relationship: the foreign key Task.categoryId (ON DELETE SET NULL)
+ * and the TaskWithCategory list the app builds from the two tables.
  */
 @RunWith(AndroidJUnit4::class)
 class TaskWithCategoryTest : DatabaseTest() {
@@ -37,7 +37,7 @@ class TaskWithCategoryTest : DatabaseTest() {
         listOf(report, shopping, email).forEach { taskDao.insert(it) }
     }
 
-    /** O que a lista de tarefas mostra: TaskWithCategory montado a partir do que está na base de dados. */
+    /** What the task list shows: TaskWithCategory built from what is in the database. */
     private fun tasksWithCategoryFromDatabase(): List<TaskWithCategory> =
         filterAndSortTasks(
             tasks = taskDao.getAllTasks().getOrAwaitValue(),
@@ -47,7 +47,7 @@ class TaskWithCategoryTest : DatabaseTest() {
         )
 
     @Test
-    fun tarefas_lidas_da_base_de_dados_mostram_o_nome_da_categoria() = runTest {
+    fun tasksReadFromDatabase_showCategoryName() = runTest {
         insertAll()
 
         val result = tasksWithCategoryFromDatabase().associate { it.task.id to it.categoryName }
@@ -56,19 +56,19 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun apagar_categoria_deixa_as_tarefas_sem_categoria_mas_nao_as_apaga() = runTest {
+    fun deleteCategory_leavesTasksWithoutCategoryButDoesNotDeleteThem() = runTest {
         insertAll()
 
         categoryDao.delete(work)
 
         val reportNow = taskDao.getTaskById("t1").getOrAwaitValue()
         assertThat(reportNow.categoryId).isNull()                         // ON DELETE SET NULL
-        assertThat(taskDao.getAllTasks().getOrAwaitValue()).hasSize(3)     // nenhuma tarefa apagada
+        assertThat(taskDao.getAllTasks().getOrAwaitValue()).hasSize(3)     // no task deleted
         assertThat(taskDao.getTaskById("t2").getOrAwaitValue().categoryId).isEqualTo(home.id)
     }
 
     @Test
-    fun depois_de_apagar_a_categoria_a_tarefa_mostra_sem_categoria() = runTest {
+    fun afterCategoryDeleted_taskShowsNoCategoryLabel() = runTest {
         insertAll()
 
         categoryDao.delete(work)
@@ -79,7 +79,7 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_tarefa_com_categoria_inexistente_e_rejeitado() = runTest {
+    fun insertTaskWithNonexistentCategory_isRejected() = runTest {
         val orphan = Task(id = "t9", title = "Órfã", priority = Priority.LOW, categoryId = "nao-existe")
 
         val error = runCatching { taskDao.insert(orphan) }.exceptionOrNull()
@@ -89,11 +89,11 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun voltar_a_inserir_uma_categoria_existente_nao_tira_a_categoria_as_tarefas() = runTest {
+    fun reinsertExistingCategory_doesNotRemoveCategoryFromTasks() = runTest {
         insertAll()
 
-        // Gravar de novo uma categoria que já existe (mesmo id, por exemplo para a renomear).
-        // Se o DAO recusar a gravação, aceita-se; o que não pode acontecer é a tarefa perder a categoria.
+        // Saving a category that already exists again (same id, for example to rename it).
+        // If the DAO rejects the save, that is fine; what must not happen is the task losing its category.
         runCatching { categoryDao.insert(work.copy(name = "Emprego")) }
 
         assertThat(taskDao.getTaskById("t1").getOrAwaitValue().categoryId).isEqualTo(work.id)
@@ -101,7 +101,7 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun editar_o_nome_da_categoria_mantem_as_tarefas_e_mostra_o_nome_novo() = runTest {
+    fun editCategoryName_keepsTasksAndShowsNewName() = runTest {
         insertAll()
 
         categoryDao.update(work.copy(name = "Emprego"))
@@ -112,7 +112,7 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun mudar_a_categoria_de_uma_tarefa_atualiza_o_nome_mostrado() = runTest {
+    fun changeTaskCategory_updatesDisplayedName() = runTest {
         insertAll()
 
         taskDao.update(report.copy(categoryId = home.id))

@@ -18,12 +18,12 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Testes do HistoryViewModel com um CompletedTaskDao falso:
- * - groupedCompletedTasks: lista do ecrã Histórico, com cabeçalhos "Hoje", "Ontem" ou a data;
- * - tasksPerDay: valores do gráfico de barras dos últimos 7 dias (chave = dia da semana abreviado).
+ * Tests for HistoryViewModel with a fake CompletedTaskDao:
+ * - groupedCompletedTasks: list on the History screen, with "Hoje" (today), "Ontem" (yesterday) or date headers;
+ * - tasksPerDay: values of the bar chart for the last 7 days (key = abbreviated weekday).
  *
- * O ViewModel usa a hora real; os testes fixam a língua (pt-PT) e o fuso (Europe/Lisbon)
- * e criam as datas a partir do dia de hoje.
+ * The ViewModel uses the real clock; the tests fix the locale (pt-PT) and the time zone (Europe/Lisbon)
+ * and build the dates from today.
  */
 class HistoryViewModelTest {
 
@@ -33,7 +33,7 @@ class HistoryViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    /** DAO em memória que se comporta como o Room: a lista observável vem ordenada da mais recente para a mais antiga. */
+    /** In-memory DAO that behaves like Room: the observable list comes sorted from newest to oldest. */
     private class FakeCompletedTaskDao(initial: List<CompletedTask> = emptyList()) : CompletedTaskDao {
         private val stored = initial.toMutableList()
         private val live = MutableLiveData<List<CompletedTask>>()
@@ -92,9 +92,9 @@ class HistoryViewModelTest {
         TimeZone.setDefault(originalTimeZone)
     }
 
-    // ---------- Ajudas ----------
+    // ---------- Helpers ----------
 
-    /** Hoje (ou há [daysAgo] dias) à hora indicada; horas fixas evitam depender da hora a que o teste corre. */
+    /** Today (or [daysAgo] days ago) at the given hour; fixed hours avoid depending on when the test runs. */
     private fun daysAgoAt(daysAgo: Int, hour: Int): Long =
         Calendar.getInstance().apply {
             add(Calendar.DAY_OF_YEAR, -daysAgo)
@@ -112,11 +112,11 @@ class HistoryViewModelTest {
 
     private fun completed(id: String, at: Long) = CompletedTask(id = id, title = "Tarefa $id", completionDate = at)
 
-    /** Rótulo do gráfico para há [daysAgo] dias, no mesmo formato que o TaskHistoryActivity procura no mapa. */
+    /** Chart label for [daysAgo] days ago, in the same format TaskHistoryActivity looks up in the map. */
     private fun weekdayLabel(daysAgo: Int): String =
         SimpleDateFormat("EEE", Locale.getDefault()).format(daysAgoAt(daysAgo, 12))
 
-    /** Cria o ViewModel e observa a lista, como faz o TaskHistoryActivity (sem observador, a MediatorLiveData não calcula). */
+    /** Creates the ViewModel and observes the list, as TaskHistoryActivity does (without an observer, the MediatorLiveData does not compute). */
     private fun createViewModel(dao: FakeCompletedTaskDao): HistoryViewModel =
         HistoryViewModel(dao).also { it.groupedCompletedTasks.observeForever(Observer { }) }
 
@@ -124,17 +124,17 @@ class HistoryViewModelTest {
 
     private fun HistoryViewModel.chart(): Map<String, Int> = tasksPerDay.value!!
 
-    // ---------- Lista agrupada por dia ----------
+    // ---------- List grouped by day ----------
 
     @Test
-    fun historico_vazio_nao_tem_cabecalhos_nem_tarefas() {
+    fun emptyHistory_hasNoHeadersOrTasks() {
         val viewModel = createViewModel(FakeCompletedTaskDao())
 
         assertThat(viewModel.items()).isEmpty()
     }
 
     @Test
-    fun tarefas_de_hoje_ficam_sob_o_cabecalho_Hoje() {
+    fun todaysTasks_appearUnderTodayHeader() {
         val task = completed("a", daysAgoAt(0, 9))
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
@@ -143,7 +143,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun tarefas_de_ontem_ficam_sob_o_cabecalho_Ontem() {
+    fun yesterdaysTasks_appearUnderYesterdayHeader() {
         val task = completed("a", daysAgoAt(1, 23))
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
@@ -152,7 +152,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun tarefas_mais_antigas_tem_a_data_por_extenso_como_cabecalho() {
+    fun olderTasks_haveSpelledOutDateAsHeader() {
         val task = completed("a", dateAt(2026, Calendar.MARCH, 15))
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
@@ -161,7 +161,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun historico_agrupa_por_dia_da_tarefa_mais_recente_para_a_mais_antiga() {
+    fun history_groupsByDayFromNewestToOldestTask() {
         val todayMorning = completed("hoje-manha", daysAgoAt(0, 9))
         val todayEvening = completed("hoje-noite", daysAgoAt(0, 18))
         val yesterday = completed("ontem", daysAgoAt(1, 12))
@@ -178,7 +178,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun dias_diferentes_com_o_mesmo_dia_do_mes_tem_cabecalhos_diferentes() {
+    fun differentDaysWithSameDayOfMonth_haveDifferentHeaders() {
         val march = completed("marco", dateAt(2026, Calendar.MARCH, 15))
         val april = completed("abril", dateAt(2026, Calendar.APRIL, 15))
 
@@ -188,10 +188,10 @@ class HistoryViewModelTest {
             .containsExactly("15 abril 2026", "15 março 2026").inOrder()
     }
 
-    // ---------- Gráfico: tarefas por dia (últimos 7 dias) ----------
+    // ---------- Chart: tasks per day (last 7 days) ----------
 
     @Test
-    fun grafico_tem_os_ultimos_7_dias_a_zero_sem_tarefas() {
+    fun chartWithoutTasks_hasLast7DaysAtZero() {
         val viewModel = createViewModel(FakeCompletedTaskDao())
 
         val chart = viewModel.chart()
@@ -201,7 +201,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun grafico_conta_as_tarefas_de_cada_um_dos_ultimos_7_dias() {
+    fun chart_countsTasksForEachOfLast7Days() {
         val dao = FakeCompletedTaskDao(
             listOf(
                 completed("a", daysAgoAt(0, 9)),
@@ -220,8 +220,8 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun tarefas_com_mais_de_7_dias_nao_contam_para_o_grafico() {
-        // Há 7 e há 14 dias foi o mesmo dia da semana que hoje, mas fora da janela do gráfico
+    fun tasksOlderThan7Days_doNotCountInChart() {
+        // 7 and 14 days ago were the same weekday as today, but outside the chart window
         val dao = FakeCompletedTaskDao(
             listOf(
                 completed("hoje", daysAgoAt(0, 12)),
@@ -236,10 +236,10 @@ class HistoryViewModelTest {
         assertThat(chart.values.sum()).isEqualTo(1)
     }
 
-    // ---------- Ações e atualizações ----------
+    // ---------- Actions and updates ----------
 
     @Test
-    fun lista_e_grafico_atualizam_quando_o_dao_emite_novas_tarefas() {
+    fun listAndChart_updateWhenDaoEmitsNewTasks() {
         val dao = FakeCompletedTaskDao()
         val viewModel = createViewModel(dao)
         assertThat(viewModel.items()).isEmpty()
@@ -252,7 +252,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun apagar_do_historico_apaga_essa_tarefa_no_dao_e_atualiza_a_lista() = runTest {
+    fun deleteFromHistory_deletesThatTaskInDaoAndUpdatesList() = runTest {
         val keep = completed("fica", daysAgoAt(0, 9))
         val remove = completed("sai", daysAgoAt(0, 18))
         val dao = FakeCompletedTaskDao(listOf(keep, remove))
@@ -265,7 +265,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun ultima_tarefa_de_um_dia_apagada_remove_tambem_o_cabecalho() = runTest {
+    fun lastTaskOfDayDeleted_alsoRemovesHeader() = runTest {
         val today = completed("hoje", daysAgoAt(0, 9))
         val yesterday = completed("ontem", daysAgoAt(1, 9))
         val dao = FakeCompletedTaskDao(listOf(today, yesterday))
@@ -277,7 +277,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun limpar_historico_esvazia_a_lista_e_poe_o_grafico_a_zero() = runTest {
+    fun clearHistory_emptiesListAndResetsChartToZero() = runTest {
         val dao = FakeCompletedTaskDao(listOf(completed("a", daysAgoAt(0, 9)), completed("b", daysAgoAt(2, 9))))
         val viewModel = createViewModel(dao)
 

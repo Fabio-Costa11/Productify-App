@@ -13,12 +13,12 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 
 /**
- * Base dos testes dos DAOs: cada teste recebe uma AppDatabase nova, em memória,
- * com o mesmo esquema, TypeConverters e chaves estrangeiras da app.
+ * Base class for the DAO tests: each test gets a new in-memory AppDatabase,
+ * with the same schema, TypeConverters and foreign keys as the app.
  */
 abstract class DatabaseTest {
 
-    // Executa as tarefas dos Architecture Components de forma síncrona, para observar LiveData no teste.
+    // Runs Architecture Components tasks synchronously, so LiveData can be observed in the test.
     @get:Rule
     val instantTaskExecutorRule = InstantTaskExecutorRule()
 
@@ -27,7 +27,7 @@ abstract class DatabaseTest {
     @Before
     fun createDatabase() {
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), AppDatabase::class.java)
-            .allowMainThreadQueries() // com a regra acima, a thread do teste conta como "main"
+            .allowMainThreadQueries() // with the rule above, the test thread counts as "main"
             .build()
     }
 
@@ -37,11 +37,11 @@ abstract class DatabaseTest {
     }
 }
 
-/** Primeiro valor emitido pelo LiveData (espera até [timeoutSeconds] segundos). */
+/** First value emitted by the LiveData (waits up to [timeoutSeconds] seconds). */
 fun <T> LiveData<T>.getOrAwaitValue(timeoutSeconds: Long = 2): T =
     awaitValue(timeoutSeconds) { true }
 
-/** Primeiro valor emitido pelo LiveData que cumpre [predicate] (espera até [timeoutSeconds] segundos). */
+/** First value emitted by the LiveData that matches [predicate] (waits up to [timeoutSeconds] seconds). */
 fun <T> LiveData<T>.awaitValue(timeoutSeconds: Long = 2, predicate: (T) -> Boolean): T {
     var result: Any? = NO_VALUE
     val latch = CountDownLatch(1)
@@ -54,7 +54,7 @@ fun <T> LiveData<T>.awaitValue(timeoutSeconds: Long = 2, predicate: (T) -> Boole
     observeForever(observer)
     try {
         if (!latch.await(timeoutSeconds, TimeUnit.SECONDS)) {
-            throw TimeoutException("O LiveData não emitiu o valor esperado em $timeoutSeconds s (último: $value)")
+            throw TimeoutException("LiveData did not emit the expected value within $timeoutSeconds s (last: $value)")
         }
     } finally {
         removeObserver(observer)

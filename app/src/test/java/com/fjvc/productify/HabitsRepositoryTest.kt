@@ -9,9 +9,9 @@ import org.junit.Test
 import java.util.Calendar
 
 /**
- * Testes de HabitsRepository com um HabitDao falso em memória.
- * O repositório usa a hora real (System.currentTimeMillis), por isso "hoje" e "ontem"
- * são calculados a partir da hora atual da máquina.
+ * Tests for HabitsRepository with an in-memory fake HabitDao.
+ * The repository uses the real clock (System.currentTimeMillis), so "today" and "yesterday"
+ * are computed from the machine's current time.
  */
 class HabitsRepositoryTest {
 
@@ -61,26 +61,26 @@ class HabitsRepositoryTest {
         return habit
     }
 
-    // ---------- Adicionar ----------
+    // ---------- Add ----------
 
     @Test
-    fun `adicionar habito com nome grava-o`() = runTest {
+    fun addHabitWithName_savesIt() = runTest {
         repository.addHabit(Habit(id = "h1", name = "Ler"))
 
         assertThat(dao.stored.keys).containsExactly("h1")
     }
 
     @Test
-    fun `adicionar habito com nome em branco nao grava nada`() = runTest {
+    fun addHabitWithBlankName_savesNothing() = runTest {
         repository.addHabit(Habit(id = "h1", name = "   "))
 
         assertThat(dao.stored).isEmpty()
     }
 
-    // ---------- Check-in (sim/não) ----------
+    // ---------- Check-in (yes/no) ----------
 
     @Test
-    fun `check-in num habito sim-nao grava um registo de hoje`() = runTest {
+    fun checkInOnYesNoHabit_savesEntryForToday() = runTest {
         store(Habit(id = "h1", name = "Ler", type = HabitType.YES_NO))
 
         val result = repository.performCheckIn("h1")
@@ -92,7 +92,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `segundo check-in no mesmo dia e recusado`() = runTest {
+    fun secondCheckInSameDay_isRejected() = runTest {
         store(Habit(id = "h1", name = "Ler", type = HabitType.YES_NO, checkIns = listOf(now())))
 
         val result = repository.performCheckIn("h1")
@@ -102,7 +102,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `check-in e aceite quando o ultimo foi ontem`() = runTest {
+    fun checkInWhenLastWasYesterday_isAccepted() = runTest {
         store(Habit(id = "h1", name = "Ler", type = HabitType.YES_NO, checkIns = listOf(daysAgo(1))))
 
         val result = repository.performCheckIn("h1")
@@ -112,7 +112,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `check-in faz a sequencia atual contar com hoje`() = runTest {
+    fun checkIn_makesCurrentStreakIncludeToday() = runTest {
         store(Habit(id = "h1", name = "Ler", checkIns = listOf(daysAgo(2), daysAgo(1))))
 
         repository.performCheckIn("h1")
@@ -121,7 +121,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `check-in num habito quantitativo e recusado`() = runTest {
+    fun checkInOnQuantitativeHabit_isRejected() = runTest {
         store(Habit(id = "h1", name = "Água", type = HabitType.QUANTITATIVE, goal = 8))
 
         val result = repository.performCheckIn("h1")
@@ -131,14 +131,14 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `check-in num habito inexistente devolve false`() = runTest {
+    fun checkInOnNonexistentHabit_returnsFalse() = runTest {
         assertThat(repository.performCheckIn("nao-existe")).isFalse()
     }
 
-    // ---------- Progresso (quantitativo) ----------
+    // ---------- Progress (quantitative) ----------
 
     @Test
-    fun `incrementar progresso acrescenta um registo de hoje`() = runTest {
+    fun incrementProgress_addsEntryForToday() = runTest {
         store(Habit(id = "h1", name = "Água", type = HabitType.QUANTITATIVE, goal = 8, checkIns = listOf(now())))
 
         repository.incrementProgress("h1")
@@ -149,7 +149,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `incrementar progresso nao altera um habito sim-nao`() = runTest {
+    fun incrementProgressOnYesNoHabit_leavesItUnchanged() = runTest {
         store(Habit(id = "h1", name = "Ler", type = HabitType.YES_NO))
 
         repository.incrementProgress("h1")
@@ -158,7 +158,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `decrementar progresso remove o registo mais recente de hoje`() = runTest {
+    fun decrementProgress_removesMostRecentEntryFromToday() = runTest {
         val yesterday = daysAgo(1)
         val earlierToday = now() - 1_000
         val latestToday = now()
@@ -175,7 +175,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `decrementar progresso sem registos de hoje nao mexe nos dias anteriores`() = runTest {
+    fun decrementProgressWithoutEntriesToday_leavesPreviousDaysUntouched() = runTest {
         val checkIns = listOf(daysAgo(2), daysAgo(1))
         store(Habit(id = "h1", name = "Água", type = HabitType.QUANTITATIVE, goal = 8, checkIns = checkIns))
 
@@ -185,7 +185,7 @@ class HabitsRepositoryTest {
     }
 
     @Test
-    fun `decrementar progresso nao altera um habito sim-nao`() = runTest {
+    fun decrementProgressOnYesNoHabit_leavesItUnchanged() = runTest {
         val checkIns = listOf(now())
         store(Habit(id = "h1", name = "Ler", type = HabitType.YES_NO, checkIns = checkIns))
 

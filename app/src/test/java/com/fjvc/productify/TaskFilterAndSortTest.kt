@@ -3,7 +3,7 @@ package com.fjvc.productify
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
-/** Testes de filterAndSortTasks(): filtro por prioridade, nome da categoria e as três ordenações. */
+/** Tests for filterAndSortTasks(): priority filter, category name and the three sort orders. */
 class TaskFilterAndSortTest {
 
     private val work = Category(id = "c-work", name = "Trabalho")
@@ -32,17 +32,17 @@ class TaskFilterAndSortTest {
 
     private fun List<TaskWithCategory>.ids() = map { it.task.id }
 
-    // ---------- Filtro ----------
+    // ---------- Filter ----------
 
     @Test
-    fun `sem filtro devolve todas as tarefas`() {
+    fun noFilter_returnsAllTasks() {
         val result = filterAndSortTasks(tasks, categories, filter = null, sortOrder = SortOrder.BY_PRIORITY)
 
         assertThat(result.ids()).containsExactly("t1", "t2", "t3", "t4")
     }
 
     @Test
-    fun `filtro por prioridade devolve so as tarefas dessa prioridade`() {
+    fun priorityFilter_returnsOnlyTasksWithThatPriority() {
         val result = filterAndSortTasks(tasks, categories, filter = Priority.HIGH, sortOrder = SortOrder.BY_PRIORITY)
 
         assertThat(result.ids()).containsExactly("t1", "t4")
@@ -50,7 +50,7 @@ class TaskFilterAndSortTest {
     }
 
     @Test
-    fun `filtro sem tarefas dessa prioridade devolve lista vazia`() {
+    fun filterWithNoTasksOfThatPriority_returnsEmptyList() {
         val onlyHigh = listOf(reportHigh, meetingHigh)
 
         val result = filterAndSortTasks(onlyHigh, categories, filter = Priority.LOW, sortOrder = SortOrder.BY_PRIORITY)
@@ -59,14 +59,14 @@ class TaskFilterAndSortTest {
     }
 
     @Test
-    fun `lista de tarefas vazia devolve lista vazia`() {
+    fun emptyTaskList_returnsEmptyList() {
         assertThat(filterAndSortTasks(emptyList(), categories, null, SortOrder.BY_DUE_DATE)).isEmpty()
     }
 
-    // ---------- Categoria ----------
+    // ---------- Category ----------
 
     @Test
-    fun `tarefa com categoria mostra o nome da categoria`() {
+    fun taskWithCategory_showsCategoryName() {
         val result = filterAndSortTasks(listOf(reportHigh, shoppingLow), categories, null, SortOrder.BY_PRIORITY)
 
         assertThat(result.associate { it.task.id to it.categoryName })
@@ -74,14 +74,14 @@ class TaskFilterAndSortTest {
     }
 
     @Test
-    fun `tarefa sem categoria mostra Sem Categoria`() {
+    fun taskWithoutCategory_showsNoCategoryLabel() {
         val result = filterAndSortTasks(listOf(emailMedium), categories, null, SortOrder.BY_PRIORITY)
 
         assertThat(result.single().categoryName).isEqualTo("Sem Categoria")
     }
 
     @Test
-    fun `tarefa com categoria apagada mostra Sem Categoria`() {
+    fun taskWithDeletedCategory_showsNoCategoryLabel() {
         val orphan = reportHigh.copy(categoryId = "c-apagada")
 
         val result = filterAndSortTasks(listOf(orphan), categories, null, SortOrder.BY_PRIORITY)
@@ -89,10 +89,10 @@ class TaskFilterAndSortTest {
         assertThat(result.single().categoryName).isEqualTo("Sem Categoria")
     }
 
-    // ---------- Ordenação ----------
+    // ---------- Sorting ----------
 
     @Test
-    fun `ordenar por prioridade poe alta antes de media e baixa`() {
+    fun sortByPriority_putsHighBeforeMediumAndLow() {
         val result = filterAndSortTasks(tasks, categories, null, SortOrder.BY_PRIORITY)
 
         assertThat(result.map { it.task.priority })
@@ -100,31 +100,31 @@ class TaskFilterAndSortTest {
     }
 
     @Test
-    fun `na mesma prioridade a tarefa criada mais recentemente aparece primeiro`() {
+    fun samePriority_mostRecentlyCreatedTaskComesFirst() {
         val result = filterAndSortTasks(tasks, categories, null, SortOrder.BY_PRIORITY)
 
-        // t4 foi criada depois de t1, ambas de prioridade alta
+        // t4 was created after t1, both with high priority
         assertThat(result.ids()).containsExactly("t4", "t1", "t3", "t2").inOrder()
     }
 
     @Test
-    fun `ordenar por prazo poe o prazo mais proximo primeiro e as sem prazo no fim`() {
+    fun sortByDueDate_putsNearestDueDateFirstAndTasksWithoutDueDateLast() {
         val result = filterAndSortTasks(tasks, categories, null, SortOrder.BY_DUE_DATE)
 
-        // prazos: t2 = 1001, t4 = 1003, t1 = 1005, t3 = sem prazo
+        // due dates: t2 = 1001, t4 = 1003, t1 = 1005, t3 = no due date
         assertThat(result.ids()).containsExactly("t2", "t4", "t1", "t3").inOrder()
     }
 
     @Test
-    fun `ordenar por data de criacao poe as mais recentes primeiro`() {
+    fun sortByCreationDate_putsNewestFirst() {
         val result = filterAndSortTasks(tasks, categories, null, SortOrder.BY_CREATION_DATE)
 
-        // criação: t2 = 1003, t4 = 1002, t3 = 1001, t1 = 1000
+        // created: t2 = 1003, t4 = 1002, t3 = 1001, t1 = 1000
         assertThat(result.ids()).containsExactly("t2", "t4", "t3", "t1").inOrder()
     }
 
     @Test
-    fun `filtro e ordenacao funcionam juntos`() {
+    fun filterAndSort_workTogether() {
         val extraHigh = Task(
             id = "t5", title = "Entregar proposta", priority = Priority.HIGH, categoryId = home.id,
             creationDate = 999 * day, dueDate = 1_002 * day
@@ -132,12 +132,12 @@ class TaskFilterAndSortTest {
 
         val result = filterAndSortTasks(tasks + extraHigh, categories, Priority.HIGH, SortOrder.BY_DUE_DATE)
 
-        // só prioridade alta, por prazo: t5 = 1002, t4 = 1003, t1 = 1005
+        // high priority only, by due date: t5 = 1002, t4 = 1003, t1 = 1005
         assertThat(result.ids()).containsExactly("t5", "t4", "t1").inOrder()
     }
 
     @Test
-    fun `ordenar nao altera a lista original`() {
+    fun sorting_doesNotChangeOriginalList() {
         val original = tasks.toList()
 
         filterAndSortTasks(tasks, categories, Priority.HIGH, SortOrder.BY_CREATION_DATE)

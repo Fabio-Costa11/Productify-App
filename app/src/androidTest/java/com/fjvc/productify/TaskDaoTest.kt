@@ -24,12 +24,12 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun base_de_dados_nova_nao_tem_tarefas() {
+    fun newDatabase_hasNoTasks() {
         assertThat(taskDao.getAllTasks().getOrAwaitValue()).isEmpty()
     }
 
     @Test
-    fun inserir_e_ler_todas_as_tarefas() = runTest {
+    fun insertedTasks_areAllReadBack() = runTest {
         taskDao.insert(report)
         taskDao.insert(shopping)
 
@@ -37,18 +37,18 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun ler_tarefa_por_id_devolve_todos_os_campos() = runTest {
+    fun readTaskById_returnsAllFields() = runTest {
         taskDao.insert(report)
         taskDao.insert(shopping)
 
         val read = taskDao.getTaskById("t1").getOrAwaitValue()
 
-        // data class: compara id, título, prioridade (via Converters), categoria, criação e prazo
+        // data class: compares id, title, priority (via Converters), category, creation date and due date
         assertThat(read).isEqualTo(report)
     }
 
     @Test
-    fun tarefa_sem_prazo_e_sem_categoria_guarda_nulos() = runTest {
+    fun taskWithoutDueDateOrCategory_storesNulls() = runTest {
         taskDao.insert(shopping)
 
         val read = taskDao.getTaskById("t2").getOrAwaitValue()
@@ -58,15 +58,15 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun tarefa_inexistente_por_id_emite_null() {
-        // O tipo em Kotlin é LiveData<Task>, mas o Room emite null; o EditTaskActivity já trata esse caso.
+    fun nonexistentTaskById_emitsNull() {
+        // The Kotlin type is LiveData<Task>, but Room emits null; EditTaskActivity already handles that case.
         val read: Task? = taskDao.getTaskById("nao-existe").getOrAwaitValue()
 
         assertThat(read).isNull()
     }
 
     @Test
-    fun atualizar_tarefa_muda_os_campos() = runTest {
+    fun updateTask_changesFields() = runTest {
         taskDao.insert(report)
         val edited = report.copy(title = "Relatório final", priority = Priority.MEDIUM, dueDate = null)
 
@@ -77,14 +77,14 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun atualizar_tarefa_inexistente_nao_a_cria() = runTest {
+    fun updateNonexistentTask_doesNotCreateIt() = runTest {
         taskDao.update(report)
 
         assertThat(taskDao.getAllTasks().getOrAwaitValue()).isEmpty()
     }
 
     @Test
-    fun apagar_tarefa_remove_so_essa() = runTest {
+    fun deleteTask_removesOnlyThatOne() = runTest {
         taskDao.insert(report)
         taskDao.insert(shopping)
 
@@ -94,7 +94,7 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun inserir_com_o_mesmo_id_substitui_a_tarefa() = runTest {
+    fun insertWithSameId_replacesTask() = runTest {
         taskDao.insert(report)
 
         taskDao.insert(report.copy(title = "Substituída"))
@@ -105,7 +105,7 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun lista_de_tarefas_observada_atualiza_depois_de_inserir() = runTest {
+    fun observedTaskList_updatesAfterInsert() = runTest {
         val liveTasks = taskDao.getAllTasks()
         assertThat(liveTasks.getOrAwaitValue()).isEmpty()
 
@@ -115,7 +115,7 @@ class TaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun todas_as_prioridades_fazem_ida_e_volta_na_base_de_dados() = runTest {
+    fun allPriorities_roundTripThroughDatabase() = runTest {
         Priority.entries.forEachIndexed { i, priority ->
             taskDao.insert(Task(id = "p$i", title = priority.name, priority = priority))
         }
