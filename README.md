@@ -80,6 +80,10 @@ Todo o código está no pacote `com.fjvc.productify`:
 - Alguns textos ("Hoje", "Ontem", "Sem Categoria") estão fixos no código e aparecem em português mesmo com a interface em inglês.
 - Planeado: exportar e importar dados, mais estatísticas de hábitos e correr os testes instrumentados no CI.
 
+## Licença
+
+Distribuído sob a licença MIT. Ver [LICENSE](LICENSE).
+
 ## Autor
 
 Fábio Costa · [GitHub](https://github.com/Fabio-Costa11) · [LinkedIn](https://www.linkedin.com/in/junioc88)
