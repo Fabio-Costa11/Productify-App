@@ -12,8 +12,15 @@ import java.util.Locale
 import javax.inject.Inject
 
 sealed class HistoryListItem {
-    data class DateItem(val date: String) : HistoryListItem()
+    data class DateItem(val header: DayHeader) : HistoryListItem()
     data class TaskItem(val completedTask: CompletedTask) : HistoryListItem()
+}
+
+/** Cabeçalho de um dia no histórico; o texto de Today/Yesterday é escolhido pelo HistoryAdapter na língua do telemóvel. */
+sealed class DayHeader {
+    data object Today : DayHeader()
+    data object Yesterday : DayHeader()
+    data class Date(val text: String) : DayHeader()
 }
 
 @HiltViewModel
@@ -54,10 +61,10 @@ class HistoryViewModel @Inject constructor(
 
         val groupedItems = mutableListOf<HistoryListItem>()
         val groupedByDate = tasks.sortedByDescending { it.completionDate }
-            .groupBy { formatDate(it.completionDate) }
+            .groupBy { dayHeader(it.completionDate) }
 
-        groupedByDate.forEach { (date, taskItems) ->
-            groupedItems.add(HistoryListItem.DateItem(date))
+        groupedByDate.forEach { (header, taskItems) ->
+            groupedItems.add(HistoryListItem.DateItem(header))
             groupedItems.addAll(taskItems.map { HistoryListItem.TaskItem(it) })
         }
         return groupedItems
@@ -87,15 +94,15 @@ class HistoryViewModel @Inject constructor(
         return dailyCounts
     }
 
-    private fun formatDate(timestamp: Long): String {
+    private fun dayHeader(timestamp: Long): DayHeader {
         val today = Calendar.getInstance()
         val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
         val taskDate = Calendar.getInstance().apply { timeInMillis = timestamp }
 
         return when {
-            isSameDay(today, taskDate) -> "Hoje"
-            isSameDay(yesterday, taskDate) -> "Ontem"
-            else -> SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(timestamp)
+            isSameDay(today, taskDate) -> DayHeader.Today
+            isSameDay(yesterday, taskDate) -> DayHeader.Yesterday
+            else -> DayHeader.Date(SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(timestamp))
         }
     }
 

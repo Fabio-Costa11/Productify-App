@@ -63,7 +63,12 @@ class HistoryAdapter(
     class DateViewHolder private constructor(private val binding: HistoryDateHeaderBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: HistoryListItem.DateItem) {
-            binding.dateHeaderText.text = item.date
+            val context = binding.root.context
+            binding.dateHeaderText.text = when (val header = item.header) {
+                DayHeader.Today -> context.getString(R.string.date_today)
+                DayHeader.Yesterday -> context.getString(R.string.date_yesterday)
+                is DayHeader.Date -> header.text
+            }
         }
 
         companion object {
@@ -78,7 +83,7 @@ class HistoryAdapter(
 
 class HistoryDiffCallback : DiffUtil.ItemCallback<HistoryListItem>() {
     override fun areItemsTheSame(oldItem: HistoryListItem, newItem: HistoryListItem): Boolean {
-        return oldItem is HistoryListItem.DateItem && newItem is HistoryListItem.DateItem && oldItem.date == newItem.date ||
+        return oldItem is HistoryListItem.DateItem && newItem is HistoryListItem.DateItem && oldItem.header == newItem.header ||
                 oldItem is HistoryListItem.TaskItem && newItem is HistoryListItem.TaskItem && oldItem.completedTask.id == newItem.completedTask.id
     }
 

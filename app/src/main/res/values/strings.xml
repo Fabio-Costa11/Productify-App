@@ -26,6 +26,7 @@
     <string name="toast_habit_check_in_failed">Já fez check-in hoje.</string>
     <string name="toast_error_task_id_not_found">Erro: ID da tarefa não encontrado.</string>
     <string name="toast_error_habit_id_not_found">Erro: ID do hábito não encontrado.</string>
+    <string name="toast_habit_added">Hábito \'%1$s\' adicionado!</string>
 
     <!-- Content Descriptions (for Accessibility) -->
     <string name="cd_add_task">Adicionar nova tarefa</string>
@@ -36,6 +37,9 @@
     <string name="cd_select_due_date">Selecionar prazo</string>
     <string name="cd_go_to_focus_mode">Foco</string>
     <string name="cd_delete_item">Apagar item</string>
+    <string name="cd_habit_check_in">Fazer check-in</string>
+    <string name="cd_decrease_progress">Decrementar progresso</string>
+    <string name="cd_increase_progress">Incrementar progresso</string>
 
     <!-- Task Screens (Add/Edit) -->
     <string name="add_task_title">Nova Tarefa</string>
@@ -84,6 +88,12 @@
     <string name="delete_habit_dialog_title">Apagar Hábito</string>
     <string name="delete_habit_dialog_message">Tem a certeza de que quer apagar o hábito \'%1$s\'? Esta ação não pode ser desfeita.</string>
     
+    <!-- Relative Dates (history headers and due dates) -->
+    <string name="date_today">Hoje</string>
+    <string name="date_yesterday">Ontem</string>
+    <string name="date_tomorrow">Amanhã</string>
+    <string name="date_overdue">Atrasado</string>
+
     <!-- History Screen -->
     <string name="history_title">Histórico de Tarefas</string>
     <string name="completed_tasks_header">Tarefas Concluídas</string>
@@ -109,6 +119,12 @@
     <string name="add_category_hint">Adicionar nova categoria</string>
     <string name="delete_category_dialog_title">Apagar Categoria</string>
     <string name="delete_category_dialog_message">Tem a certeza de que quer apagar a categoria \'%1$s\'?</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Lembretes de Tarefas</string>
+    <string name="notification_channel_description">Canal para notificações de lembretes de tarefas.</string>
+    <string name="notification_default_title">Lembrete de Tarefa</string>
+    <string name="notification_default_content">A sua tarefa está a vencer.</string>
 
     <!-- Focus Mode Screen -->
     <string name="focus_mode_title">Modo Foco</string>

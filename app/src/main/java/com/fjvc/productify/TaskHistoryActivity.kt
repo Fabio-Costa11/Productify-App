@@ -102,7 +102,7 @@ class TaskHistoryActivity : AppCompatActivity() {
             entries.add(BarEntry((6 - i).toFloat(), (tasksPerDay[dayLabel] ?: 0).toFloat()))
         }
 
-        val dataSet = BarDataSet(entries, "Tarefas Concluídas").apply {
+        val dataSet = BarDataSet(entries, getString(R.string.completed_tasks_header)).apply {
             color = ContextCompat.getColor(this@TaskHistoryActivity, R.color.flowtask_blue_main)
             valueTextColor = getThemeTextColor()
             valueTextSize = 10f

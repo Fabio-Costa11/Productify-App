@@ -18,8 +18,8 @@ class NotificationReceiver : BroadcastReceiver() {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         val notificationId = intent.getIntExtra(NOTIFICATION_ID, 0)
-        val title = intent.getStringExtra(NOTIFICATION_TITLE) ?: "Lembrete de Tarefa"
-        val content = intent.getStringExtra(NOTIFICATION_CONTENT) ?: "A sua tarefa está a vencer."
+        val title = intent.getStringExtra(NOTIFICATION_TITLE) ?: context.getString(R.string.notification_default_title)
+        val content = intent.getStringExtra(NOTIFICATION_CONTENT) ?: context.getString(R.string.notification_default_content)
 
         val notification = NotificationCompat.Builder(context, ProductifyApplication.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification) // Precisaremos de criar este ícone

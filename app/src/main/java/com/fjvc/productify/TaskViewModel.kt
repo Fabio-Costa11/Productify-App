@@ -79,7 +79,7 @@ class TaskViewModel @Inject constructor(
 }
 
 /**
- * Filtra por prioridade (null = todas), junta o nome da categoria e ordena.
+ * Filtra por prioridade (null = todas), junta o nome da categoria (null se não tiver) e ordena.
  * Função pura, separada do TaskViewModel para poder ser testada sem Android.
  */
 internal fun filterAndSortTasks(
@@ -91,8 +91,7 @@ internal fun filterAndSortTasks(
     val filteredTasks = if (filter == null) tasks else tasks.filter { it.priority == filter }
 
     val tasksWithCategory = filteredTasks.map { task ->
-        val categoryName = categories.find { it.id == task.categoryId }?.name ?: "Sem Categoria"
-        TaskWithCategory(task, categoryName)
+        TaskWithCategory(task, categories.find { it.id == task.categoryId }?.name)
     }
 
     return when (sortOrder) {

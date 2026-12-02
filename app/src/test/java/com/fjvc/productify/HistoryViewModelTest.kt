@@ -19,7 +19,7 @@ import java.util.TimeZone
 
 /**
  * Tests for HistoryViewModel with a fake CompletedTaskDao:
- * - groupedCompletedTasks: list on the History screen, with "Hoje" (today), "Ontem" (yesterday) or date headers;
+ * - groupedCompletedTasks: list on the History screen, with Today, Yesterday or date headers;
  * - tasksPerDay: values of the bar chart for the last 7 days (key = abbreviated weekday).
  *
  * The ViewModel uses the real clock; the tests fix the locale (pt-PT) and the time zone (Europe/Lisbon)
@@ -139,7 +139,7 @@ class HistoryViewModelTest {
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
 
-        assertThat(viewModel.items()).containsExactly(DateItem("Hoje"), TaskItem(task)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Today), TaskItem(task)).inOrder()
     }
 
     @Test
@@ -148,7 +148,7 @@ class HistoryViewModelTest {
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
 
-        assertThat(viewModel.items()).containsExactly(DateItem("Ontem"), TaskItem(task)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Yesterday), TaskItem(task)).inOrder()
     }
 
     @Test
@@ -157,7 +157,7 @@ class HistoryViewModelTest {
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(task)))
 
-        assertThat(viewModel.items()).containsExactly(DateItem("15 março 2026"), TaskItem(task)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Date("15 março 2026")), TaskItem(task)).inOrder()
     }
 
     @Test
@@ -171,9 +171,9 @@ class HistoryViewModelTest {
         val viewModel = createViewModel(dao)
 
         assertThat(viewModel.items()).containsExactly(
-            DateItem("Hoje"), TaskItem(todayEvening), TaskItem(todayMorning),
-            DateItem("Ontem"), TaskItem(yesterday),
-            DateItem("15 março 2026"), TaskItem(march)
+            DateItem(DayHeader.Today), TaskItem(todayEvening), TaskItem(todayMorning),
+            DateItem(DayHeader.Yesterday), TaskItem(yesterday),
+            DateItem(DayHeader.Date("15 março 2026")), TaskItem(march)
         ).inOrder()
     }
 
@@ -184,8 +184,8 @@ class HistoryViewModelTest {
 
         val viewModel = createViewModel(FakeCompletedTaskDao(listOf(march, april)))
 
-        assertThat(viewModel.items().filterIsInstance<DateItem>().map { it.date })
-            .containsExactly("15 abril 2026", "15 março 2026").inOrder()
+        assertThat(viewModel.items().filterIsInstance<DateItem>().map { it.header })
+            .containsExactly(DayHeader.Date("15 abril 2026"), DayHeader.Date("15 março 2026")).inOrder()
     }
 
     // ---------- Chart: tasks per day (last 7 days) ----------
@@ -247,7 +247,7 @@ class HistoryViewModelTest {
         val task = completed("a", daysAgoAt(0, 10))
         dao.emit(listOf(task))
 
-        assertThat(viewModel.items()).containsExactly(DateItem("Hoje"), TaskItem(task)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Today), TaskItem(task)).inOrder()
         assertThat(viewModel.chart()[weekdayLabel(0)]).isEqualTo(1)
     }
 
@@ -261,7 +261,7 @@ class HistoryViewModelTest {
         viewModel.deleteFromHistory(remove)
 
         assertThat(dao.deleted).containsExactly(remove)
-        assertThat(viewModel.items()).containsExactly(DateItem("Hoje"), TaskItem(keep)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Today), TaskItem(keep)).inOrder()
     }
 
     @Test
@@ -273,7 +273,7 @@ class HistoryViewModelTest {
 
         viewModel.deleteFromHistory(yesterday)
 
-        assertThat(viewModel.items()).containsExactly(DateItem("Hoje"), TaskItem(today)).inOrder()
+        assertThat(viewModel.items()).containsExactly(DateItem(DayHeader.Today), TaskItem(today)).inOrder()
     }
 
     @Test

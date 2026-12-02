@@ -74,19 +74,19 @@ class TaskFilterAndSortTest {
     }
 
     @Test
-    fun taskWithoutCategory_showsNoCategoryLabel() {
+    fun taskWithoutCategory_hasNoCategoryName() {
         val result = filterAndSortTasks(listOf(emailMedium), categories, null, SortOrder.BY_PRIORITY)
 
-        assertThat(result.single().categoryName).isEqualTo("Sem Categoria")
+        assertThat(result.single().categoryName).isNull()
     }
 
     @Test
-    fun taskWithDeletedCategory_showsNoCategoryLabel() {
+    fun taskWithDeletedCategory_hasNoCategoryName() {
         val orphan = reportHigh.copy(categoryId = "c-apagada")
 
         val result = filterAndSortTasks(listOf(orphan), categories, null, SortOrder.BY_PRIORITY)
 
-        assertThat(result.single().categoryName).isEqualTo("Sem Categoria")
+        assertThat(result.single().categoryName).isNull()
     }
 
     // ---------- Sorting ----------

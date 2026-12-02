@@ -9,7 +9,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.fjvc.productify.databinding.HabitItemBinding
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class HabitAdapter(
     private val onCheckInClick: (Habit) -> Unit,
@@ -97,7 +99,8 @@ class HabitAdapter(
         
         private fun updateWeeklyProgress(habit: Habit) {
             binding.weekProgressView.removeAllViews()
-            val daysOfWeek = listOf("D", "S", "T", "Q", "Q", "S", "S")
+            // Inicial do dia na língua do telemóvel: D S T Q Q S S em português, S M T W T F S em inglês
+            val dayInitial = SimpleDateFormat("EEEEE", Locale.getDefault())
             val today = Calendar.getInstance()
             val startOfWeek = today.clone() as Calendar
             startOfWeek.firstDayOfWeek = Calendar.SUNDAY
@@ -109,7 +112,7 @@ class HabitAdapter(
                 val day = startOfWeek.clone() as Calendar
                 day.add(Calendar.DAY_OF_WEEK, i)
                 val dayTextView = LayoutInflater.from(itemView.context).inflate(R.layout.day_of_week, binding.weekProgressView, false) as TextView
-                dayTextView.text = daysOfWeek[day.get(Calendar.DAY_OF_WEEK) - 1]
+                dayTextView.text = dayInitial.format(day.time)
                 
                 val progress = progressByDay[dayIndex(day.timeInMillis)] ?: 0
 

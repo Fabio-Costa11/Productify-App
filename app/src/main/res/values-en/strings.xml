@@ -26,6 +26,7 @@
     <string name="toast_habit_check_in_failed">Already checked in today.</string>
     <string name="toast_error_task_id_not_found">Error: Task ID not found.</string>
     <string name="toast_error_habit_id_not_found">Error: Habit ID not found.</string>
+    <string name="toast_habit_added">Habit \'%1$s\' added!</string>
 
     <!-- Content Descriptions (for Accessibility) -->
     <string name="cd_add_task">Add new task</string>
@@ -36,6 +37,9 @@
     <string name="cd_select_due_date">Select due date</string>
     <string name="cd_go_to_focus_mode">Focus</string>
     <string name="cd_delete_item">Delete item</string>
+    <string name="cd_habit_check_in">Check in</string>
+    <string name="cd_decrease_progress">Decrease progress</string>
+    <string name="cd_increase_progress">Increase progress</string>
 
     <!-- Task Screens (Add/Edit) -->
     <string name="add_task_title">New Task</string>
@@ -84,6 +88,12 @@
     <string name="delete_habit_dialog_title">Delete Habit</string>
     <string name="delete_habit_dialog_message">Are you sure you want to delete the habit \'%1$s\'? This action cannot be undone.</string>
     
+    <!-- Relative Dates (history headers and due dates) -->
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_tomorrow">Tomorrow</string>
+    <string name="date_overdue">Overdue</string>
+
     <!-- History Screen -->
     <string name="history_title">Task History</string>
     <string name="completed_tasks_header">Completed Tasks</string>
@@ -109,6 +119,12 @@
     <string name="add_category_hint">Add new category</string>
     <string name="delete_category_dialog_title">Delete Category</string>
     <string name="delete_category_dialog_message">Are you sure you want to delete the category \'%1$s\'?</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Task Reminders</string>
+    <string name="notification_channel_description">Channel for task reminder notifications.</string>
+    <string name="notification_default_title">Task Reminder</string>
+    <string name="notification_default_content">Your task is due soon.</string>
 
     <!-- Focus Mode Screen -->
     <string name="focus_mode_title">Focus Mode</string>

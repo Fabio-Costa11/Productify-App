@@ -37,7 +37,7 @@ class AddHabitActivity : AppCompatActivity() {
         binding.buttonSaveHabit.setOnClickListener {
             val habitName = binding.editTextHabitName.text.toString()
             if (habitName.isBlank()) {
-                Toast.makeText(this, "O nome do hábito não pode estar vazio.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.habit_empty_error, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -65,7 +65,7 @@ class AddHabitActivity : AppCompatActivity() {
             )
 
             habitViewModel.addHabit(newHabit)
-            Toast.makeText(this, "Hábito '$habitName' adicionado!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_habit_added, habitName), Toast.LENGTH_SHORT).show()
             finish()
         }
     }

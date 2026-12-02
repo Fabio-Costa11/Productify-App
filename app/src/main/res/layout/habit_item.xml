@@ -66,7 +66,7 @@
                 android:insetRight="0dp"
                 android:insetBottom="0dp"
                 app:icon="@drawable/ic_add"
-                android:contentDescription="Fazer check-in"
+                android:contentDescription="@string/cd_habit_check_in"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="32dp"
@@ -91,7 +91,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     app:icon="@drawable/ic_remove"
-                    android:contentDescription="Decrementar progresso"
+                    android:contentDescription="@string/cd_decrease_progress"
                     app:iconPadding="0dp"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.SmallComponent"
                     app:cornerRadius="24dp"/>
@@ -111,7 +111,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     app:icon="@drawable/ic_add"
-                    android:contentDescription="Incrementar progresso"
+                    android:contentDescription="@string/cd_increase_progress"
                     app:iconPadding="0dp"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.SmallComponent"
                     app:cornerRadius="24dp"/>

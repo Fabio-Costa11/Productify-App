@@ -52,7 +52,7 @@ class TaskWithCategoryTest : DatabaseTest() {
 
         val result = tasksWithCategoryFromDatabase().associate { it.task.id to it.categoryName }
 
-        assertThat(result).containsExactly("t1", "Trabalho", "t2", "Casa", "t3", "Sem Categoria")
+        assertThat(result).containsExactly("t1", "Trabalho", "t2", "Casa", "t3", null)
     }
 
     @Test
@@ -68,13 +68,13 @@ class TaskWithCategoryTest : DatabaseTest() {
     }
 
     @Test
-    fun afterCategoryDeleted_taskShowsNoCategoryLabel() = runTest {
+    fun afterCategoryDeleted_taskHasNoCategoryName() = runTest {
         insertAll()
 
         categoryDao.delete(work)
 
         val names = tasksWithCategoryFromDatabase().associate { it.task.id to it.categoryName }
-        assertThat(names["t1"]).isEqualTo("Sem Categoria")
+        assertThat(names).containsEntry("t1", null)
         assertThat(names["t2"]).isEqualTo("Casa")
     }
 

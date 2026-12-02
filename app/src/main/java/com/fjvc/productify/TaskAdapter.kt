@@ -56,6 +56,7 @@ class TaskAdapter(
             // Category chip
             binding.taskCategoryChip.isVisible = task.categoryId != null
             binding.taskCategoryChip.text = taskWithCategory.categoryName
+                ?: itemView.context.getString(R.string.no_category)
 
             // Due date
             if (task.dueDate != null) {
@@ -87,9 +88,9 @@ class TaskAdapter(
             val daysDiff = (diff / (1000 * 60 * 60 * 24)).toInt()
 
             return when {
-                daysDiff < 0 -> Pair("Atrasado", R.color.flowtask_red_urgent)
-                daysDiff == 0 -> Pair("Hoje", R.color.flowtask_orange_alert)
-                daysDiff == 1 -> Pair("Amanhã", R.color.flowtask_blue_main)
+                daysDiff < 0 -> Pair(context.getString(R.string.date_overdue), R.color.flowtask_red_urgent)
+                daysDiff == 0 -> Pair(context.getString(R.string.date_today), R.color.flowtask_orange_alert)
+                daysDiff == 1 -> Pair(context.getString(R.string.date_tomorrow), R.color.flowtask_blue_main)
                 else -> {
                     val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                     Pair(sdf.format(dueDate), R.color.light_text_secondary)
