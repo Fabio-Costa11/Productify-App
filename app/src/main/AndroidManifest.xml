@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:name=".ProductifyApplication"
@@ -35,6 +36,14 @@
         <activity android:name=".CategorySelectionActivity" />
 
         <receiver android:name=".NotificationReceiver" android:enabled="true"/>
+        <!-- Volta a agendar os lembretes depois de o telemóvel reiniciar (o sistema envia BOOT_COMPLETED mesmo sem exported) -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

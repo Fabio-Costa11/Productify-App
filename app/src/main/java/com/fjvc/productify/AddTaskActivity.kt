@@ -13,14 +13,12 @@ import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import java.util.UUID
 
 @AndroidEntryPoint
 class AddTaskActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAddTaskBinding
     private val taskViewModel: TaskViewModel by viewModels()
-    private lateinit var notificationScheduler: NotificationScheduler
 
     private var selectedCategoryId: String? = null
     private var selectedCategoryName: String? = null
@@ -41,8 +39,6 @@ class AddTaskActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAddTaskBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        
-        notificationScheduler = NotificationScheduler(this)
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -108,31 +104,10 @@ class AddTaskActivity : AppCompatActivity() {
                 else -> Priority.MEDIUM
             }
 
-            val newTaskId = UUID.randomUUID().hashCode()
-            
-            taskViewModel.addTask(taskTitle, selectedPriority, selectedCategoryId, selectedDueDate)
+            val hasReminder = binding.reminderSwitch.isChecked && selectedDueDate != null
+            taskViewModel.addTask(taskTitle, selectedPriority, selectedCategoryId, selectedDueDate, hasReminder)
 
-            if (binding.reminderSwitch.isChecked && selectedDueDate != null) {
-                val notificationTime = calculateNotificationTime(selectedDueDate!!)
-                notificationScheduler.scheduleNotification(
-                    taskId = newTaskId,
-                    title = getString(R.string.reminder_label),
-                    content = taskTitle,
-                    timeInMillis = notificationTime
-                )
-            }
-            
             finish()
         }
-    }
-
-    private fun calculateNotificationTime(dueDate: Long): Long {
-        val calendar = Calendar.getInstance()
-        calendar.timeInMillis = dueDate
-        // Definir o lembrete para as 9h da manhã do dia do prazo
-        calendar.set(Calendar.HOUR_OF_DAY, 9)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        return calendar.timeInMillis
     }
 }

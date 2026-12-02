@@ -124,4 +124,23 @@ class TaskDaoTest : DatabaseTest() {
 
         assertThat(read).containsExactly("HIGH", Priority.HIGH, "MEDIUM", Priority.MEDIUM, "LOW", Priority.LOW)
     }
+
+    @Test
+    fun reminderFlag_roundTripsThroughDatabase() = runTest {
+        taskDao.insert(report.copy(hasReminder = true))
+        taskDao.insert(shopping)
+
+        val read = taskDao.getAllTasks().getOrAwaitValue().associate { it.id to it.hasReminder }
+
+        assertThat(read).containsExactly("t1", true, "t2", false)
+    }
+
+    @Test
+    fun tasksWithReminder_onlyIncludesTasksWithReminderAndDueDate() = runTest {
+        taskDao.insert(report.copy(hasReminder = true))                        // reminder and due date
+        taskDao.insert(shopping.copy(hasReminder = true))                      // reminder but no due date
+        taskDao.insert(report.copy(id = "t3", hasReminder = false))            // due date but no reminder
+
+        assertThat(taskDao.getTasksWithReminder()).containsExactly(report.copy(hasReminder = true))
+    }
 }

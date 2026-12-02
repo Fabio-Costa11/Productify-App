@@ -6,11 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 
-class NotificationScheduler(private val context: Context) {
+class NotificationScheduler(private val context: Context) : ReminderAlarms {
 
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-    fun scheduleNotification(taskId: Int, title: String, content: String, timeInMillis: Long) {
+    override fun scheduleNotification(taskId: Int, title: String, content: String, timeInMillis: Long) {
         val intent = Intent(context, NotificationReceiver::class.java).apply {
             putExtra(NotificationReceiver.NOTIFICATION_ID, taskId)
             putExtra(NotificationReceiver.NOTIFICATION_TITLE, title)
@@ -36,7 +36,7 @@ class NotificationScheduler(private val context: Context) {
         alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, timeInMillis, pendingIntent)
     }
 
-    fun cancelNotification(taskId: Int) {
+    override fun cancelNotification(taskId: Int) {
         val intent = Intent(context, NotificationReceiver::class.java)
         val pendingIntent = PendingIntent.getBroadcast(
             context,

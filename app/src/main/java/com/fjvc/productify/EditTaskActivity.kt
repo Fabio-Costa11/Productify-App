@@ -21,7 +21,6 @@ class EditTaskActivity : AppCompatActivity() {
     private lateinit var binding: ActivityEditTaskBinding
     private val taskViewModel: TaskViewModel by viewModels()
     private val categoryViewModel: CategoryViewModel by viewModels()
-    private lateinit var notificationScheduler: NotificationScheduler
 
     private var currentTask: Task? = null
     private var selectedCategoryId: String? = null
@@ -46,8 +45,6 @@ class EditTaskActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityEditTaskBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        notificationScheduler = NotificationScheduler(this)
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -100,6 +97,7 @@ class EditTaskActivity : AppCompatActivity() {
             Priority.MEDIUM -> binding.priorityToggleGroup.check(R.id.priority_medium_button)
             Priority.LOW -> binding.priorityToggleGroup.check(R.id.priority_low_button)
         }
+        binding.reminderSwitch.isChecked = task.hasReminder
         updateDueDateText()
     }
     
@@ -145,35 +143,15 @@ class EditTaskActivity : AppCompatActivity() {
 
         val taskToUpdate = currentTask ?: return
 
-        notificationScheduler.cancelNotification(taskToUpdate.id.hashCode())
-
-        if (binding.reminderSwitch.isChecked && selectedDueDate != null) {
-            val notificationTime = calculateNotificationTime(selectedDueDate!!)
-            notificationScheduler.scheduleNotification(
-                taskId = taskToUpdate.id.hashCode(),
-                title = getString(R.string.reminder_label),
-                content = updatedTitle,
-                timeInMillis = notificationTime
-            )
-        }
-
         val updatedTask = taskToUpdate.copy(
             title = updatedTitle,
             priority = updatedPriority,
             categoryId = selectedCategoryId,
-            dueDate = selectedDueDate
+            dueDate = selectedDueDate,
+            hasReminder = binding.reminderSwitch.isChecked && selectedDueDate != null
         )
         
         taskViewModel.updateTask(updatedTask)
         finish()
-    }
-
-    private fun calculateNotificationTime(dueDate: Long): Long {
-        return Calendar.getInstance().apply {
-            timeInMillis = dueDate
-            set(Calendar.HOUR_OF_DAY, 9)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-        }.timeInMillis
     }
 }

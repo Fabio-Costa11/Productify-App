@@ -1,5 +1,6 @@
 package com.fjvc.productify
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -33,7 +34,10 @@ data class Task(
     val priority: Priority,
     val categoryId: String? = null,
     val creationDate: Long = System.currentTimeMillis(),
-    val dueDate: Long? = null // Novo campo para o prazo
+    val dueDate: Long? = null, // Novo campo para o prazo
+    /** Lembrete às 09:00 do dia do prazo; fica guardado para ser reagendado depois de reiniciar o telemóvel. */
+    @ColumnInfo(defaultValue = "0")
+    val hasReminder: Boolean = false
 ) {
     fun getFormattedDate(): String {
         val date = Date(creationDate)

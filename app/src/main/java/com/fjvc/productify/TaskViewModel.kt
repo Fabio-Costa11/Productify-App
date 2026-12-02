@@ -18,7 +18,7 @@ class TaskViewModel @Inject constructor(
     private val completedTaskDao: CompletedTaskDao
 ) : ViewModel() {
 
-    private val notificationScheduler = NotificationScheduler(app)
+    private val reminders = TaskReminders(app)
     private val _allTasks = taskDao.getAllTasks()
     private val _allCategories = categoryDao.getAllCategories()
     
@@ -49,21 +49,25 @@ class TaskViewModel @Inject constructor(
 
     fun getTaskById(taskId: String): LiveData<Task> = taskDao.getTaskById(taskId)
 
-    fun addTask(title: String, priority: Priority, categoryId: String?, dueDate: Long?) {
+    fun addTask(title: String, priority: Priority, categoryId: String?, dueDate: Long?, hasReminder: Boolean) {
+        val task = Task(title = title, priority = priority, categoryId = categoryId, dueDate = dueDate, hasReminder = hasReminder)
+        // Os alarmes são tratados já, e não dentro do launch: o ecrã fecha logo a seguir e isso cancela o viewModelScope.
+        reminders.schedule(task)
         viewModelScope.launch {
-            taskDao.insert(Task(title = title, priority = priority, categoryId = categoryId, dueDate = dueDate))
+            taskDao.insert(task)
         }
     }
 
     fun updateTask(task: Task) {
+        reminders.reschedule(task)
         viewModelScope.launch {
             taskDao.update(task)
         }
     }
 
     fun completeTask(task: Task) {
+        reminders.cancel(task)
         viewModelScope.launch {
-            notificationScheduler.cancelNotification(task.id.hashCode())
             completedTaskDao.insert(CompletedTask(id = task.id, title = task.title))
             taskDao.delete(task)
         }

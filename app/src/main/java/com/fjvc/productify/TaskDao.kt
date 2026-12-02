@@ -24,4 +24,8 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     fun getTaskById(taskId: String): LiveData<Task>
+
+    /** Tarefas com lembrete e prazo; o BootReceiver volta a agendá-las depois de o telemóvel reiniciar. */
+    @Query("SELECT * FROM tasks WHERE hasReminder = 1 AND dueDate IS NOT NULL")
+    suspend fun getTasksWithReminder(): List<Task>
 }
