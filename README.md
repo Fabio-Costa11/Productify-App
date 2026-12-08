@@ -70,15 +70,16 @@ Todo o código está no pacote `com.fjvc.productify`:
 
 **Testes automáticos**
 
-- **Com testes unitários** (JVM, 72 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas e `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias). O GitHub Actions corre-os em cada push e pull request para `main`.
-- **Com testes instrumentados** (emulador ou dispositivo, 42 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias. Ainda não correm no CI.
-- **Ainda sem testes:** interface (Activities, Fragments, adapters), `TaskViewModel`, `HabitViewModel` e `CategoryViewModel`, notificações (`NotificationScheduler`, `NotificationReceiver`), temporizador de foco e migrações da base de dados.
+O GitHub Actions corre todos os testes em cada push e pull request para `main`: os unitários na JVM e os instrumentados num emulador Android 14.
+
+- **Com testes unitários** (JVM, 102 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas, `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias), `TimerViewModel` (temporizador de foco com tempo virtual, incluindo o estado recuperado depois de a app ser fechada pelo sistema) e `TaskReminders` (hora dos lembretes e reagendamento depois de reiniciar o telemóvel, com um AlarmManager falso).
+- **Com testes instrumentados** (emulador ou dispositivo, 47 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias, e a migração da base de dados da versão 3 para a 4.
+- **Ainda sem testes:** interface (Activities, Fragments, adapters), `TaskViewModel`, `HabitViewModel` e `CategoryViewModel`, e as partes das notificações que falam com o Android (`NotificationScheduler`, `NotificationReceiver`, `BootReceiver`).
 
 **Outras limitações**
 
-- A base de dados não exporta o esquema (`exportSchema = false`), o que dificulta migrações futuras e impede testá-las.
-- Alguns textos ("Hoje", "Ontem", "Sem Categoria") estão fixos no código e aparecem em português mesmo com a interface em inglês.
-- Planeado: exportar e importar dados, mais estatísticas de hábitos e correr os testes instrumentados no CI.
+- A base de dados não exporta o esquema (`exportSchema = false`). O teste de migração recria à mão a versão 3; com o esquema exportado, as próximas migrações podiam ser testadas com o `MigrationTestHelper` do Room.
+- Planeado: exportar e importar dados e mais estatísticas de hábitos.
 
 ## Autor
 
