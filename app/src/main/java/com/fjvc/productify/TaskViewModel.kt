@@ -1,6 +1,5 @@
 package com.fjvc.productify
 
-import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
@@ -12,13 +11,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class TaskViewModel @Inject constructor(
-    private val app: Application,
     private val taskDao: TaskDao,
     private val categoryDao: CategoryDao,
-    private val completedTaskDao: CompletedTaskDao
+    private val completedTaskDao: CompletedTaskDao,
+    // Vem do Hilt (alarmes reais); nos testes unitários recebe um TaskReminders com alarmes falsos.
+    private val reminders: TaskReminders
 ) : ViewModel() {
 
-    private val reminders = TaskReminders(app)
     private val _allTasks = taskDao.getAllTasks()
     private val _allCategories = categoryDao.getAllCategories()
     

@@ -72,9 +72,9 @@ Todo o código está no pacote `com.fjvc.productify`:
 
 O GitHub Actions corre todos os testes em cada push e pull request para `main`: os unitários na JVM e os instrumentados num emulador Android 14.
 
-- **Com testes unitários** (JVM, 102 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas, `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias), `TimerViewModel` (temporizador de foco com tempo virtual, incluindo o estado recuperado depois de a app ser fechada pelo sistema) e `TaskReminders` (hora dos lembretes e reagendamento depois de reiniciar o telemóvel, com um AlarmManager falso).
+- **Com testes unitários** (JVM, 120 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas, `TaskViewModel` (lista com filtro e ordenação; adicionar, editar e concluir tarefas, incluindo os alarmes que agenda ou cancela, com DAOs e AlarmManager falsos), `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias), `TimerViewModel` (temporizador de foco com tempo virtual, incluindo o estado recuperado depois de a app ser fechada pelo sistema) e `TaskReminders` (hora dos lembretes e reagendamento depois de reiniciar o telemóvel, com um AlarmManager falso).
 - **Com testes instrumentados** (emulador ou dispositivo, 47 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias, e a migração da base de dados da versão 3 para a 4.
-- **Ainda sem testes:** interface (Activities, Fragments, adapters), `TaskViewModel`, `HabitViewModel` e `CategoryViewModel`, e as partes das notificações que falam com o Android (`NotificationScheduler`, `NotificationReceiver`, `BootReceiver`).
+- **Ainda sem testes:** interface (Activities, Fragments, adapters), `HabitViewModel` e `CategoryViewModel`, e as partes das notificações que falam com o Android (`NotificationScheduler`, `NotificationReceiver`, `BootReceiver`).
 
 **Outras limitações**
 

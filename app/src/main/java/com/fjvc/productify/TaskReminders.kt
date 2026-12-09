@@ -1,8 +1,10 @@
 package com.fjvc.productify
 
 import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Calendar
 import java.util.TimeZone
+import javax.inject.Inject
 
 /** O que o TaskReminders precisa do AlarmManager; é uma interface para os testes unitários usarem um falso. */
 interface ReminderAlarms {
@@ -23,7 +25,9 @@ class TaskReminders(
     private val timeZone: () -> TimeZone = { TimeZone.getDefault() }
 ) {
 
-    constructor(context: Context) : this(
+    /** O que a app usa: alarmes reais do AlarmManager. O Hilt cria-o assim para o TaskViewModel. */
+    @Inject
+    constructor(@ApplicationContext context: Context) : this(
         NotificationScheduler(context),
         { context.getString(R.string.reminder_label) }
     )
