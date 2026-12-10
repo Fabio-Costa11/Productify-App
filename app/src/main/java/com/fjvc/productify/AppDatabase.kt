@@ -6,7 +6,7 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Task::class, Category::class, Habit::class, CompletedTask::class], version = 4, exportSchema = false)
+@Database(entities = [Task::class, Category::class, Habit::class, CompletedTask::class], version = 4, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 

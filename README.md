@@ -73,12 +73,13 @@ Todo o código está no pacote `com.fjvc.productify`:
 O GitHub Actions corre todos os testes em cada push e pull request para `main`: os unitários na JVM e os instrumentados num emulador Android 14.
 
 - **Com testes unitários** (JVM, 120 testes, `./gradlew testDebugUnitTest`): cálculo das sequências de hábitos (incluindo viragens de mês e de ano bissexto), `HabitsRepository` (check-in e progresso), `Converters` do Room, filtro e ordenação de tarefas, `TaskViewModel` (lista com filtro e ordenação; adicionar, editar e concluir tarefas, incluindo os alarmes que agenda ou cancela, com DAOs e AlarmManager falsos), `HistoryViewModel` (histórico agrupado por dia e gráfico dos últimos 7 dias), `TimerViewModel` (temporizador de foco com tempo virtual, incluindo o estado recuperado depois de a app ser fechada pelo sistema) e `TaskReminders` (hora dos lembretes e reagendamento depois de reiniciar o telemóvel, com um AlarmManager falso).
-- **Com testes instrumentados** (emulador ou dispositivo, 47 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias, e a migração da base de dados da versão 3 para a 4.
+- **Com testes instrumentados** (emulador ou dispositivo, 48 testes, `./gradlew connectedDebugAndroidTest`): os quatro DAOs do Room numa base de dados em memória, incluindo a ligação entre tarefas e categorias, e a migração da base de dados da versão 3 para a 4 (a versão 3 é criada a partir do esquema exportado e o resultado é comparado com o esquema exportado da versão 4).
+- **Esquema da base de dados:** o Room exporta um JSON por versão para `app/schemas`, que fica no repositório. O CI falha se uma entidade mudar e o JSON guardado deixar de corresponder; ao mudar uma entidade, sobe-se a versão em `AppDatabase`, escreve-se a migração e guarda-se o JSON novo.
 - **Ainda sem testes:** interface (Activities, Fragments, adapters), `HabitViewModel` e `CategoryViewModel`, e as partes das notificações que falam com o Android (`NotificationScheduler`, `NotificationReceiver`, `BootReceiver`).
 
 **Outras limitações**
 
-- A base de dados não exporta o esquema (`exportSchema = false`). O teste de migração recria à mão a versão 3; com o esquema exportado, as próximas migrações podiam ser testadas com o `MigrationTestHelper` do Room.
+- As migrações 1→2 e 2→3 não têm teste: os esquemas das versões 1 e 2 nunca foram exportados. O da versão 3 foi gerado a partir do último commit com essa versão.
 - Planeado: exportar e importar dados e mais estatísticas de hábitos.
 
 ## Autor

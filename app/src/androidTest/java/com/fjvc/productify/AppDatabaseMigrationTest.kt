@@ -1,7 +1,6 @@
 package com.fjvc.productify
 
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -17,9 +16,10 @@ import org.junit.runner.RunWith
 /**
  * Upgrade of the database from version 3 to 4 (MIGRATION_3_4, new column tasks.hasReminder).
  *
- * Each test creates a database file exactly as version 3 of the app left it, with data, and opens it
- * with the app's migrations (ALL_MIGRATIONS). After migrating, Room checks that the tables match the
- * current entities and throws if they do not, so a wrong migration fails here.
+ * The version 3 database is built from the schema Room exported for it (app/schemas/.../3.json, exported
+ * from the last commit with version 3), so it is exactly what that version of the app created. It is then
+ * opened with the app's migrations (ALL_MIGRATIONS). Room checks the tables against the current entities
+ * when it opens the file, and the first test also compares the result with the exported 4.json.
  */
 @RunWith(AndroidJUnit4::class)
 class AppDatabaseMigrationTest {
@@ -32,19 +32,34 @@ class AppDatabaseMigrationTest {
     private var migrated: AppDatabase? = null
 
     @Before
-    fun deleteOldFile() {
+    fun deleteOldFiles() {
         context.deleteDatabase(DB_NAME)
+        context.deleteDatabase(EXPECTED_DB_NAME)
     }
 
     @After
     fun cleanUp() {
         migrated?.close()
-        context.deleteDatabase(DB_NAME)
+        deleteOldFiles()
+    }
+
+    @Test
+    fun migrate3To4_resultMatchesExportedVersion4Schema() {
+        createDatabaseFromExportedSchema(context, DB_NAME, version = 3)
+        openWithAppMigrations().openHelper.writableDatabase // runs the migration
+        migrated?.close()
+        createDatabaseFromExportedSchema(context, EXPECTED_DB_NAME, version = 4)
+
+        val afterMigration = describeSchema(context.getDatabasePath(DB_NAME))
+        val expected = describeSchema(context.getDatabasePath(EXPECTED_DB_NAME))
+
+        assertThat(afterMigration.keys).containsExactly("tasks", "categories", "habits", "completed_tasks")
+        assertThat(afterMigration).isEqualTo(expected)
     }
 
     @Test
     fun migrate3To4_keepsTasksAndCategories() {
-        createVersion3Database()
+        createVersion3DatabaseWithData()
 
         val db = openWithAppMigrations()
 
@@ -61,7 +76,7 @@ class AppDatabaseMigrationTest {
 
     @Test
     fun migrate3To4_existingTasksHaveNoReminder() = runTest {
-        createVersion3Database()
+        createVersion3DatabaseWithData()
 
         val db = openWithAppMigrations()
 
@@ -71,7 +86,7 @@ class AppDatabaseMigrationTest {
 
     @Test
     fun afterMigration_reminderFlagIsSavedAndRead() = runTest {
-        createVersion3Database()
+        createVersion3DatabaseWithData()
         val db = openWithAppMigrations()
         val report = db.taskDao().getTaskById("t1").getOrAwaitValue()
 
@@ -80,12 +95,9 @@ class AppDatabaseMigrationTest {
         assertThat(db.taskDao().getTasksWithReminder()).containsExactly(report.copy(hasReminder = true))
     }
 
-    /** Database file as version 3 of the app created it, with one category and two tasks. */
-    private fun createVersion3Database() {
-        val file = context.getDatabasePath(DB_NAME)
-        file.parentFile?.mkdirs()
-        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
-            VERSION_3_SCHEMA.forEach(db::execSQL)
+    /** Database as version 3 of the app created it (from 3.json), with one category and two tasks. */
+    private fun createVersion3DatabaseWithData() {
+        createDatabaseFromExportedSchema(context, DB_NAME, version = 3) { db ->
             db.execSQL("INSERT INTO categories (id, name) VALUES ('c1', 'Trabalho')")
             db.execSQL(
                 "INSERT INTO tasks (id, title, priority, categoryId, creationDate, dueDate) " +
@@ -95,7 +107,6 @@ class AppDatabaseMigrationTest {
                 "INSERT INTO tasks (id, title, priority, categoryId, creationDate, dueDate) " +
                     "VALUES ('t2', 'Compras', 'LOW', NULL, 1767312000000, NULL)"
             )
-            db.version = 3
         }
     }
 
@@ -109,20 +120,6 @@ class AppDatabaseMigrationTest {
 
     private companion object {
         const val DB_NAME = "migration-test.db"
-
-        /** Copied from the code Room generated for version 3 (AppDatabase_Impl.createAllTables). */
-        val VERSION_3_SCHEMA = listOf(
-            "CREATE TABLE IF NOT EXISTS `tasks` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `priority` TEXT NOT NULL, " +
-                "`categoryId` TEXT, `creationDate` INTEGER NOT NULL, `dueDate` INTEGER, PRIMARY KEY(`id`), " +
-                "FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
-            "CREATE INDEX IF NOT EXISTS `index_tasks_categoryId` ON `tasks` (`categoryId`)",
-            "CREATE TABLE IF NOT EXISTS `categories` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`id`))",
-            "CREATE TABLE IF NOT EXISTS `habits` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `checkIns` TEXT NOT NULL, " +
-                "`type` TEXT NOT NULL, `frequency` TEXT NOT NULL, `goal` INTEGER NOT NULL, PRIMARY KEY(`id`))",
-            "CREATE TABLE IF NOT EXISTS `completed_tasks` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, " +
-                "`completionDate` INTEGER NOT NULL, PRIMARY KEY(`id`))",
-            "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-            "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '95c6ff955b97dde071056cf768d30152')"
-        )
+        const val EXPECTED_DB_NAME = "migration-expected.db"
     }
 }

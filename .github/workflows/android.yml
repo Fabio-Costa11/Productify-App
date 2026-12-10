@@ -28,6 +28,17 @@ jobs:
       - name: Correr os testes unitários
         run: ./gradlew testDebugUnitTest --no-daemon
 
+      # O build volta a exportar o esquema do Room. Se mudou, alguém alterou uma entidade sem subir a versão
+      # da base de dados (e sem migração) ou não guardou o JSON da versão nova em app/schemas.
+      - name: Confirmar que o esquema do Room no repositório está atualizado
+        run: |
+          if [ -n "$(git status --porcelain -- app/schemas)" ]; then
+            git status --short -- app/schemas
+            git diff -- app/schemas
+            echo "::error::O esquema do Room em app/schemas não corresponde às entidades."
+            exit 1
+          fi
+
       - name: Guardar o relatório se algum teste falhar
         if: failure()
         uses: actions/upload-artifact@v4

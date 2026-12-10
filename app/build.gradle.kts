@@ -46,6 +46,15 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion = libs.versions.kotlin.get()
     }
+    sourceSets {
+        // Os esquemas exportados pelo Room (ver ksp abaixo) vão para os testes instrumentados, que criam as versões antigas a partir deles.
+        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    }
+}
+
+ksp {
+    // O Room escreve um JSON por versão da base de dados em app/schemas; ficam no repositório para testar as migrações.
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
