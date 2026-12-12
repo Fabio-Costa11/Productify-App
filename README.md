@@ -4,6 +4,10 @@
 
 App Android de produtividade para gerir tarefas e acompanhar hábitos diários. Desenvolvida em Kotlin, com interface em XML (View Binding).
 
+📥 **[Descarregar o APK](https://github.com/Fabio-Costa11/Productify-App/releases/latest)** (Android 8.0 ou superior)
+
+> 🇬🇧 **In English:** Productify is an Android app for managing tasks and tracking daily habits, built in Kotlin with an XML (View Binding) UI. It uses MVVM, Room, Hilt, Navigation and coroutines, with reminders via AlarmManager. All data stays on the device. The UI is available in Portuguese and English. It has 168 automated tests (120 JVM unit tests and 48 instrumented Room tests, including a schema migration test), and GitHub Actions runs them all on every push, with the instrumented tests on an Android 14 emulator. A demo APK is available under [Releases](https://github.com/Fabio-Costa11/Productify-App/releases/latest).
+
 ## Capturas de ecrã
 
 <p>

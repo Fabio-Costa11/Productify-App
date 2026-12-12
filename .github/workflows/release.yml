@@ -1,0 +1,42 @@
+name: Release APK
+
+# Ao publicar uma tag "v*" (por exemplo v1.0.2), compila o APK e cria a Release com ele anexado.
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    name: Compilar e publicar o APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o JDK 17 (com cache do Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      # APK de demonstração, assinado com a chave de debug gerada no runner.
+      - name: Compilar o APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Criar a Release com o APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="Productify-${GITHUB_REF_NAME}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK"
+          gh release create "$GITHUB_REF_NAME" "$APK" \
+            --title "Productify ${GITHUB_REF_NAME}" \
+            --notes "APK de demonstração para Android 8.0 ou superior, assinado com uma chave de debug. Para instalar, abre o ficheiro no telemóvel e permite a instalação de apps desta origem. Se já tiveres outra versão instalada a partir de uma Release, desinstala-a primeiro.
+
+          Demo APK for Android 8.0+, signed with a debug key. Open the file on your phone and allow installs from this source. If you installed an earlier release, uninstall it first."
