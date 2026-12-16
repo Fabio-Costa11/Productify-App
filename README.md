@@ -86,6 +86,10 @@ O GitHub Actions corre todos os testes em cada push e pull request para `main`: 
 - As migrações 1→2 e 2→3 não têm teste: os esquemas das versões 1 e 2 nunca foram exportados. O da versão 3 foi gerado a partir do último commit com essa versão.
 - Planeado: exportar e importar dados e mais estatísticas de hábitos.
 
+## Licença
+
+Distribuído sob a licença MIT. Ver [LICENSE](LICENSE).
+
 ## Autor
 
 Fábio Costa · [GitHub](https://github.com/Fabio-Costa11) · [LinkedIn](https://www.linkedin.com/in/junioc88)
