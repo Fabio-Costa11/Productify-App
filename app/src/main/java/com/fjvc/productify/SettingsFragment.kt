@@ -1,15 +1,39 @@
 package com.fjvc.productify
 
 import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDate
 
+@AndroidEntryPoint
 class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
 
     private val historyViewModel: HistoryViewModel by activityViewModels()
+    private val backupViewModel: BackupViewModel by viewModels()
+
+    private var importDialog: AlertDialog? = null
+
+    // Storage Access Framework: o utilizador escolhe onde guardar ou que ficheiro abrir; a app não precisa de permissões.
+    private val createBackupFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
+        uri?.let(backupViewModel::exportBackup)
+    }
+
+    private val openBackupFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        uri?.let(backupViewModel::loadBackup)
+    }
+
+    private val createCsvFile = registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri: Uri? ->
+        uri?.let(backupViewModel::exportTasksCsv)
+    }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
@@ -19,6 +43,48 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             showClearHistoryConfirmationDialog()
             true
         }
+
+        findPreference<Preference>(PREF_EXPORT_BACKUP)?.setOnPreferenceClickListener {
+            createBackupFile.launch("productify-backup-${LocalDate.now()}.json")
+            true
+        }
+        findPreference<Preference>(PREF_IMPORT_BACKUP)?.setOnPreferenceClickListener {
+            // Alguns gestores de ficheiros não dizem que um .json é application/json; a validação trata do resto.
+            openBackupFile.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
+            true
+        }
+        findPreference<Preference>(PREF_EXPORT_CSV)?.setOnPreferenceClickListener {
+            createCsvFile.launch("productify-tasks-${LocalDate.now()}.csv")
+            true
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        backupViewModel.message.observe(viewLifecycleOwner) { event ->
+            event.getContentIfNotHandled()?.let { resId ->
+                Toast.makeText(requireContext(), resId, Toast.LENGTH_LONG).show()
+            }
+        }
+        backupViewModel.busy.observe(viewLifecycleOwner) { busy ->
+            // Enquanto exporta ou importa, as três opções ficam desativadas para não começar outra ao mesmo tempo.
+            listOf(PREF_EXPORT_BACKUP, PREF_IMPORT_BACKUP, PREF_EXPORT_CSV).forEach { key ->
+                findPreference<Preference>(key)?.isEnabled = !busy
+            }
+        }
+        backupViewModel.pendingImport.observe(viewLifecycleOwner) { backup ->
+            importDialog?.dismiss()
+            importDialog = backup?.let { showImportConfirmationDialog(it) }
+        }
+    }
+
+    override fun onDestroyView() {
+        // O pedido de confirmação fica no ViewModel; depois de rodar o ecrã, o diálogo volta a aparecer.
+        importDialog?.setOnDismissListener(null)
+        importDialog?.dismiss()
+        importDialog = null
+        super.onDestroyView()
     }
 
     override fun onResume() {
@@ -47,5 +113,30 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    private fun showImportConfirmationDialog(backup: BackupFile): AlertDialog {
+        val data = backup.data
+        val message = getString(
+            R.string.backup_import_dialog_message,
+            data.tasks.size,
+            data.categories.size,
+            data.habits.size,
+            data.completedTasks.size
+        )
+        return AlertDialog.Builder(requireContext())
+            .setTitle(R.string.backup_import_dialog_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.backup_import_confirm) { _, _ -> backupViewModel.confirmImport() }
+            .setNegativeButton(R.string.cancel, null)
+            // Cancelar, tocar fora ou o botão de voltar: o pedido é esquecido.
+            .setOnDismissListener { backupViewModel.cancelImport() }
+            .show()
+    }
+
+    private companion object {
+        const val PREF_EXPORT_BACKUP = "pref_export_backup"
+        const val PREF_IMPORT_BACKUP = "pref_import_backup"
+        const val PREF_EXPORT_CSV = "pref_export_csv"
     }
 }

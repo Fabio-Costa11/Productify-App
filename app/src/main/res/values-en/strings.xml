@@ -142,4 +142,36 @@
     <string name="timer_start_long_break">Start Long Break</string>
     <string name="ok">OK</string>
 
+    <!-- Backup and export (Settings > Data) -->
+    <string name="backup_export_title">Export backup</string>
+    <string name="backup_export_summary">Save tasks, categories, habits and history to a file, to move them to another phone.</string>
+    <string name="backup_import_title">Import backup</string>
+    <string name="backup_import_summary">Replace the current data with a file exported by Productify.</string>
+    <string name="csv_export_title">Export tasks to CSV</string>
+    <string name="csv_export_summary">To open in a spreadsheet (Excel, Google Sheets, LibreOffice).</string>
+    <string name="backup_export_success">Backup saved.</string>
+    <string name="backup_export_error">Could not save the backup. Try another folder.</string>
+    <string name="backup_import_dialog_title">Replace the current data?</string>
+    <string name="backup_import_dialog_message">The file contains:\n• Tasks: %1$d\n• Categories: %2$d\n• Habits: %3$d\n• Completed tasks: %4$d\n\nAll tasks, categories, habits and history currently in the app will be deleted and replaced with the ones in the file. This action cannot be undone.</string>
+    <string name="backup_import_confirm">Replace</string>
+    <string name="backup_import_success">Backup imported.</string>
+    <string name="backup_import_error_invalid">This file is not a valid Productify backup. Your data has not been changed.</string>
+    <string name="backup_import_error_version">This backup was made with a newer version of Productify. Update the app and try again.</string>
+    <string name="backup_import_error_read">Could not read the file. Your data has not been changed.</string>
+    <string name="backup_import_error_save">Could not import the backup. Your data has not been changed.</string>
+    <string name="csv_export_success">Tasks exported to CSV.</string>
+    <string name="csv_export_error">Could not export the tasks. Try another folder.</string>
+    <string name="csv_header_status">Status</string>
+    <string name="csv_header_title">Task</string>
+    <string name="csv_header_priority">Priority</string>
+    <string name="csv_header_category">Category</string>
+    <string name="csv_header_created">Created</string>
+    <string name="csv_header_due_date">Due date</string>
+    <string name="csv_header_reminder">Reminder</string>
+    <string name="csv_header_completed">Completed</string>
+    <string name="csv_status_pending">To do</string>
+    <string name="csv_status_completed">Completed</string>
+    <string name="csv_yes">Yes</string>
+    <string name="csv_no">No</string>
+
 </resources>
