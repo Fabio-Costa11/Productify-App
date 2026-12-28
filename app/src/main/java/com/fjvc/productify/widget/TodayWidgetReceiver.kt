@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 /**
  * Ações do widget "Hoje" que não abrem ecrãs (não exportado: só a própria app lhe envia intents):
  * - [ACTION_COMPLETE_TASK]: conclui a tarefa como a app (cancela o lembrete, guarda no histórico, tira da lista);
- * - [ACTION_MIDNIGHT] e mudanças de data, hora ou fuso: o dia mudou, o widget volta a ler as tarefas.
+ * - [ACTION_MIDNIGHT] (alarme da meia-noite) e mudanças de hora ou fuso: o dia pode ter mudado, o widget volta a ler as tarefas.
  */
 class TodayWidgetReceiver : BroadcastReceiver() {
 
@@ -36,7 +36,6 @@ class TodayWidgetReceiver : BroadcastReceiver() {
                 }
             }
             ACTION_MIDNIGHT,
-            Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED -> WidgetUpdater.notifyChanged(appContext)
         }
