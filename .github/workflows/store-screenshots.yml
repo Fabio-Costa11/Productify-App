@@ -1,0 +1,54 @@
+name: Capturas para a loja
+
+# Gera as capturas de ecrã da Play Store (português e inglês) com dados de demonstração.
+# Correr à mão: Actions > Capturas para a loja > Run workflow. As imagens ficam no artefacto
+# "capturas-play-store" (formato 1080x2400, pronto para a Play Console).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Capturas no emulador
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o JDK 17 (com cache do Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Compilar a app e os testes
+        run: ./gradlew assembleDebug assembleDebugAndroidTest --no-daemon
+
+      - name: Ativar a aceleração KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Tirar as capturas
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: bash .github/scripts/store-screenshots.sh
+
+      - name: Guardar as capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-play-store
+          path: store-screenshots/
