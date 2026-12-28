@@ -6,6 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import com.google.common.collect.Range
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
@@ -64,6 +66,12 @@ class TaskViewModelTest {
 
         override suspend fun getTasksWithReminder(): List<Task> =
             stored.values.filter { it.hasReminder && it.dueDate != null }
+
+        override suspend fun getPendingTasks(): List<Task> = stored.values.toList()
+
+        override suspend fun findTaskById(taskId: String): Task? = stored[taskId]
+
+        override fun observeAllTasks(): Flow<List<Task>> = flowOf(stored.values.toList())
     }
 
     /** [initial] null means the list has not loaded yet, like a Room LiveData before its first query. */
