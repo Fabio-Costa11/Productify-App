@@ -45,6 +45,42 @@
             </intent-filter>
         </receiver>
 
+        <!-- Widget "Hoje" no ecrã inicial. Exportado porque o sistema lhe envia APPWIDGET_UPDATE. -->
+        <receiver
+            android:name=".widget.TodayWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_today_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_info" />
+        </receiver>
+        <!-- Ações do widget (concluir, meia-noite) e mudanças de data/hora/fuso; só a app e o sistema lhe enviam intents. -->
+        <receiver
+            android:name=".widget.TodayWidgetReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Linhas da lista do widget; só o sistema (com BIND_REMOTEVIEWS) se pode ligar. -->
+        <service
+            android:name=".widget.TodayWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <!-- Atividade invisível que recebe os toques nas linhas do widget (abrir ou concluir a tarefa). -->
+        <activity
+            android:name=".widget.TodayWidgetActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
     </application>
 
 </manifest>

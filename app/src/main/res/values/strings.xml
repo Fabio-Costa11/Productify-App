@@ -195,4 +195,16 @@
     <string name="csv_yes">Sim</string>
     <string name="csv_no">Não</string>
 
+    <!-- Widget "Hoje" no ecrã inicial -->
+    <string name="widget_today_name">Productify – Hoje</string>
+    <string name="widget_today_description">As tarefas de hoje e em atraso, por prioridade, no ecrã inicial.</string>
+    <string name="widget_today_title">Hoje</string>
+    <string name="widget_today_pending_count">%1$d por fazer</string>
+    <string name="widget_today_empty">Tudo feito por hoje 🎉</string>
+    <string name="widget_today_add_task">Adicionar tarefa</string>
+    <string name="widget_today_complete_task">Concluir: %1$s</string>
+    <string name="widget_today_preview_count">3 por fazer</string>
+    <string name="widget_today_preview_task_1">Entregar o relatório</string>
+    <string name="widget_today_preview_task_2">Pagar a conta da luz</string>
+    <string name="widget_today_preview_task_3">Ligar ao dentista</string>
 </resources>

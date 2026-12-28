@@ -2,6 +2,7 @@ package com.fjvc.productify
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -142,5 +143,29 @@ class TaskDaoTest : DatabaseTest() {
         taskDao.insert(report.copy(id = "t3", hasReminder = false))            // due date but no reminder
 
         assertThat(taskDao.getTasksWithReminder()).containsExactly(report.copy(hasReminder = true))
+    }
+
+    @Test
+    fun pendingTasks_leaveOutTasksAlreadyInTheHistory() = runTest {
+        taskDao.insert(report)
+        taskDao.insert(shopping)
+        db.completedTaskDao().insert(CompletedTask(id = shopping.id, title = shopping.title))
+
+        assertThat(taskDao.getPendingTasks()).containsExactly(report)
+    }
+
+    @Test
+    fun findTaskById_returnsTheTaskOrNull() = runTest {
+        taskDao.insert(report)
+
+        assertThat(taskDao.findTaskById("t1")).isEqualTo(report)
+        assertThat(taskDao.findTaskById("nao-existe")).isNull()
+    }
+
+    @Test
+    fun observeAllTasks_emitsTheCurrentList() = runTest {
+        taskDao.insert(report)
+
+        assertThat(taskDao.observeAllTasks().first()).containsExactly(report)
     }
 }

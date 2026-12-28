@@ -194,4 +194,16 @@
     <string name="csv_status_completed">Completed</string>
     <string name="csv_yes">Yes</string>
     <string name="csv_no">No</string>
+    <!-- "Today" home screen widget -->
+    <string name="widget_today_name">Productify – Today</string>
+    <string name="widget_today_description">Today\'s and overdue tasks, by priority, on your home screen.</string>
+    <string name="widget_today_title">Today</string>
+    <string name="widget_today_pending_count">%1$d to do</string>
+    <string name="widget_today_empty">All done for today 🎉</string>
+    <string name="widget_today_add_task">Add task</string>
+    <string name="widget_today_complete_task">Complete: %1$s</string>
+    <string name="widget_today_preview_count">3 to do</string>
+    <string name="widget_today_preview_task_1">Send the report</string>
+    <string name="widget_today_preview_task_2">Pay the electricity bill</string>
+    <string name="widget_today_preview_task_3">Call the dentist</string>
 </resources>

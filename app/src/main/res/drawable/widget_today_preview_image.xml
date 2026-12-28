@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagem do widget "Hoje" no seletor de widgets (Android 11 e anteriores; a partir do 12 usa previewLayout). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp"
+    android:height="180dp"
+    android:viewportWidth="250"
+    android:viewportHeight="180">
+    <!-- fundo -->
+    <path android:fillColor="@color/widget_background"
+        android:pathData="M16,0h218a16,16 0,0 1,16 16v148a16,16 0,0 1,-16 16h-218a16,16 0,0 1,-16 -16v-148a16,16 0,0 1,16 -16z" />
+    <!-- título e contagem -->
+    <path android:fillColor="@color/widget_text_primary" android:pathData="M16,16h60v12h-60z" />
+    <path android:fillColor="@color/widget_text_secondary" android:pathData="M16,33h44v7h-44z" />
+    <!-- botão + -->
+    <path android:fillColor="@color/flowtask_blue_main" android:pathData="M218,28m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0" />
+    <path android:fillColor="@color/white" android:pathData="M216.5,20h3v16h-3z M210,26.5h16v3h-16z" />
+    <!-- três linhas -->
+    <path android:fillColor="@color/widget_item_background" android:pathData="M22,54h206a10,10 0,0 1,10 10v14a10,10 0,0 1,-10 10h-206a10,10 0,0 1,-10 -10v-14a10,10 0,0 1,10 -10z" />
+    <path android:fillColor="@color/widget_item_background" android:pathData="M22,94h206a10,10 0,0 1,10 10v14a10,10 0,0 1,-10 10h-206a10,10 0,0 1,-10 -10v-14a10,10 0,0 1,10 -10z" />
+    <path android:fillColor="@color/widget_item_background" android:pathData="M22,134h206a10,10 0,0 1,10 10v14a10,10 0,0 1,-10 10h-206a10,10 0,0 1,-10 -10v-14a10,10 0,0 1,10 -10z" />
+    <path android:fillColor="@color/flowtask_red_urgent" android:pathData="M18,61h4v20h-4z" />
+    <path android:fillColor="@color/flowtask_orange_alert" android:pathData="M18,101h4v20h-4z" />
+    <path android:fillColor="@color/flowtask_green_success" android:pathData="M18,141h4v20h-4z" />
+    <path android:strokeColor="@color/widget_check" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M38,71m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0 M38,111m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0 M38,151m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path android:fillColor="@color/widget_text_primary" android:pathData="M56,66h110v9h-110z M56,106h90v9h-90z M56,146h120v9h-120z" />
+</vector>

@@ -5,10 +5,21 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import com.fjvc.productify.widget.WidgetUpdater
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import javax.inject.Inject
 
 @HiltAndroidApp
 class ProductifyApplication : Application() {
+
+    @Inject
+    lateinit var taskDao: TaskDao
+
+    /** Vive enquanto o processo da app viver; usado para trabalho que não pertence a nenhum ecrã. */
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
         const val CHANNEL_ID = "task_reminder_channel"
@@ -21,6 +32,9 @@ class ProductifyApplication : Application() {
         ThemeManager.applyTheme(this)
         
         createNotificationChannel()
+
+        // O widget "Hoje" é atualizado sempre que as tarefas mudam, venha a mudança de onde vier.
+        WidgetUpdater.observeTaskChanges(this, taskDao, appScope)
     }
 
     private fun createNotificationChannel() {

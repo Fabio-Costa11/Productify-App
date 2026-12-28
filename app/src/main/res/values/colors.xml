@@ -35,4 +35,11 @@
 
     <!-- Re-adding the color that was missing -->
     <color name="text_secondary">#6B7281</color>
+
+    <!-- Widget "Hoje" (tema claro; o escuro está em values-night/colors.xml) -->
+    <color name="widget_background">@color/light_background</color>
+    <color name="widget_item_background">@color/light_cards</color>
+    <color name="widget_text_primary">@color/light_text_primary</color>
+    <color name="widget_text_secondary">@color/light_text_secondary</color>
+    <color name="widget_check">@color/light_text_secondary</color>
 </resources>
