@@ -6,7 +6,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -58,16 +60,22 @@ class TaskViewModel @Inject constructor(
     }
 
     fun updateTask(task: Task) {
-        reminders.reschedule(task)
         viewModelScope.launch {
-            taskDao.update(task)
+            // O ecrã de edição fecha logo a seguir e isso cancela o viewModelScope: NonCancellable deixa
+            // acabar a gravação e o lembrete. Só se reagenda se a tarefa ainda existia (alguma linha alterada);
+            // se foi concluída ou apagada entretanto, o lembrete já foi cancelado e não volta a aparecer.
+            withContext(NonCancellable) {
+                if (taskDao.update(task) > 0) {
+                    reminders.reschedule(task)
+                }
+            }
         }
     }
 
     fun completeTask(task: Task) {
         reminders.cancel(task)
         viewModelScope.launch {
-            recordTaskCompletion(task, taskDao, completedTaskDao)
+            recordTaskCompletion(task, completedTaskDao)
         }
     }
 

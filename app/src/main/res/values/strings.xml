@@ -26,6 +26,7 @@
     <string name="toast_habit_check_in_success">Check-in feito!</string>
     <string name="toast_habit_check_in_failed">Já fez check-in hoje.</string>
     <string name="toast_error_task_id_not_found">Erro: ID da tarefa não encontrado.</string>
+    <string name="toast_task_no_longer_exists">Esta tarefa já não existe.</string>
     <string name="toast_error_habit_id_not_found">Erro: ID do hábito não encontrado.</string>
     <string name="toast_habit_added">Hábito \'%1$s\' adicionado!</string>
 
@@ -220,7 +221,7 @@
     <string name="onboarding_title_1">Tarefas, hábitos e foco num só sítio</string>
     <string name="onboarding_message_1">Organize o dia com tarefas e lembretes, crie hábitos com sequências e concentre-se com o modo foco.</string>
     <string name="onboarding_title_2">Privado por natureza</string>
-    <string name="onboarding_message_2">Sem conta e sem anúncios. Os seus dados ficam no seu telemóvel: o Productify não os recolhe nem os envia.</string>
+    <string name="onboarding_message_2">Sem conta e sem anúncios. Os seus dados ficam no seu telemóvel (e na cópia de segurança automática do Android, se a tiver ligada): o Productify não os recolhe nem os envia.</string>
     <string name="onboarding_title_3">Widget e cópias de segurança</string>
     <string name="onboarding_message_3">Veja as tarefas de hoje no ecrã inicial com o widget e, em Definições &gt; Dados, faça uma cópia de segurança quando quiser.</string>
     <string name="onboarding_notifications_note">Para receber os lembretes das tarefas, o Productify vai pedir autorização para enviar notificações.</string>
@@ -231,7 +232,7 @@
     <string name="about_category">Sobre</string>
     <string name="about_version_title">Versão</string>
     <string name="about_privacy_title">Privacidade</string>
-    <string name="about_privacy_summary">O Productify não recolhe nem envia dados. Sem conta e sem anúncios: tudo fica no seu telemóvel.</string>
+    <string name="about_privacy_summary">O Productify não recolhe nem envia dados. Sem conta e sem anúncios: tudo fica no seu telemóvel, exceto a cópia de segurança automática do Android, se a tiver ligada.</string>
     <string name="about_source_title">Código-fonte</string>
     <string name="about_source_summary">Ver o código no GitHub</string>
     <string name="about_rate_title">Avaliar na Play Store</string>

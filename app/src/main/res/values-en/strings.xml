@@ -26,6 +26,7 @@
     <string name="toast_habit_check_in_success">Checked in!</string>
     <string name="toast_habit_check_in_failed">Already checked in today.</string>
     <string name="toast_error_task_id_not_found">Error: Task ID not found.</string>
+    <string name="toast_task_no_longer_exists">This task no longer exists.</string>
     <string name="toast_error_habit_id_not_found">Error: Habit ID not found.</string>
     <string name="toast_habit_added">Habit \'%1$s\' added!</string>
 
@@ -219,7 +220,7 @@
     <string name="onboarding_title_1">Tasks, habits and focus in one place</string>
     <string name="onboarding_message_1">Plan your day with tasks and reminders, build habits with streaks and concentrate with focus mode.</string>
     <string name="onboarding_title_2">Private by design</string>
-    <string name="onboarding_message_2">No account and no ads. Your data stays on your phone: Productify doesn\'t collect or send it.</string>
+    <string name="onboarding_message_2">No account and no ads. Your data stays on your phone (and in Android\'s automatic backup, if you have it turned on): Productify doesn\'t collect or send it.</string>
     <string name="onboarding_title_3">Widget and backups</string>
     <string name="onboarding_message_3">See today\'s tasks on your home screen with the widget and, in Settings &gt; Data, back up your data whenever you like.</string>
     <string name="onboarding_notifications_note">To get your task reminders, Productify will ask for permission to send notifications.</string>
@@ -230,7 +231,7 @@
     <string name="about_category">About</string>
     <string name="about_version_title">Version</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy_summary">Productify doesn\'t collect or send any data. No account, no ads: everything stays on your phone.</string>
+    <string name="about_privacy_summary">Productify doesn\'t collect or send any data. No account, no ads: everything stays on your phone, except Android\'s automatic backup, if you have it turned on.</string>
     <string name="about_source_title">Source code</string>
     <string name="about_source_summary">View the code on GitHub</string>
     <string name="about_rate_title">Rate on Google Play</string>

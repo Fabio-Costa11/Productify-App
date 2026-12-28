@@ -22,6 +22,7 @@ class StatsViewModelTest {
         override suspend fun insert(completedTask: CompletedTask) = Unit
         override suspend fun delete(completedTask: CompletedTask) = Unit
         override suspend fun clearHistory() = Unit
+        override suspend fun deleteTask(task: Task) = Unit
         override fun getAllCompletedTasks(): LiveData<List<CompletedTask>> = live
     }
 

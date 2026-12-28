@@ -14,8 +14,9 @@ interface TaskDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(task: Task)
 
+    /** Devolve o número de linhas alteradas: 0 se a tarefa já não existir (ex.: concluída entretanto pelo widget). */
     @Update
-    suspend fun update(task: Task)
+    suspend fun update(task: Task): Int
 
     @Delete
     suspend fun delete(task: Task)

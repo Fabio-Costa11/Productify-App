@@ -61,12 +61,13 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_today_info" />
         </receiver>
-        <!-- Ações do widget (concluir, meia-noite) e mudanças de data/hora/fuso; só a app e o sistema lhe enviam intents. -->
+        <!-- Ações do widget (concluir, meia-noite) e mudanças de hora/fuso; só a app e o sistema lhe enviam intents.
+             Sem DATE_CHANGED: desde o Android 8 não é entregue a receivers do manifesto; a mudança de dia
+             vem do alarme da meia-noite (ACTION_MIDNIGHT). -->
         <receiver
             android:name=".widget.TodayWidgetReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>

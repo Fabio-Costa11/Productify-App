@@ -157,7 +157,8 @@ class BackupSerializer {
         },
         type = obj.requiredEnum("type") { HabitType.valueOf(it) },
         frequency = obj.requiredEnum("frequency") { HabitFrequency.valueOf(it) },
-        goal = obj.get("goal")?.intOrNull() ?: throw BackupException.Invalid("goal must be an integer")
+        // Um objetivo abaixo de 1 (ficheiro editado à mão ou estragado) passa a 1, o mínimo que a app permite.
+        goal = (obj.get("goal")?.intOrNull() ?: throw BackupException.Invalid("goal must be an integer")).coerceAtLeast(1)
     )
 
     private fun completedTaskFromJson(obj: JsonObject) = CompletedTask(

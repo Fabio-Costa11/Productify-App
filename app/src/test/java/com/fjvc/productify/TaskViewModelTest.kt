@@ -47,11 +47,11 @@ class TaskViewModelTest {
             publish()
         }
 
-        override suspend fun update(task: Task) {
-            if (task.id in stored) {
-                stored[task.id] = task
-                publish()
-            }
+        override suspend fun update(task: Task): Int {
+            if (task.id !in stored) return 0
+            stored[task.id] = task
+            publish()
+            return 1
         }
 
         override suspend fun delete(task: Task) {
@@ -101,7 +101,8 @@ class TaskViewModelTest {
         override fun getAllCategories(): LiveData<List<Category>> = live
     }
 
-    private class FakeCompletedTaskDao : CompletedTaskDao {
+    /** Shares the task list with [taskDao], like the real tables: completing a task removes it from there. */
+    private class FakeCompletedTaskDao(private val taskDao: FakeTaskDao) : CompletedTaskDao {
         val completed = mutableListOf<CompletedTask>()
 
         override suspend fun insert(completedTask: CompletedTask) {
@@ -118,6 +119,10 @@ class TaskViewModelTest {
         }
 
         override fun getAllCompletedTasks(): LiveData<List<CompletedTask>> = MutableLiveData(completed.toList())
+
+        override suspend fun deleteTask(task: Task) {
+            taskDao.delete(task)
+        }
     }
 
     private data class Scheduled(val requestCode: Int, val title: String, val content: String, val time: Long)
@@ -167,7 +172,7 @@ class TaskViewModelTest {
     fun setUp() {
         taskDao = FakeTaskDao(listOf(reportHigh, shoppingLow, emailMedium, meetingHigh))
         categoryDao = FakeCategoryDao(listOf(work, home))
-        completedTaskDao = FakeCompletedTaskDao()
+        completedTaskDao = FakeCompletedTaskDao(taskDao)
         alarms = FakeAlarms()
     }
 
@@ -350,6 +355,20 @@ class TaskViewModelTest {
         viewModel.updateTask(reportHigh.copy(hasReminder = false))
 
         assertThat(alarms.events).containsExactly(Cancelled(TaskReminders.requestCode(reportHigh)))
+    }
+
+    @Test
+    fun updateTask_taskNoLongerExists_savesNothingAndLeavesAlarmsAlone() {
+        val viewModel = createViewModel()
+        val gone = Task(
+            id = "gone", title = "Já concluída", priority = Priority.HIGH,
+            dueDate = millis("2026-07-10T20:15:00Z"), hasReminder = true
+        )
+
+        viewModel.updateTask(gone)
+
+        assertThat(taskDao.tasks.map { it.id }).doesNotContain("gone")
+        assertThat(alarms.events).isEmpty()
     }
 
     // ---------- Complete ----------

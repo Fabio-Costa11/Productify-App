@@ -142,6 +142,28 @@ class BackupSerializerTest {
     }
 
     @Test
+    fun fromJson_goalBelowOne_isCorrectedToOne() {
+        val json = """{"formatVersion": 1, "categories": [], "tasks": [], "completedTasks": [],
+            "habits": [
+                {"id": "h1", "name": "Água", "type": "QUANTITATIVE", "frequency": "DAILY", "goal": 0, "checkIns": []},
+                {"id": "h2", "name": "Passos", "type": "QUANTITATIVE", "frequency": "WEEKLY", "goal": -5, "checkIns": []},
+                {"id": "h3", "name": "Ler", "type": "QUANTITATIVE", "frequency": "DAILY", "goal": 3, "checkIns": []}
+            ]}"""
+
+        val goals = serializer.fromJson(json).data.habits.associate { it.id to it.goal }
+
+        assertThat(goals).containsExactly("h1", 1, "h2", 1, "h3", 3)
+    }
+
+    @Test
+    fun fromJson_goalNotANumber_isRejected() {
+        val json = """{"formatVersion": 1, "categories": [], "tasks": [], "completedTasks": [],
+            "habits": [{"id": "h1", "name": "Ler", "type": "YES_NO", "frequency": "DAILY", "goal": "muito", "checkIns": []}]}"""
+
+        assertThrows(BackupException.Invalid::class.java) { serializer.fromJson(json) }
+    }
+
+    @Test
     fun fromJson_duplicateIds_isRejected() {
         val json = """{"formatVersion": 1, "tasks": [], "habits": [], "completedTasks": [],
             "categories": [{"id": "c1", "name": "A"}, {"id": "c1", "name": "B"}]}"""
