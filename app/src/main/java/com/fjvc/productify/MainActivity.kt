@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -41,6 +42,7 @@ class MainActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        useSameSystemBarLayoutOnEveryTab()
 
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
@@ -85,6 +87,21 @@ class MainActivity : AppCompatActivity() {
         return true
     }
     
+    /**
+     * A barra superior fica à mesma altura em todos os separadores. Antes, só o ecrã Tarefas (CoordinatorLayout
+     * com fitsSystemWindows) pedia à janela para se desenhar por baixo da barra de estado; ao mudar para Hábitos
+     * ou Estatísticas esse pedido desaparecia com o fragmento e o espaço da barra de estado era descontado duas
+     * vezes (pela janela e pelo fitsSystemWindows da raiz), descendo o título. Agora o pedido é da raiz da
+     * Activity e vale para todos os destinos; a raiz (fitsSystemWindows) continua a deixar o espaço da barra de
+     * estado. No Android 15+ (edge-to-edge obrigatório) a janela já se desenha assim e isto não muda nada.
+     */
+    @Suppress("DEPRECATION")
+    private fun useSameSystemBarLayoutOnEveryTab() {
+        val root = findViewById<View>(R.id.main_container)
+        root.systemUiVisibility = root.systemUiVisibility or
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         return NavigationUI.navigateUp(navController, appBarConfiguration) || super.onSupportNavigateUp()
     }
