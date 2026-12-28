@@ -27,64 +27,58 @@ data class Habit(
     val frequency: HabitFrequency = HabitFrequency.DAILY,
     val goal: Int = 1
 ) {
-    // nowMillis existe para os testes poderem fixar o dia de "hoje"; a app usa o valor por omissão.
-    fun getCurrentStreak(nowMillis: Long = System.currentTimeMillis()): Int {
-        if (checkIns.isEmpty()) return 0
+    /**
+     * Sequência atual em períodos seguidos cumpridos: dias para hábitos diários, semanas (segunda a domingo)
+     * para hábitos semanais. O período atual ainda por cumprir não quebra a sequência; conta a partir do anterior.
+     * nowMillis e zone existem para os testes poderem fixar "hoje" e o fuso; a app usa os valores por omissão.
+     */
+    fun getCurrentStreak(
+        nowMillis: Long = System.currentTimeMillis(),
+        zone: ZoneId = ZoneId.systemDefault()
+    ): Int {
+        val completed = completedPeriods(zone)
+        if (completed.isEmpty()) return 0
 
-        val progressByDay = getProgressByDay()
-        val completedDays = getCompletedDays(progressByDay)
-        if (completedDays.isEmpty()) return 0
-
+        val current = periodIndex(nowMillis, zone)
+        var period = if (current in completed) current else current - 1
         var streak = 0
-        var currentDay = dayIndex(nowMillis)
-        val yesterday = currentDay - 1
-
-        if (completedDays.first() < yesterday) {
-            return 0 // Streak broken if the last completed day was before yesterday
-        }
-
-        for (day in completedDays) {
-            if (day == currentDay || day == yesterday) {
-                streak++
-                currentDay = day - 1
-            } else {
-                break
-            }
+        while (period in completed) {
+            streak++
+            period--
         }
         return streak
     }
 
-    fun getBestStreak(): Int {
-        if (checkIns.isEmpty()) return 0
+    /** Maior número de períodos seguidos cumpridos de sempre (mesma unidade que [getCurrentStreak]). */
+    fun getBestStreak(zone: ZoneId = ZoneId.systemDefault()): Int {
+        val completed = completedPeriods(zone).sorted()
+        if (completed.isEmpty()) return 0
 
-        val progressByDay = getProgressByDay()
-        val completedDays = getCompletedDays(progressByDay)
-        if (completedDays.isEmpty()) return 0
-
-        var bestStreak = 0
-        var currentStreak = 0
-        var expectedDay = -1L
-
-        for (day in completedDays) {
-            if (currentStreak == 0) {
-                currentStreak = 1
-            } else if (day == expectedDay) {
-                currentStreak++
-            } else {
-                bestStreak = maxOf(bestStreak, currentStreak)
-                currentStreak = 1
-            }
-            expectedDay = day - 1
+        var best = 1
+        var run = 1
+        for (i in 1 until completed.size) {
+            run = if (completed[i] == completed[i - 1] + 1) run + 1 else 1
+            best = maxOf(best, run)
         }
-        return maxOf(bestStreak, currentStreak)
+        return best
     }
 
-    private fun getProgressByDay(): Map<Long, Int> {
-        return checkIns.groupBy { dayIndex(it) }.mapValues { it.value.size }
-    }
-    
-    private fun getCompletedDays(progressByDay: Map<Long, Int>): List<Long> {
-        return progressByDay.filter { it.value >= goal }.keys.sortedDescending()
+    /** Índice do período (dia ou semana, conforme a frequência) a que pertence [timestamp]. */
+    fun periodIndex(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
+        when (frequency) {
+            HabitFrequency.DAILY -> dayIndex(timestamp, zone)
+            HabitFrequency.WEEKLY -> weekIndex(dayIndex(timestamp, zone))
+        }
+
+    /**
+     * Períodos em que o objetivo foi cumprido. Num período conta o número de registos:
+     * Sim/Não precisa de 1; Quantitativo precisa de chegar a [goal] (por dia nos diários, somando a semana nos semanais).
+     */
+    fun completedPeriods(zone: ZoneId = ZoneId.systemDefault()): Set<Long> {
+        val needed = if (type == HabitType.YES_NO) 1 else goal.coerceAtLeast(1)
+        return checkIns.groupingBy { periodIndex(it, zone) }.eachCount()
+            .filterValues { it >= needed }
+            .keys
     }
 }
 
@@ -93,5 +87,11 @@ data class Habit(
  * Dias seguidos diferem sempre em 1, também na viragem de um ano bissexto,
  * ao contrário da fórmula antiga ano * 365 + dia do ano (31/12/2024 e 01/01/2025 davam o mesmo número).
  */
-internal fun dayIndex(timestamp: Long): Long =
-    Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
+internal fun dayIndex(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
+    Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate().toEpochDay()
+
+/**
+ * Número da semana (segunda a domingo) a partir do número do dia. O dia 0 (01/01/1970) foi uma quinta-feira,
+ * por isso somar 3 faz cada semana começar à segunda; floorDiv mantém semanas certas antes de 1970.
+ */
+internal fun weekIndex(dayIndex: Long): Long = Math.floorDiv(dayIndex + 3, 7L)
