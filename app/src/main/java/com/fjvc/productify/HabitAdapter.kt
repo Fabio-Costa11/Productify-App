@@ -70,7 +70,7 @@ class HabitAdapter(
             }
             
             val streak = habit.getCurrentStreak()
-            val streakDays = context.resources.getQuantityString(R.plurals.habit_streak_days, streak, streak)
+            val streakDays = context.streakText(habit, streak)
             binding.habitStreak.text = context.getString(R.string.habit_streak_format, streakDays)
             updateWeeklyProgress(habit)
         }

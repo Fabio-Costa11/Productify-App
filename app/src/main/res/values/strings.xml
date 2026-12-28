@@ -4,6 +4,7 @@
     <!-- Navigation Titles -->
     <string name="title_tasks">Tarefas</string>
     <string name="title_habits">Hábitos</string>
+    <string name="title_stats">Estatísticas</string>
 
     <!-- Toolbar Menu Titles -->
     <string name="menu_sort">Ordenar</string>
@@ -85,9 +86,29 @@
         <item quantity="one">%d dia</item>
         <item quantity="other">%d dias</item>
     </plurals>
+    <plurals name="habit_streak_weeks">
+        <item quantity="one">%d semana</item>
+        <item quantity="other">%d semanas</item>
+    </plurals>
     <string name="delete_habit_dialog_title">Apagar Hábito</string>
     <string name="delete_habit_dialog_message">Tem a certeza de que quer apagar o hábito \'%1$s\'? Esta ação não pode ser desfeita.</string>
     
+    <!-- Statistics Screen -->
+    <string name="stats_tasks_done_today">Tarefas concluídas</string>
+    <string name="stats_habits_done_today">Hábitos cumpridos</string>
+    <string name="stats_habits_done_format">%1$d / %2$d</string>
+    <string name="stats_perfect_days">Dias perfeitos seguidos</string>
+    <string name="stats_last_7_days">Tarefas concluídas nos últimos 7 dias</string>
+    <string name="stats_chart_empty">Ainda sem tarefas concluídas esta semana. Conclua uma e veja a primeira barra a crescer! 💪</string>
+    <plurals name="stats_tasks_last_4_weeks">
+        <item quantity="one">%d tarefa concluída nas últimas 4 semanas</item>
+        <item quantity="other">%d tarefas concluídas nas últimas 4 semanas</item>
+    </plurals>
+    <string name="stats_habits_empty">Ainda não tem hábitos. Crie um no separador Hábitos e acompanhe aqui as suas sequências. 🌱</string>
+    <string name="stats_rate_daily">Últimos 30 dias: %1$d%% (%2$d de %3$d dias)</string>
+    <string name="stats_rate_weekly">Últimas 4 semanas: %1$d%% (%2$d de %3$d semanas)</string>
+    <string name="stats_rate_no_data">Ainda sem dados: faça o primeiro registo para começar.</string>
+
     <!-- Relative Dates (history headers and due dates) -->
     <string name="date_today">Hoje</string>
     <string name="date_yesterday">Ontem</string>
