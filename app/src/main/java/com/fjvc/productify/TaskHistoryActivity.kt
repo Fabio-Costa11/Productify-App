@@ -1,10 +1,8 @@
 package com.fjvc.productify
 
 import android.os.Bundle
-import android.util.TypedValue
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fjvc.productify.databinding.ActivityTaskHistoryBinding
@@ -13,6 +11,7 @@ import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.google.android.material.color.MaterialColors
 import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -36,14 +35,16 @@ class TaskHistoryActivity : AppCompatActivity() {
 
         setupRecyclerView()
         setupChart()
+        binding.emptyStateLayout.bind(
+            icon = R.drawable.ic_empty_state_history,
+            title = R.string.history_empty_title,
+            message = R.string.history_empty_message
+        )
         observeViewModel()
     }
-    
-    private fun getThemeTextColor(): Int {
-        val typedValue = TypedValue()
-        theme.resolveAttribute(android.R.attr.textColorPrimary, typedValue, true)
-        return typedValue.data
-    }
+
+    // A cor do texto do tema pode ser uma lista de cores (estado desativado); o MaterialColors resolve as duas formas.
+    private fun getThemeTextColor(): Int = MaterialColors.getColor(binding.root, android.R.attr.textColorPrimary)
 
     private fun setupRecyclerView() {
         historyAdapter = HistoryAdapter { completedTask ->
@@ -103,7 +104,7 @@ class TaskHistoryActivity : AppCompatActivity() {
         }
 
         val dataSet = BarDataSet(entries, getString(R.string.completed_tasks_header)).apply {
-            color = ContextCompat.getColor(this@TaskHistoryActivity, R.color.flowtask_blue_main)
+            color = MaterialColors.getColor(binding.root, androidx.appcompat.R.attr.colorPrimary)
             valueTextColor = getThemeTextColor()
             valueTextSize = 10f
             setDrawValues(true)
@@ -123,14 +124,9 @@ class TaskHistoryActivity : AppCompatActivity() {
     private fun observeViewModel() {
         historyViewModel.groupedCompletedTasks.observe(this) { historyList ->
             val isEmpty = historyList.isEmpty()
-            binding.emptyStateLayout.root.isVisible = isEmpty
+            binding.emptyStateLayout.root.setVisibleWithFade(isEmpty)
             binding.contentScrollView.isVisible = !isEmpty
 
-            if (isEmpty) {
-                binding.emptyStateLayout.emptyStateImage.setImageResource(R.drawable.ic_empty_state_history)
-                binding.emptyStateLayout.emptyStateTitle.text = getString(R.string.history_empty_title)
-                binding.emptyStateLayout.emptyStateMessage.text = getString(R.string.history_empty_message)
-            }
 
             historyAdapter.submitList(historyList)
         }

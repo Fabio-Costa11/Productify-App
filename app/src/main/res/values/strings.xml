@@ -61,11 +61,11 @@
 
     <!-- Tasks Screen -->
     <string name="tasks_empty_title">Tudo em dia!</string>
-    <string name="tasks_empty_message">Toque em + para adicionar uma nova tarefa e organizar o seu dia.</string>
+    <string name="tasks_empty_message">Adicione uma tarefa para organizar o seu dia.</string>
 
     <!-- Habits Screen -->
     <string name="habits_empty_title">Crie Bons Hábitos</string>
-    <string name="habits_empty_message">Toque em + para adicionar o seu primeiro hábito e começar a sua jornada.</string>
+    <string name="habits_empty_message">Adicione o seu primeiro hábito e comece a criar sequências.</string>
     <string name="add_habit_title">Novo Hábito</string>
     <string name="edit_habit_title">Editar Hábito</string>
     <string name="habit_name_hint">Nome do Hábito</string>
@@ -104,7 +104,7 @@
         <item quantity="one">%d tarefa concluída nas últimas 4 semanas</item>
         <item quantity="other">%d tarefas concluídas nas últimas 4 semanas</item>
     </plurals>
-    <string name="stats_habits_empty">Ainda não tem hábitos. Crie um no separador Hábitos e acompanhe aqui as suas sequências. 🌱</string>
+    <string name="stats_habits_empty">Crie um hábito para acompanhar aqui as suas sequências.</string>
     <string name="stats_rate_daily">Últimos 30 dias: %1$d%% (%2$d de %3$d dias)</string>
     <string name="stats_rate_weekly">Últimas 4 semanas: %1$d%% (%2$d de %3$d semanas)</string>
     <string name="stats_rate_no_data">Ainda sem dados: faça o primeiro registo para começar.</string>
@@ -207,4 +207,34 @@
     <string name="widget_today_preview_task_1">Entregar o relatório</string>
     <string name="widget_today_preview_task_2">Pagar a conta da luz</string>
     <string name="widget_today_preview_task_3">Ligar ao dentista</string>
+
+    <!-- Estados vazios -->
+    <string name="empty_action_add_task">Adicionar tarefa</string>
+    <string name="empty_action_add_habit">Adicionar hábito</string>
+    <string name="stats_habits_empty_title">Ainda sem hábitos</string>
+
+    <!-- Ecrã de boas-vindas (primeira abertura) -->
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Seguinte</string>
+    <string name="onboarding_start">Começar</string>
+    <string name="onboarding_title_1">Tarefas, hábitos e foco num só sítio</string>
+    <string name="onboarding_message_1">Organize o dia com tarefas e lembretes, crie hábitos com sequências e concentre-se com o modo foco.</string>
+    <string name="onboarding_title_2">Privado por natureza</string>
+    <string name="onboarding_message_2">Sem conta e sem anúncios. Os seus dados ficam no seu telemóvel: o Productify não os recolhe nem os envia.</string>
+    <string name="onboarding_title_3">Widget e cópias de segurança</string>
+    <string name="onboarding_message_3">Veja as tarefas de hoje no ecrã inicial com o widget e, em Definições &gt; Dados, faça uma cópia de segurança quando quiser.</string>
+    <string name="onboarding_notifications_note">Para receber os lembretes das tarefas, o Productify vai pedir autorização para enviar notificações.</string>
+
+    <!-- Definições: cores do sistema e "Sobre" -->
+    <string name="dynamic_colors_title">Cores do sistema (Material You)</string>
+    <string name="dynamic_colors_summary">Usa as cores do seu papel de parede. Desligado, usa as cores do Productify.</string>
+    <string name="about_category">Sobre</string>
+    <string name="about_version_title">Versão</string>
+    <string name="about_privacy_title">Privacidade</string>
+    <string name="about_privacy_summary">O Productify não recolhe nem envia dados. Sem conta e sem anúncios: tudo fica no seu telemóvel.</string>
+    <string name="about_source_title">Código-fonte</string>
+    <string name="about_source_summary">Ver o código no GitHub</string>
+    <string name="about_rate_title">Avaliar na Play Store</string>
+    <string name="about_rate_summary">Gosta do Productify? Deixe a sua opinião.</string>
+    <string name="about_link_error">Não foi possível abrir a ligação.</string>
 </resources>

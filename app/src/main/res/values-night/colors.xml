@@ -6,4 +6,40 @@
     <color name="widget_text_primary">@color/dark_text_primary</color>
     <color name="widget_text_secondary">@color/dark_text_secondary</color>
     <color name="widget_check">@color/dark_text_secondary</color>
+
+    <!-- Paleta Material 3 da marca no tema escuro (os nomes são os mesmos de values/colors.xml). -->
+    <color name="md_primary">#93C5FD</color>
+    <color name="md_on_primary">#0B2A5B</color>
+    <color name="md_primary_container">#1D4ED8</color>
+    <color name="md_on_primary_container">#DBEAFE</color>
+    <color name="md_inverse_primary">#2563EB</color>
+    <color name="md_secondary">#B8C4D6</color>
+    <color name="md_on_secondary">#233044</color>
+    <color name="md_secondary_container">#334155</color>
+    <color name="md_on_secondary_container">#E2E8F0</color>
+    <color name="md_tertiary">#C4B5FD</color>
+    <color name="md_on_tertiary">#2E1065</color>
+    <color name="md_tertiary_container">#5B21B6</color>
+    <color name="md_on_tertiary_container">#EDE9FE</color>
+    <color name="md_error">#F87171</color>
+    <color name="md_on_error">#450A0A</color>
+    <color name="md_error_container">#7F1D1D</color>
+    <color name="md_on_error_container">#FEE2E2</color>
+    <color name="md_background">#0F172A</color>
+    <color name="md_on_background">#F1F5F9</color>
+    <color name="md_surface">#0F172A</color>
+    <color name="md_on_surface">#F1F5F9</color>
+    <color name="md_surface_variant">#334155</color>
+    <color name="md_on_surface_variant">#A5B4C8</color>
+    <color name="md_surface_dim">#0F172A</color>
+    <color name="md_surface_bright">#334155</color>
+    <color name="md_surface_container_lowest">#0B1220</color>
+    <color name="md_surface_container_low">#131C2E</color>
+    <color name="md_surface_container">#1E293B</color>
+    <color name="md_surface_container_high">#263449</color>
+    <color name="md_surface_container_highest">#2E3B52</color>
+    <color name="md_inverse_surface">#E2E8F0</color>
+    <color name="md_inverse_on_surface">#1E293B</color>
+    <color name="md_outline">#64748B</color>
+    <color name="md_outline_variant">#334155</color>
 </resources>

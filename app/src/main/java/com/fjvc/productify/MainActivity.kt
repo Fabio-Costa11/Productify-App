@@ -1,6 +1,7 @@
 package com.fjvc.productify
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -15,7 +16,9 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
+import androidx.preference.PreferenceManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -32,7 +35,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // A chamada ao Splash Screen deve ser feita antes de super.onCreate()
         installSplashScreen()
-        
+        // O splash troca o tema da Activity pelo tema da app, por cima das cores dinâmicas aplicadas antes
+        // pela Application; voltam a aplicar-se aqui (só se a opção estiver ligada e o Android o permitir).
+        DynamicColors.applyToActivityIfAvailable(this, AppearancePreferences.dynamicColorsOptions)
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -51,7 +57,32 @@ class MainActivity : AppCompatActivity() {
         )
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration)
 
-        askNotificationPermission()
+        // Só na criação inicial (não ao rodar o ecrã). Na primeira abertura, o ecrã de boas-vindas explica
+        // e pede a permissão das notificações; nas outras, pede-se aqui como antes.
+        if (savedInstanceState == null && !showOnboardingIfNeeded()) {
+            askNotificationPermission()
+        }
+    }
+
+    private val onboardingLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            // "Começar" já pediu a permissão com explicação; se o utilizador saltou, pede-se como antes.
+            if (result.resultCode != RESULT_OK) askNotificationPermission()
+        }
+
+    /** Abre o ecrã de boas-vindas na primeira abertura de uma instalação nova. Devolve true se o abriu. */
+    private fun showOnboardingIfNeeded(): Boolean {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val done = OnboardingPreferences.isDone(prefs)
+        if (done) return false
+        val info = AppInfo.packageInfo(this)
+        if (!OnboardingPreferences.shouldShow(done, info.firstInstallTime, info.lastUpdateTime)) {
+            // Atualização de uma versão anterior: quem já usava a app não vê as boas-vindas.
+            OnboardingPreferences.markDone(prefs)
+            return false
+        }
+        onboardingLauncher.launch(Intent(this, OnboardingActivity::class.java))
+        return true
     }
     
     override fun onSupportNavigateUp(): Boolean {

@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.androidx.preference.ktx)
     implementation(libs.mpandroidchart)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.viewpager2)
 
     // Hilt
     implementation(libs.hilt.android)

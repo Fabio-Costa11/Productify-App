@@ -1,5 +1,7 @@
 package com.fjvc.productify
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
@@ -7,6 +9,8 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.color.DynamicColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.preference.Preference
@@ -57,6 +61,46 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             createCsvFile.launch("productify-tasks-${LocalDate.now()}.csv")
             true
         }
+
+        // A opção só faz sentido onde há cores dinâmicas (Android 12+ e o fabricante suporta).
+        findPreference<Preference>(AppearancePreferences.KEY_DYNAMIC_COLORS)?.isVisible =
+            DynamicColors.isDynamicColorAvailable()
+
+        setupAboutSection()
+    }
+
+    private fun setupAboutSection() {
+        findPreference<Preference>(PREF_ABOUT_VERSION)?.apply {
+            summary = AppInfo.versionName(requireContext())
+            isSelectable = false
+            isCopyingEnabled = true
+        }
+        findPreference<Preference>(PREF_ABOUT_PRIVACY)?.isSelectable = false
+        findPreference<Preference>(PREF_ABOUT_SOURCE)?.setOnPreferenceClickListener {
+            if (!openLink(AppInfo.SOURCE_CODE_URL)) showLinkError()
+            true
+        }
+        findPreference<Preference>(PREF_ABOUT_RATE)?.setOnPreferenceClickListener {
+            // App da Play Store; se não existir (ex.: telemóvel sem Google), a página no browser.
+            val packageName = requireContext().packageName
+            if (!openLink(AppInfo.playStoreMarketUri(packageName)) &&
+                !openLink(AppInfo.playStoreWebUri(packageName))
+            ) {
+                showLinkError()
+            }
+            true
+        }
+    }
+
+    private fun openLink(uri: String): Boolean = try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
+
+    private fun showLinkError() {
+        Toast.makeText(requireContext(), R.string.about_link_error, Toast.LENGTH_SHORT).show()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -101,11 +145,14 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         if (key == "pref_theme_selection") {
             val themePreference = sharedPreferences.getString(key, "system_default")
             ThemeManager.applyTheme(themePreference)
+        } else if (key == AppearancePreferences.KEY_DYNAMIC_COLORS) {
+            // As cores são aplicadas quando a Activity é criada: recriá-la mostra logo a mudança.
+            activity?.recreate()
         }
     }
 
     private fun showClearHistoryConfirmationDialog() {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.clear_history_dialog_title)
             .setMessage(R.string.clear_history_dialog_message)
             .setPositiveButton(R.string.delete) { _, _ ->
@@ -124,7 +171,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             data.habits.size,
             data.completedTasks.size
         )
-        return AlertDialog.Builder(requireContext())
+        return MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.backup_import_dialog_title)
             .setMessage(message)
             .setPositiveButton(R.string.backup_import_confirm) { _, _ -> backupViewModel.confirmImport() }
@@ -138,5 +185,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         const val PREF_EXPORT_BACKUP = "pref_export_backup"
         const val PREF_IMPORT_BACKUP = "pref_import_backup"
         const val PREF_EXPORT_CSV = "pref_export_csv"
+        const val PREF_ABOUT_VERSION = "pref_about_version"
+        const val PREF_ABOUT_PRIVACY = "pref_about_privacy"
+        const val PREF_ABOUT_SOURCE = "pref_about_source"
+        const val PREF_ABOUT_RATE = "pref_about_rate"
     }
 }

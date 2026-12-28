@@ -42,4 +42,41 @@
     <color name="widget_text_primary">@color/light_text_primary</color>
     <color name="widget_text_secondary">@color/light_text_secondary</color>
     <color name="widget_check">@color/light_text_secondary</color>
+
+    <!-- Paleta Material 3 da marca (tema claro; o escuro está em values-night/colors.xml).
+         Usada quando as cores do sistema (Material You) estão desligadas ou não existem (Android 11 ou anterior). -->
+    <color name="md_primary">#2563EB</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#DBEAFE</color>
+    <color name="md_on_primary_container">#1E3A8A</color>
+    <color name="md_inverse_primary">#93C5FD</color>
+    <color name="md_secondary">#475569</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#DCE5F3</color>
+    <color name="md_on_secondary_container">#1E293B</color>
+    <color name="md_tertiary">#7C3AED</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#EDE9FE</color>
+    <color name="md_on_tertiary_container">#4C1D95</color>
+    <color name="md_error">#DC2626</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FEE2E2</color>
+    <color name="md_on_error_container">#7F1D1D</color>
+    <color name="md_background">#F8FAFC</color>
+    <color name="md_on_background">#0F172A</color>
+    <color name="md_surface">#F8FAFC</color>
+    <color name="md_on_surface">#0F172A</color>
+    <color name="md_surface_variant">#E2E8F0</color>
+    <color name="md_on_surface_variant">#475569</color>
+    <color name="md_surface_dim">#D8DEE6</color>
+    <color name="md_surface_bright">#F8FAFC</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F1F5F9</color>
+    <color name="md_surface_container">#EBF0F6</color>
+    <color name="md_surface_container_high">#E5EAF1</color>
+    <color name="md_surface_container_highest">#DFE5ED</color>
+    <color name="md_inverse_surface">#1E293B</color>
+    <color name="md_inverse_on_surface">#F1F5F9</color>
+    <color name="md_outline">#64748B</color>
+    <color name="md_outline_variant">#E2E8F0</color>
 </resources>

@@ -31,6 +31,7 @@ class HabitsFragment : Fragment() {
 
         setupRecyclerView()
         setupFab()
+        setupEmptyState()
         observeViewModel()
 
         return binding.root
@@ -58,24 +59,28 @@ class HabitsFragment : Fragment() {
     }
 
     private fun setupFab() {
-        binding.fabAddHabit.setOnClickListener {
-            val intent = Intent(requireContext(), AddHabitActivity::class.java)
-            startActivity(intent)
-        }
+        binding.fabAddHabit.setOnClickListener { openAddHabit() }
+    }
+
+    private fun setupEmptyState() {
+        binding.emptyStateLayout.bind(
+            icon = R.drawable.ic_empty_state_habits,
+            title = R.string.habits_empty_title,
+            message = R.string.habits_empty_message,
+            actionText = R.string.empty_action_add_habit,
+            onAction = ::openAddHabit
+        )
+    }
+
+    private fun openAddHabit() {
+        startActivity(Intent(requireContext(), AddHabitActivity::class.java))
     }
 
     private fun observeViewModel() {
         habitViewModel.habits.observe(viewLifecycleOwner) { habits ->
             val isEmpty = habits.isEmpty()
-            binding.emptyStateLayout.root.isVisible = isEmpty
+            binding.emptyStateLayout.root.setVisibleWithFade(isEmpty)
             binding.recyclerViewHabits.isVisible = !isEmpty
-
-            if (isEmpty) {
-                binding.emptyStateLayout.emptyStateImage.setImageResource(R.drawable.ic_empty_state_habits)
-                binding.emptyStateLayout.emptyStateTitle.text = getString(R.string.habits_empty_title)
-                binding.emptyStateLayout.emptyStateMessage.text = getString(R.string.habits_empty_message)
-            }
-
             habitAdapter.submitList(habits)
         }
 

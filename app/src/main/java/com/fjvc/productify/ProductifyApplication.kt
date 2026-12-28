@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import com.fjvc.productify.widget.WidgetUpdater
+import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +31,9 @@ class ProductifyApplication : Application() {
         
         // Aplicar o tema guardado na inicialização
         ThemeManager.applyTheme(this)
-        
+
+        // Android 12+: cores do papel de parede (Material You), se a opção estiver ligada nas Definições.
+        DynamicColors.applyToActivitiesIfAvailable(this, AppearancePreferences.dynamicColorsOptions)
         createNotificationChannel()
 
         // O widget "Hoje" é atualizado sempre que as tarefas mudam, venha a mudança de onde vier.

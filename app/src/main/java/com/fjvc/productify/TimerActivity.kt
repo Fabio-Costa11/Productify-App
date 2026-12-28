@@ -5,6 +5,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.fjvc.productify.databinding.ActivityTimerBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Ecrã do temporizador Pomodoro. Só mostra o estado do [TimerViewModel]: ao rodar o ecrã a Activity é
@@ -69,7 +70,7 @@ class TimerActivity : AppCompatActivity() {
             TimerPhase.SHORT_BREAK -> R.string.timer_start_short_break
             TimerPhase.FOCUS -> R.string.timer_state_focus
         }
-        completionDialog = AlertDialog.Builder(this)
+        completionDialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.timer_session_complete_title)
             .setMessage(R.string.timer_session_complete_message)
             .setPositiveButton(R.string.ok) { _, _ -> viewModel.dismissFinishedSession() }

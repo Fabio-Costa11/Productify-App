@@ -4,9 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp">
+    android:layout_marginTop="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -106,7 +104,7 @@
             android:layout_marginTop="4dp"
             android:max="100"
             app:indicatorColor="@color/flowtask_green_success"
-            app:trackColor="?attr/colorOutline"
+            app:trackColor="?attr/colorSurfaceContainerHighest"
             app:trackCornerRadius="4dp"
             app:trackThickness="6dp" />
 

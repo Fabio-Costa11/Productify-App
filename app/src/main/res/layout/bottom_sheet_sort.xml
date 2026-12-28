@@ -23,21 +23,21 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_sort_priority"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/sort_by_priority" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_sort_due_date"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/sort_by_due_date" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_sort_creation_date"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/sort_by_creation_date" />

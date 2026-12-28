@@ -1,5 +1,6 @@
 package com.fjvc.productify
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -35,6 +36,13 @@ class StatsFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentStatsBinding.inflate(inflater, container, false)
         setupChart()
+        binding.habitsEmptyState.bind(
+            icon = R.drawable.ic_empty_state_habits,
+            title = R.string.stats_habits_empty_title,
+            message = R.string.stats_habits_empty,
+            actionText = R.string.empty_action_add_habit,
+            onAction = { startActivity(Intent(requireContext(), AddHabitActivity::class.java)) }
+        )
         statsViewModel.stats.observe(viewLifecycleOwner) { showStats(it) }
         return binding.root
     }
@@ -117,7 +125,7 @@ class StatsFragment : Fragment() {
         val entries = days.mapIndexed { index, day -> BarEntry(index.toFloat(), day.count.toFloat()) }
 
         val dataSet = BarDataSet(entries, getString(R.string.completed_tasks_header)).apply {
-            color = ContextCompat.getColor(requireContext(), R.color.flowtask_blue_main)
+            color = themeColor(androidx.appcompat.R.attr.colorPrimary)
             valueTextColor = themeColor(android.R.attr.textColorPrimary)
             valueTextSize = 12f
             // Números inteiros e nada por cima das barras vazias
@@ -138,7 +146,7 @@ class StatsFragment : Fragment() {
     }
 
     private fun showHabits(habitStats: List<HabitStats>) {
-        binding.habitsEmptyText.isVisible = habitStats.isEmpty()
+        binding.habitsEmptyState.root.setVisibleWithFade(habitStats.isEmpty())
         val container = binding.habitStatsContainer
         container.removeAllViews()
 

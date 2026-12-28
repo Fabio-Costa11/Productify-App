@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.fjvc.productify.databinding.TaskItemBinding
+import com.google.android.material.color.MaterialColors
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -63,13 +64,16 @@ class TaskAdapter(
                 binding.dueDateText.isVisible = true
                 val (dateText, colorRes) = formatDueDate(itemView.context, task.dueDate)
                 binding.dueDateText.text = dateText
-                binding.dueDateText.setTextColor(ContextCompat.getColor(itemView.context, colorRes))
+                // Datas sem urgência usam a cor secundária do tema (legível nos modos claro e escuro).
+                val color = colorRes?.let { ContextCompat.getColor(itemView.context, it) }
+                    ?: MaterialColors.getColor(binding.dueDateText, android.R.attr.textColorSecondary)
+                binding.dueDateText.setTextColor(color)
             } else {
                 binding.dueDateText.isVisible = false
             }
         }
 
-        private fun formatDueDate(context: Context, dueDate: Long): Pair<String, Int> {
+        private fun formatDueDate(context: Context, dueDate: Long): Pair<String, Int?> {
             val today = Calendar.getInstance()
             val dueDateCal = Calendar.getInstance().apply { timeInMillis = dueDate }
 
@@ -93,7 +97,7 @@ class TaskAdapter(
                 daysDiff == 1 -> Pair(context.getString(R.string.date_tomorrow), R.color.flowtask_blue_main)
                 else -> {
                     val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                    Pair(sdf.format(dueDate), R.color.light_text_secondary)
+                    Pair(sdf.format(dueDate), null)
                 }
             }
         }

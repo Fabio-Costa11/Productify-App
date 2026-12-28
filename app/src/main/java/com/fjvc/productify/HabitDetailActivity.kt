@@ -6,9 +6,10 @@ import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.fjvc.productify.databinding.ActivityHabitDetailBinding
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.prolificinteractive.materialcalendarview.CalendarDay
 import com.prolificinteractive.materialcalendarview.DayViewDecorator
 import com.prolificinteractive.materialcalendarview.DayViewFacade
@@ -75,7 +76,7 @@ class HabitDetailActivity : AppCompatActivity() {
 
     private fun showDeleteConfirmationDialog() {
         val habit = currentHabit ?: return
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.delete_habit_dialog_title)
             .setMessage(getString(R.string.delete_habit_dialog_message, habit.name))
             .setPositiveButton(R.string.delete) { _, _ ->
@@ -102,7 +103,8 @@ class HabitDetailActivity : AppCompatActivity() {
         }.toHashSet()
 
         binding.calendarView.removeDecorators()
-        binding.calendarView.addDecorator(EventDecorator(getColor(R.color.flowtask_blue_main), dates))
+        val dotColor = MaterialColors.getColor(binding.calendarView, androidx.appcompat.R.attr.colorPrimary)
+        binding.calendarView.addDecorator(EventDecorator(dotColor, dates))
     }
 }
 
