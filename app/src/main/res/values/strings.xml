@@ -163,6 +163,38 @@
     <string name="timer_start_long_break">Começar Pausa Longa</string>
     <string name="ok">OK</string>
 
+    <!-- Backup and export (Settings > Data) -->
+    <string name="backup_export_title">Exportar cópia de segurança</string>
+    <string name="backup_export_summary">Guarda tarefas, categorias, hábitos e histórico num ficheiro, para passar para outro telemóvel.</string>
+    <string name="backup_import_title">Importar cópia de segurança</string>
+    <string name="backup_import_summary">Substitui os dados atuais pelos de um ficheiro exportado pelo Productify.</string>
+    <string name="csv_export_title">Exportar tarefas para CSV</string>
+    <string name="csv_export_summary">Para abrir numa folha de cálculo (Excel, Google Sheets, LibreOffice).</string>
+    <string name="backup_export_success">Cópia de segurança guardada.</string>
+    <string name="backup_export_error">Não foi possível guardar a cópia de segurança. Tente outra pasta.</string>
+    <string name="backup_import_dialog_title">Substituir os dados atuais?</string>
+    <string name="backup_import_dialog_message">O ficheiro tem:\n• Tarefas: %1$d\n• Categorias: %2$d\n• Hábitos: %3$d\n• Tarefas concluídas: %4$d\n\nTodas as tarefas, categorias, hábitos e histórico que estão agora na app vão ser apagados e substituídos pelos do ficheiro. Esta ação não pode ser desfeita.</string>
+    <string name="backup_import_confirm">Substituir</string>
+    <string name="backup_import_success">Cópia de segurança importada.</string>
+    <string name="backup_import_error_invalid">Este ficheiro não é uma cópia de segurança válida do Productify. Os seus dados não foram alterados.</string>
+    <string name="backup_import_error_version">Esta cópia de segurança foi feita numa versão mais recente do Productify. Atualize a app e tente de novo.</string>
+    <string name="backup_import_error_read">Não foi possível ler o ficheiro. Os seus dados não foram alterados.</string>
+    <string name="backup_import_error_save">Não foi possível importar a cópia de segurança. Os seus dados não foram alterados.</string>
+    <string name="csv_export_success">Tarefas exportadas para CSV.</string>
+    <string name="csv_export_error">Não foi possível exportar as tarefas. Tente outra pasta.</string>
+    <string name="csv_header_status">Estado</string>
+    <string name="csv_header_title">Tarefa</string>
+    <string name="csv_header_priority">Prioridade</string>
+    <string name="csv_header_category">Categoria</string>
+    <string name="csv_header_created">Criada em</string>
+    <string name="csv_header_due_date">Prazo</string>
+    <string name="csv_header_reminder">Lembrete</string>
+    <string name="csv_header_completed">Concluída em</string>
+    <string name="csv_status_pending">Por fazer</string>
+    <string name="csv_status_completed">Concluída</string>
+    <string name="csv_yes">Sim</string>
+    <string name="csv_no">Não</string>
+
     <!-- Widget "Hoje" no ecrã inicial -->
     <string name="widget_today_name">Productify – Hoje</string>
     <string name="widget_today_description">As tarefas de hoje e em atraso, por prioridade, no ecrã inicial.</string>
