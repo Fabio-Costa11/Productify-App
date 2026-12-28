@@ -77,12 +77,30 @@ jobs:
         env:
           STORE_PASS: ${{ secrets.PRODUCTIFY_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.PRODUCTIFY_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.PRODUCTIFY_KEY_PASSWORD }}
         run: |
-          if ! keytool -list -keystore "$PRODUCTIFY_KEYSTORE_FILE" -storepass "$STORE_PASS" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
-            echo "::error::Não foi possível abrir a chave: confirme PRODUCTIFY_KEYSTORE_PASSWORD e PRODUCTIFY_KEY_ALIAS (alias existente no .jks)."
+          # Diagnóstico sem nunca mostrar os valores dos segredos.
+          for v in STORE_PASS KEY_ALIAS KEY_PASS; do
+            val="${!v}"
+            if [ -z "$val" ]; then echo "::error::O segredo de $v está vazio."; fi
+            if [ "$val" != "$(printf '%s' "$val" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')" ]; then
+              echo "::warning::O segredo de $v tem espaços ou quebras de linha no início/fim."
+            fi
+          done
+          if ! out=$(keytool -list -keystore "$PRODUCTIFY_KEYSTORE_FILE" -storepass "$STORE_PASS" 2>&1); then
+            echo "::error::PRODUCTIFY_KEYSTORE_PASSWORD está errada (o ficheiro abre mas a palavra-passe não é aceite). keytool: $(echo "$out" | tail -1)"
             exit 1
           fi
-          echo "Chave de upload verificada."
+          aliases=$(echo "$out" | grep -E ', (PrivateKeyEntry|privatekeyentry)' | cut -d, -f1 | paste -sd ' ' -)
+          if ! keytool -list -keystore "$PRODUCTIFY_KEYSTORE_FILE" -storepass "$STORE_PASS" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::PRODUCTIFY_KEY_ALIAS não existe nesta chave. Aliases disponíveis: $aliases"
+            exit 1
+          fi
+          if ! out=$(keytool -certreq -keystore "$PRODUCTIFY_KEYSTORE_FILE" -storepass "$STORE_PASS" -alias "$KEY_ALIAS" -keypass "$KEY_PASS" -file /dev/null 2>&1); then
+            echo "::error::PRODUCTIFY_KEY_PASSWORD está errada (palavra-passe e alias da chave estão certos). keytool: $(echo "$out" | tail -1)"
+            exit 1
+          fi
+          echo "::notice::Chave de upload verificada (alias $KEY_ALIAS)."
 
       - name: Compilar o AAB assinado
         if: env.HAS_KEYSTORE == 'true'
