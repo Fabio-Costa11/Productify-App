@@ -29,6 +29,8 @@ data class CsvLabels(
  * - Começa com o BOM do UTF-8, para o Excel reconhecer os acentos.
  * - Linhas terminadas em CRLF e campos com o separador, aspas ou quebras de linha entre aspas (RFC 4180).
  * - O separador é configurável: o Excel em português espera ';' (a vírgula é o separador decimal).
+ * - Títulos e categorias que comecem por =, +, -, @ (ou tabulação/CR) levam um ' à frente, para a folha de
+ *   cálculo não os tratar como fórmulas. As outras colunas são geradas pela app (datas e rótulos).
  */
 class TaskCsvExporter(
     private val labels: CsvLabels,
@@ -58,9 +60,9 @@ class TaskCsvExporter(
                 builder,
                 listOf(
                     labels.statusPending,
-                    task.title,
+                    protectFormula(task.title),
                     priorityLabel(task.priority),
-                    task.categoryId?.let { categoryNames[it] }.orEmpty(),
+                    protectFormula(task.categoryId?.let { categoryNames[it] }.orEmpty()),
                     dateTimeFormat.format(Instant.ofEpochMilli(task.creationDate)),
                     task.dueDate?.let { dateFormat.format(Instant.ofEpochMilli(it)) }.orEmpty(),
                     if (task.hasReminder && task.dueDate != null) labels.yes else labels.no,
@@ -73,7 +75,7 @@ class TaskCsvExporter(
                 builder,
                 listOf(
                     labels.statusCompleted,
-                    completed.title,
+                    protectFormula(completed.title),
                     "", "", "", "", "",
                     dateTimeFormat.format(Instant.ofEpochMilli(completed.completionDate))
                 )
@@ -103,7 +105,15 @@ class TaskCsvExporter(
         return if (needsQuotes) "\"" + field.replace("\"", "\"\"") + "\"" else field
     }
 
+    /**
+     * Texto escrito pelo utilizador que começa como uma fórmula (=, +, -, @, tabulação ou CR) leva um ' à frente:
+     * o Excel e o LibreOffice mostram-no como texto em vez de o calcular (injeção de fórmulas em CSV).
+     */
+    internal fun protectFormula(text: String): String =
+        if (text.isNotEmpty() && text[0] in FORMULA_START) "'$text" else text
+
     companion object {
         const val BOM = "\uFEFF"
+        private val FORMULA_START = setOf('=', '+', '-', '@', '\t', '\r')
     }
 }

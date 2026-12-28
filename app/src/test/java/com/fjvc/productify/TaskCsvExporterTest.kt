@@ -65,6 +65,34 @@ class TaskCsvExporterTest {
     }
 
     @Test
+    fun titlesAndCategoriesStartingLikeFormulas_getAnApostrophe() {
+        val tasks = listOf(
+            Task(id = "t1", title = "=HYPERLINK(\"http://x\")", priority = Priority.HIGH, categoryId = "c1", creationDate = created),
+            Task(id = "t2", title = "+351 912", priority = Priority.HIGH, creationDate = created + 1),
+            Task(id = "t3", title = "-5 kg", priority = Priority.HIGH, creationDate = created + 2),
+            Task(id = "t4", title = "@reunião", priority = Priority.HIGH, creationDate = created + 3)
+        )
+        val completed = listOf(CompletedTask("d1", "=1+1", created))
+
+        val lines = exporter.toCsv(tasks, listOf(Category("c1", "@casa")), completed).lines()
+
+        // the title with quotes is also quoted (RFC 4180); the apostrophe goes inside the quotes
+        assertThat(lines[1]).isEqualTo("Por fazer,\"'=HYPERLINK(\"\"http://x\"\")\",Alta,'@casa,2026-01-01 10:30,,Não,")
+        assertThat(lines[2]).startsWith("Por fazer,'+351 912,")
+        assertThat(lines[3]).startsWith("Por fazer,'-5 kg,")
+        assertThat(lines[4]).startsWith("Por fazer,'@reunião,")
+        assertThat(lines[5]).isEqualTo("Concluída,'=1+1,,,,,,2026-01-01 10:30")
+    }
+
+    @Test
+    fun protectFormula_leavesOtherTextAndFormulaSignsInTheMiddleUnchanged() {
+        assertThat(exporter.protectFormula("Pagar 50 = renda")).isEqualTo("Pagar 50 = renda")
+        assertThat(exporter.protectFormula("email@exemplo.pt")).isEqualTo("email@exemplo.pt")
+        assertThat(exporter.protectFormula("")).isEqualTo("")
+        assertThat(exporter.protectFormula("\tx")).isEqualTo("'\tx")
+    }
+
+    @Test
     fun escape_plainFieldIsUnchanged() {
         assertThat(exporter.escape("Ler 10 páginas")).isEqualTo("Ler 10 páginas")
         assertThat(exporter.escape("")).isEqualTo("")
