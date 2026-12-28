@@ -15,6 +15,12 @@ name: Release
 on:
   release:
     types: [ published ]
+  # Para repetir numa Release que já existe: Actions > Release > Run workflow, com a tag (ex.: v1.1.0).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de uma Release já publicada (ex.: v1.1.0)'
+        required: true
 
 permissions:
   contents: write
@@ -27,7 +33,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: ${{ github.event.release.tag_name }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
       HAS_KEYSTORE: ${{ secrets.PRODUCTIFY_KEYSTORE_BASE64 != '' }}
       HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
 
@@ -59,8 +65,24 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.PRODUCTIFY_KEYSTORE_BASE64 }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          # Tolera quebras de linha e espaços que entram ao colar o texto no segredo.
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 --decode > "$RUNNER_TEMP/upload.jks"; then
+            echo "::error::O segredo PRODUCTIFY_KEYSTORE_BASE64 não é base64 válido. Volte a gerá-lo a partir do ficheiro .jks."
+            exit 1
+          fi
           echo "PRODUCTIFY_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - name: Verificar a chave de upload
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          STORE_PASS: ${{ secrets.PRODUCTIFY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PRODUCTIFY_KEY_ALIAS }}
+        run: |
+          if ! keytool -list -keystore "$PRODUCTIFY_KEYSTORE_FILE" -storepass "$STORE_PASS" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::Não foi possível abrir a chave: confirme PRODUCTIFY_KEYSTORE_PASSWORD e PRODUCTIFY_KEY_ALIAS (alias existente no .jks)."
+            exit 1
+          fi
+          echo "Chave de upload verificada."
 
       - name: Compilar o AAB assinado
         if: env.HAS_KEYSTORE == 'true'
