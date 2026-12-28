@@ -75,9 +75,8 @@ data class Habit(
      * Sim/Não precisa de 1; Quantitativo precisa de chegar a [goal] (por dia nos diários, somando a semana nos semanais).
      */
     fun completedPeriods(zone: ZoneId = ZoneId.systemDefault()): Set<Long> {
-        val needed = if (type == HabitType.YES_NO) 1 else goal.coerceAtLeast(1)
         return checkIns.groupingBy { periodIndex(it, zone) }.eachCount()
-            .filterValues { it >= needed }
+            .filterValues { it >= neededPerPeriod }
             .keys
     }
 }

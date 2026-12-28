@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.fjvc.productify.databinding.HabitItemBinding
 import com.google.android.material.color.MaterialColors
 import java.text.SimpleDateFormat
-import java.util.Calendar
+import java.time.ZoneId
 import java.util.Locale
 
 class HabitAdapter(
@@ -50,13 +50,14 @@ class HabitAdapter(
             
             itemView.setOnClickListener { onItemClick(habit) }
             
-            val todayProgress = countCheckInsToday(habit.checkIns)
+            // Progresso do período do hábito: hoje nos diários, esta semana (segunda a domingo) nos semanais.
+            val progress = habit.currentPeriodProgress()
 
             if (habit.type == HabitType.YES_NO) {
                 binding.checkInButton.visibility = View.VISIBLE
                 binding.quantitativeControls.visibility = View.GONE
                 
-                val isCheckedIn = todayProgress > 0
+                val isCheckedIn = habit.isCurrentPeriodDone()
                 updateCheckInButton(isCheckedIn)
                 binding.checkInButton.setOnClickListener {
                     if (!isCheckedIn) onCheckInClick(habit)
@@ -66,7 +67,7 @@ class HabitAdapter(
                 binding.checkInButton.visibility = View.GONE
                 binding.quantitativeControls.visibility = View.VISIBLE
 
-                binding.progressText.text = context.getString(R.string.habit_progress_format, todayProgress, habit.goal)
+                binding.progressText.text = context.getString(R.string.habit_progress_format, progress, habit.goal)
                 binding.incrementButton.setOnClickListener { onIncrementClick(habit) }
                 binding.decrementButton.setOnClickListener { onDecrementClick(habit) }
             }
@@ -93,35 +94,18 @@ class HabitAdapter(
             }
         }
 
-        private fun countCheckInsToday(checkIns: List<Long>): Int {
-            val today = Calendar.getInstance()
-            return checkIns.count {
-                val checkInCal = Calendar.getInstance().apply { timeInMillis = it }
-                today.get(Calendar.YEAR) == checkInCal.get(Calendar.YEAR) &&
-                today.get(Calendar.DAY_OF_YEAR) == checkInCal.get(Calendar.DAY_OF_YEAR)
-            }
-        }
-        
         private fun updateWeeklyProgress(habit: Habit) {
             binding.weekProgressView.removeAllViews()
-            // Inicial do dia na língua do telemóvel: D S T Q Q S S em português, S M T W T F S em inglês
+            // Semana de segunda a domingo, como as sequências. Inicial do dia na língua do telemóvel:
+            // S T Q Q S S D em português, M T W T F S S em inglês.
             val dayInitial = SimpleDateFormat("EEEEE", Locale.getDefault())
-            val today = Calendar.getInstance()
-            val startOfWeek = today.clone() as Calendar
-            startOfWeek.firstDayOfWeek = Calendar.SUNDAY
-            startOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
-            
-            val progressByDay = habit.checkIns.groupBy { dayIndex(it) }.mapValues { it.value.size }
+            val zone = ZoneId.systemDefault()
 
-            for (i in 0..6) {
-                val day = startOfWeek.clone() as Calendar
-                day.add(Calendar.DAY_OF_WEEK, i)
+            for (day in habit.weekStrip(zone = zone)) {
                 val dayTextView = LayoutInflater.from(itemView.context).inflate(R.layout.day_of_week, binding.weekProgressView, false) as TextView
-                dayTextView.text = dayInitial.format(day.time)
-                
-                val progress = progressByDay[dayIndex(day.timeInMillis)] ?: 0
+                dayTextView.text = dayInitial.format(day.date.atStartOfDay(zone).toInstant().toEpochMilli())
 
-                if (progress >= habit.goal) {
+                if (day.marked) {
                     dayTextView.setBackgroundResource(R.drawable.day_checked_background)
                     dayTextView.setTextColor(MaterialColors.getColor(dayTextView, com.google.android.material.R.attr.colorOnPrimary))
                 } else {
