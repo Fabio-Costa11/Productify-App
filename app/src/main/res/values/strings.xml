@@ -26,6 +26,7 @@
     <string name="toast_habit_check_in_success">Check-in feito!</string>
     <string name="toast_habit_check_in_failed">Já fez check-in hoje.</string>
     <string name="toast_error_task_id_not_found">Erro: ID da tarefa não encontrado.</string>
+    <string name="toast_task_no_longer_exists">Esta tarefa já não existe.</string>
     <string name="toast_error_habit_id_not_found">Erro: ID do hábito não encontrado.</string>
     <string name="toast_habit_added">Hábito \'%1$s\' adicionado!</string>
 

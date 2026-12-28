@@ -60,7 +60,14 @@ class EditTaskActivity : AppCompatActivity() {
         }
         
         taskViewModel.getTaskById(taskId).observe(this) { task ->
-            if (task != null && currentTask == null) {
+            if (isFinishing) return@observe
+            if (task == null) {
+                // Já não existe (ex.: concluída pelo widget ou apagada entretanto): não há nada para editar.
+                Toast.makeText(this, getString(R.string.toast_task_no_longer_exists), Toast.LENGTH_LONG).show()
+                finish()
+                return@observe
+            }
+            if (currentTask == null) {
                 currentTask = task
                 selectedCategoryId = task.categoryId
                 selectedDueDate = task.dueDate
