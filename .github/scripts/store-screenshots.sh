@@ -21,6 +21,10 @@ adb shell am broadcast -a com.android.systemui.demo -e command notifications -e 
 
 mkdir -p store-screenshots
 for LOCALE in pt-PT en-US; do
+  # Língua da app definida pelo sistema antes de o processo arrancar (mais fiável do que mudá-la dentro do teste).
+  adb shell am force-stop "$PKG"
+  adb shell cmd locale set-app-locales "$PKG" --user current --locales "$LOCALE"
+  sleep 2
   adb shell am instrument -w \
     -e class com.fjvc.productify.store.StoreScreenshotsTest \
     -e storeScreenshots true \
