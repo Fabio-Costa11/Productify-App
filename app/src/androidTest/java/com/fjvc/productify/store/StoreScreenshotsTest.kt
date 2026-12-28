@@ -5,13 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.room.Room
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.matcher.ViewMatchers.withId
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fjvc.productify.ALL_MIGRATIONS
@@ -66,24 +62,22 @@ class StoreScreenshotsTest {
                 context.packageName, Manifest.permission.POST_NOTIFICATIONS
             )
         }
-        instrumentation.runOnMainSync {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale))
-        }
         StoreScreenshotPrefs.prepare(context)
         seedDemoData()
     }
 
     @Test
     fun captureStoreScreens() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             settle()
             capture("1-tarefas")
 
-            onView(withId(R.id.navigation_habits)).perform(click())
+            // Muda de separador pela própria barra, sem Espresso: não depende de a janela ter o foco.
+            scenario.onActivity { it.findViewById<BottomNavigationView>(R.id.bottom_nav_view).selectedItemId = R.id.navigation_habits }
             settle()
             capture("2-habitos")
 
-            onView(withId(R.id.navigation_stats)).perform(click())
+            scenario.onActivity { it.findViewById<BottomNavigationView>(R.id.bottom_nav_view).selectedItemId = R.id.navigation_stats }
             settle(2500) // animação do gráfico
             capture("3-estatisticas")
         }
