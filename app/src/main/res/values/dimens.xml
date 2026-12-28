@@ -2,4 +2,9 @@
 <resources>
     <!-- Cantos do widget "Hoje"; a partir do Android 12 usa o raio do sistema (values-v31). -->
     <dimen name="widget_corner_radius">16dp</dimen>
+
+    <!-- Indicador de página do ecrã de boas-vindas -->
+    <dimen name="onboarding_dot_size">8dp</dimen>
+    <dimen name="onboarding_dot_active_width">24dp</dimen>
+    <dimen name="onboarding_dot_gap">4dp</dimen>
 </resources>
