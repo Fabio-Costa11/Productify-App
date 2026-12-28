@@ -47,11 +47,11 @@ class TaskViewModelTest {
             publish()
         }
 
-        override suspend fun update(task: Task) {
-            if (task.id in stored) {
-                stored[task.id] = task
-                publish()
-            }
+        override suspend fun update(task: Task): Int {
+            if (task.id !in stored) return 0
+            stored[task.id] = task
+            publish()
+            return 1
         }
 
         override suspend fun delete(task: Task) {
@@ -355,6 +355,20 @@ class TaskViewModelTest {
         viewModel.updateTask(reportHigh.copy(hasReminder = false))
 
         assertThat(alarms.events).containsExactly(Cancelled(TaskReminders.requestCode(reportHigh)))
+    }
+
+    @Test
+    fun updateTask_taskNoLongerExists_savesNothingAndLeavesAlarmsAlone() {
+        val viewModel = createViewModel()
+        val gone = Task(
+            id = "gone", title = "Já concluída", priority = Priority.HIGH,
+            dueDate = millis("2026-07-10T20:15:00Z"), hasReminder = true
+        )
+
+        viewModel.updateTask(gone)
+
+        assertThat(taskDao.tasks.map { it.id }).doesNotContain("gone")
+        assertThat(alarms.events).isEmpty()
     }
 
     // ---------- Complete ----------

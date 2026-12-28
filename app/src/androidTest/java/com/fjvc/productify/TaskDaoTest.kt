@@ -71,16 +71,18 @@ class TaskDaoTest : DatabaseTest() {
         taskDao.insert(report)
         val edited = report.copy(title = "Relatório final", priority = Priority.MEDIUM, dueDate = null)
 
-        taskDao.update(edited)
+        val changed = taskDao.update(edited)
 
+        assertThat(changed).isEqualTo(1)
         assertThat(taskDao.getTaskById("t1").getOrAwaitValue()).isEqualTo(edited)
         assertThat(taskDao.getAllTasks().getOrAwaitValue()).hasSize(1)
     }
 
     @Test
     fun updateNonexistentTask_doesNotCreateIt() = runTest {
-        taskDao.update(report)
+        val changed = taskDao.update(report)
 
+        assertThat(changed).isEqualTo(0)
         assertThat(taskDao.getAllTasks().getOrAwaitValue()).isEmpty()
     }
 
