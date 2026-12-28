@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   screenshots:
@@ -52,3 +52,18 @@ jobs:
         with:
           name: capturas-play-store
           path: store-screenshots/
+
+      # Também ficam no ramo "store-screenshots" (substituído a cada execução), para se poderem ver no GitHub
+      # e copiar para a ficha da loja ou para o README sem descarregar o artefacto.
+      - name: Publicar as capturas no ramo store-screenshots
+        if: success()
+        run: |
+          mkdir -p /tmp/shots && cp -r store-screenshots/pt-PT store-screenshots/en-US /tmp/shots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan store-screenshots
+          git rm -rq --cached . && git clean -fdxq -e store-screenshots
+          rm -rf store-screenshots && cp -r /tmp/shots store-screenshots
+          git add store-screenshots
+          git commit -qm "Capturas para a loja (${GITHUB_SHA::7})"
+          git push -f origin store-screenshots
