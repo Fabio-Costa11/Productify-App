@@ -111,6 +111,10 @@ class StatsFragment : Fragment() {
         showHabits(stats.habitStats)
     }
 
+    /** Em pt-PT o padrão "EEE" dá "terça", "domingo"…; no gráfico ficam só 3 letras ("Ter", "Dom"), como em inglês. */
+    private fun shortWeekday(text: String): String =
+        text.replace(".", "").take(3).replaceFirstChar { it.titlecase(Locale.getDefault()) }
+
     private fun updateChart(days: List<DayCount>) {
         val hasTasks = days.any { it.count > 0 }
         binding.tasksChartEmpty.isVisible = !hasTasks
@@ -120,7 +124,7 @@ class StatsFragment : Fragment() {
         val weekday = DateTimeFormatter.ofPattern("EEE", Locale.getDefault())
         val labels = days.mapIndexed { index, day ->
             if (index == days.lastIndex) getString(R.string.date_today)
-            else LocalDate.ofEpochDay(day.dayIndex).format(weekday).replace(".", "")
+            else shortWeekday(LocalDate.ofEpochDay(day.dayIndex).format(weekday))
         }
         val entries = days.mapIndexed { index, day -> BarEntry(index.toFloat(), day.count.toFloat()) }
 
