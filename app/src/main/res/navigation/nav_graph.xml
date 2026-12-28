@@ -16,6 +16,12 @@
         android:name="com.fjvc.productify.HabitsFragment"
         android:label="@string/title_habits"
         tools:layout="@layout/fragment_habits" />
+
+    <fragment
+        android:id="@+id/navigation_stats"
+        android:name="com.fjvc.productify.StatsFragment"
+        android:label="@string/title_stats"
+        tools:layout="@layout/fragment_stats" />
         
     <fragment
         android:id="@+id/navigation_settings"

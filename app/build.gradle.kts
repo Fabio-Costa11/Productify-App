@@ -20,8 +20,26 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Assinatura da versão de loja. As credenciais nunca ficam no repositório: vêm de variáveis de ambiente,
+    // que o workflow de Release preenche a partir dos segredos do GitHub. Sem elas (ex.: no Android Studio),
+    // o build de release continua a funcionar e assina-se como antes, em Build > Generate Signed Bundle.
+    val uploadKeystore = System.getenv("PRODUCTIFY_KEYSTORE_FILE")
+    signingConfigs {
+        if (uploadKeystore != null) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storePassword = System.getenv("PRODUCTIFY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PRODUCTIFY_KEY_ALIAS")
+                keyPassword = System.getenv("PRODUCTIFY_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (uploadKeystore != null) {
+                signingConfig = signingConfigs.getByName("upload")
+            }
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

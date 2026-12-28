@@ -45,8 +45,10 @@ class MainActivity : AppCompatActivity() {
 
         val bottomNavView: BottomNavigationView = findViewById(R.id.bottom_nav_view)
         NavigationUI.setupWithNavController(bottomNavView, navController)
-        // Os dois separadores da barra inferior são destinos de topo: sem seta de voltar.
-        appBarConfiguration = AppBarConfiguration(setOf(R.id.navigation_tasks, R.id.navigation_habits))
+        // Os separadores da barra inferior são destinos de topo: sem seta de voltar.
+        appBarConfiguration = AppBarConfiguration(
+            setOf(R.id.navigation_tasks, R.id.navigation_habits, R.id.navigation_stats)
+        )
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration)
 
         askNotificationPermission()
