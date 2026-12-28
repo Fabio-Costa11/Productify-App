@@ -85,6 +85,10 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+    <plurals name="habit_streak_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
     <string name="delete_habit_dialog_title">Delete Habit</string>
     <string name="delete_habit_dialog_message">Are you sure you want to delete the habit \'%1$s\'? This action cannot be undone.</string>
     
