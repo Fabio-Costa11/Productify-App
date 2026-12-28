@@ -4,6 +4,7 @@
     <!-- Navigation Titles -->
     <string name="title_tasks">Tasks</string>
     <string name="title_habits">Habits</string>
+    <string name="title_stats">Statistics</string>
 
     <!-- Toolbar Menu Titles -->
     <string name="menu_sort">Sort</string>
@@ -92,6 +93,22 @@
     <string name="delete_habit_dialog_title">Delete Habit</string>
     <string name="delete_habit_dialog_message">Are you sure you want to delete the habit \'%1$s\'? This action cannot be undone.</string>
     
+    <!-- Statistics Screen -->
+    <string name="stats_tasks_done_today">Tasks completed</string>
+    <string name="stats_habits_done_today">Habits done</string>
+    <string name="stats_habits_done_format">%1$d / %2$d</string>
+    <string name="stats_perfect_days">Perfect days in a row</string>
+    <string name="stats_last_7_days">Tasks completed in the last 7 days</string>
+    <string name="stats_chart_empty">No tasks completed this week yet. Finish one and watch the first bar grow! 💪</string>
+    <plurals name="stats_tasks_last_4_weeks">
+        <item quantity="one">%d task completed in the last 4 weeks</item>
+        <item quantity="other">%d tasks completed in the last 4 weeks</item>
+    </plurals>
+    <string name="stats_habits_empty">No habits yet. Create one in the Habits tab and follow your streaks here. 🌱</string>
+    <string name="stats_rate_daily">Last 30 days: %1$d%% (%2$d of %3$d days)</string>
+    <string name="stats_rate_weekly">Last 4 weeks: %1$d%% (%2$d of %3$d weeks)</string>
+    <string name="stats_rate_no_data">No data yet: log it once to get started.</string>
+
     <!-- Relative Dates (history headers and due dates) -->
     <string name="date_today">Today</string>
     <string name="date_yesterday">Yesterday</string>
