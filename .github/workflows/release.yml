@@ -65,8 +65,8 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.PRODUCTIFY_KEYSTORE_BASE64 }}
         run: |
-          # Tolera quebras de linha e espaços que entram ao colar o texto no segredo.
-          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 --decode > "$RUNNER_TEMP/upload.jks"; then
+          # Tolera quebras de linha, espaços e os cabeçalhos -----BEGIN/END----- do certutil do Windows.
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d '\r' | grep -v -- '-----' | tr -d ' \n\t' | base64 --decode > "$RUNNER_TEMP/upload.jks"; then
             echo "::error::O segredo PRODUCTIFY_KEYSTORE_BASE64 não é base64 válido. Volte a gerá-lo a partir do ficheiro .jks."
             exit 1
           fi
