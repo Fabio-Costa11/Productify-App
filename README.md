@@ -13,12 +13,13 @@ App Android de produtividade para gerir tarefas, acompanhar hábitos e manter o 
 ## Capturas de ecrã
 
 <p>
-  <img src="docs/screenshots/tarefas.png" width="200" alt="Lista de tarefas com prioridades, categorias e prazos">
-  <img src="docs/screenshots/habitos.png" width="200" alt="Lista de hábitos com progresso e check-ins">
-  <img src="docs/screenshots/habito-detalhe.png" width="200" alt="Detalhe de um hábito com sequências e calendário">
-  <img src="docs/screenshots/tema-escuro.png" width="200" alt="Lista de tarefas em tema escuro">
+  <img src="docs/screenshots/1-tarefas.png" width="200" alt="Lista de tarefas com prioridades, categorias e prazos">
+  <img src="docs/screenshots/2-habitos.png" width="200" alt="Hábitos com progresso, sequências e semana atual">
+  <img src="docs/screenshots/3-estatisticas.png" width="200" alt="Estatísticas: resumo de hoje e gráfico dos últimos 7 dias">
+  <img src="docs/screenshots/4-foco.png" width="200" alt="Temporizador de foco associado a uma tarefa">
 </p>
-<img src="docs/screenshots/tablet.png" width="420" alt="Ecrã de tarefas em tablet, interface em inglês">
+
+As capturas são geradas no emulador pelo workflow **Capturas para a loja**, com dados de demonstração; as versões em tamanho real (português e inglês) estão em [`docs/play-store/screenshots`](docs/play-store/screenshots).
 
 ## Funcionalidades
 
