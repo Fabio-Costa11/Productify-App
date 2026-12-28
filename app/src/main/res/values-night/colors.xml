@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget "Hoje" no tema escuro do sistema (o launcher usa o modo claro/escuro do telemóvel). -->
+    <color name="widget_background">@color/dark_background</color>
+    <color name="widget_item_background">@color/dark_cards</color>
+    <color name="widget_text_primary">@color/dark_text_primary</color>
+    <color name="widget_text_secondary">@color/dark_text_secondary</color>
+    <color name="widget_check">@color/dark_text_secondary</color>
+</resources>
