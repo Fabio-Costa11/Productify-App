@@ -1,6 +1,17 @@
-name: Release APK
+name: Release
 
-# Ao publicar uma Release (no GitHub: Releases > Draft a new release), compila o APK e anexa-o a essa Release.
+# Ao publicar uma Release no GitHub (Releases > Draft a new release, com uma tag como v1.1.0):
+#  1. anexa sempre um APK de demonstração (assinado com a chave de debug) para quem quer experimentar sem a loja;
+#  2. se os segredos da chave de upload existirem, compila o AAB assinado para a Play Store e anexa-o à Release;
+#  3. se também existir o segredo da conta de serviço do Google Play, envia o AAB para a faixa de produção
+#     como RASCUNHO. Nada fica público sem rever e enviar para revisão na Play Console.
+#
+# Segredos do repositório (Settings > Secrets and variables > Actions):
+#   PRODUCTIFY_KEYSTORE_BASE64    keystore de upload (.jks) em base64
+#   PRODUCTIFY_KEYSTORE_PASSWORD  palavra-passe do keystore
+#   PRODUCTIFY_KEY_ALIAS          alias da chave
+#   PRODUCTIFY_KEY_PASSWORD       palavra-passe da chave
+#   PLAY_SERVICE_ACCOUNT_JSON     (opcional) JSON da conta de serviço com acesso à app na Play Console
 on:
   release:
     types: [ published ]
@@ -9,10 +20,16 @@ permissions:
   contents: write
 
 jobs:
-  apk:
-    name: Compilar e publicar o APK
+  release:
+    name: Compilar e publicar
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+      HAS_KEYSTORE: ${{ secrets.PRODUCTIFY_KEYSTORE_BASE64 != '' }}
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
 
     steps:
       - name: Obter o código
@@ -25,16 +42,49 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      # APK de demonstração, assinado com a chave de debug gerada no runner.
-      - name: Compilar o APK
+      - name: Compilar o APK de demonstração
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Anexar o APK à Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
-          TAG="${{ github.event.release.tag_name }}"
           APK="Productify-${TAG}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "$APK"
           gh release upload "$TAG" "$APK" --clobber
+
+      - name: Preparar a chave de upload
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PRODUCTIFY_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "PRODUCTIFY_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - name: Compilar o AAB assinado
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          PRODUCTIFY_KEYSTORE_PASSWORD: ${{ secrets.PRODUCTIFY_KEYSTORE_PASSWORD }}
+          PRODUCTIFY_KEY_ALIAS: ${{ secrets.PRODUCTIFY_KEY_ALIAS }}
+          PRODUCTIFY_KEY_PASSWORD: ${{ secrets.PRODUCTIFY_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Anexar o AAB à Release
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          AAB="Productify-${TAG}.aab"
+          cp app/build/outputs/bundle/release/app-release.aab "$AAB"
+          gh release upload "$TAG" "$AAB" --clobber
+
+      - name: Enviar para a Play Console (produção, rascunho)
+        if: env.HAS_KEYSTORE == 'true' && env.HAS_PLAY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.fjvc.productify
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          mappingFile: app/build/outputs/mapping/release/mapping.txt
+          track: production
+          status: draft
+
+      - name: Apagar a chave do runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
