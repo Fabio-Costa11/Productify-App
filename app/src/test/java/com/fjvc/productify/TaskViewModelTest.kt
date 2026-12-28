@@ -101,7 +101,8 @@ class TaskViewModelTest {
         override fun getAllCategories(): LiveData<List<Category>> = live
     }
 
-    private class FakeCompletedTaskDao : CompletedTaskDao {
+    /** Shares the task list with [taskDao], like the real tables: completing a task removes it from there. */
+    private class FakeCompletedTaskDao(private val taskDao: FakeTaskDao) : CompletedTaskDao {
         val completed = mutableListOf<CompletedTask>()
 
         override suspend fun insert(completedTask: CompletedTask) {
@@ -118,6 +119,10 @@ class TaskViewModelTest {
         }
 
         override fun getAllCompletedTasks(): LiveData<List<CompletedTask>> = MutableLiveData(completed.toList())
+
+        override suspend fun deleteTask(task: Task) {
+            taskDao.delete(task)
+        }
     }
 
     private data class Scheduled(val requestCode: Int, val title: String, val content: String, val time: Long)
@@ -167,7 +172,7 @@ class TaskViewModelTest {
     fun setUp() {
         taskDao = FakeTaskDao(listOf(reportHigh, shoppingLow, emailMedium, meetingHigh))
         categoryDao = FakeCategoryDao(listOf(work, home))
-        completedTaskDao = FakeCompletedTaskDao()
+        completedTaskDao = FakeCompletedTaskDao(taskDao)
         alarms = FakeAlarms()
     }
 

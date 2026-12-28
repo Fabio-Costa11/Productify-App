@@ -69,15 +69,16 @@ class CompletedTaskDaoTest : DatabaseTest() {
     }
 
     @Test
-    fun completeTaskAsInViewModel_movesItFromBoardToHistory() = runTest {
-        // Same sequence as TaskViewModel.completeTask(): saves to history and deletes the task
+    fun completeTask_movesItFromBoardToHistory() = runTest {
+        // What TaskViewModel.completeTask() and the widget do, in one transaction
         val task = Task(id = "t1", title = "Enviar fatura", priority = Priority.HIGH)
+        val other = Task(id = "t2", title = "Outra", priority = Priority.LOW)
         db.taskDao().insert(task)
+        db.taskDao().insert(other)
 
-        completedTaskDao.insert(CompletedTask(id = task.id, title = task.title, completionDate = 1_767_398_400_000L))
-        db.taskDao().delete(task)
+        completedTaskDao.completeTask(task)
 
-        assertThat(db.taskDao().getAllTasks().getOrAwaitValue()).isEmpty()
+        assertThat(db.taskDao().getAllTasks().getOrAwaitValue()).containsExactly(other)
         val history = completedTaskDao.getAllCompletedTasks().getOrAwaitValue()
         assertThat(history.map { it.id to it.title }).containsExactly("t1" to "Enviar fatura")
     }

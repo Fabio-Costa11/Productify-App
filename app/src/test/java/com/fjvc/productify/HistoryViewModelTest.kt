@@ -73,6 +73,8 @@ class HistoryViewModelTest {
         }
 
         override fun getAllCompletedTasks(): LiveData<List<CompletedTask>> = live
+
+        override suspend fun deleteTask(task: Task) = Unit
     }
 
     private lateinit var originalLocale: Locale

@@ -48,7 +48,7 @@ class TodayWidgetReceiver : BroadcastReceiver() {
         // Já concluída (ex.: dois toques seguidos) ou apagada: não há nada a fazer.
         val task = taskDao.findTaskById(taskId) ?: return
         TaskReminders(context).cancel(task)
-        recordTaskCompletion(task, taskDao, dependencies.completedTaskDao())
+        recordTaskCompletion(task, dependencies.completedTaskDao())
     }
 
     companion object {

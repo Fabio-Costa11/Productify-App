@@ -67,7 +67,7 @@ class TaskViewModel @Inject constructor(
     fun completeTask(task: Task) {
         reminders.cancel(task)
         viewModelScope.launch {
-            recordTaskCompletion(task, taskDao, completedTaskDao)
+            recordTaskCompletion(task, completedTaskDao)
         }
     }
 
