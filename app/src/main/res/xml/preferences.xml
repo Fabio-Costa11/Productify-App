@@ -23,7 +23,25 @@
             app:title="@string/clear_history_title"
             app:summary="@string/clear_history_summary"
             app:icon="@drawable/ic_delete_sweep"/>
-            
+
+        <Preference
+            app:key="pref_export_backup"
+            app:title="@string/backup_export_title"
+            app:summary="@string/backup_export_summary"
+            app:icon="@drawable/ic_backup_export"/>
+
+        <Preference
+            app:key="pref_import_backup"
+            app:title="@string/backup_import_title"
+            app:summary="@string/backup_import_summary"
+            app:icon="@drawable/ic_backup_import"/>
+
+        <Preference
+            app:key="pref_export_csv"
+            app:title="@string/csv_export_title"
+            app:summary="@string/csv_export_summary"
+            app:icon="@drawable/ic_csv"/>
+
     </PreferenceCategory>
 
 </PreferenceScreen>
