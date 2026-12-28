@@ -42,6 +42,9 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      # O APK de demonstração é assinado com a chave de debug do runner, não com a chave da Play Store:
+      # não instala por cima da versão da loja (o Android recusa uma assinatura diferente). Quem o quiser
+      # experimentar com a versão da loja instalada tem de a desinstalar primeiro (e perde os dados).
       - name: Compilar o APK de demonstração
         run: ./gradlew assembleDebug --no-daemon
 
@@ -76,7 +79,9 @@ jobs:
 
       - name: Enviar para a Play Console (produção, rascunho)
         if: env.HAS_KEYSTORE == 'true' && env.HAS_PLAY == 'true'
-        uses: r0adkll/upload-google-play@v1
+        # Fixado por SHA (tag v1 = v1.1.5): uma tag pode ser movida, um commit não. Para atualizar, ver o commit da
+        # tag nova (git ls-remote https://github.com/r0adkll/upload-google-play.git 'refs/tags/v1*') e trocar aqui.
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.fjvc.productify
@@ -84,6 +89,9 @@ jobs:
           mappingFile: app/build/outputs/mapping/release/mapping.txt
           track: production
           status: draft
+          # A app usa publicação gerida na Play Console: as alterações ficam por enviar para revisão,
+          # para serem revistas e enviadas à mão.
+          changesNotSentForReview: true
 
       - name: Apagar a chave do runner
         if: always()
