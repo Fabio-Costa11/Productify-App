@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fjvc.productify.databinding.ActivityCategorySelectionBinding
@@ -64,7 +64,7 @@ class CategorySelectionActivity : AppCompatActivity() {
     }
     
     private fun showDeleteConfirmationDialog(category: Category) {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.delete_category_dialog_title)
             .setMessage(getString(R.string.delete_category_dialog_message, category.name))
             .setPositiveButton(R.string.delete) { _, _ ->

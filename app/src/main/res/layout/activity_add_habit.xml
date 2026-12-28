@@ -36,9 +36,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="4dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -47,7 +45,7 @@
                     android:padding="16dp">
 
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/habit_name_hint">
@@ -75,7 +73,7 @@
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/freq_daily_chip"
-                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/daily"
@@ -83,7 +81,7 @@
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/freq_weekly_chip"
-                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/weekly" />
@@ -119,7 +117,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/goal_input_layout"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"

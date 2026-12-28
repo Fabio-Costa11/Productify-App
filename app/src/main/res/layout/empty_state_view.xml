@@ -1,35 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Estado vazio comum a Tarefas, Hábitos, Histórico e Estatísticas: ícone num círculo, título,
+     frase de ajuda e, onde fizer sentido, um botão de ação (escondido por omissão). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="32dp">
+    android:paddingStart="32dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="32dp"
+    android:paddingBottom="24dp">
 
-    <ImageView
-        android:id="@+id/empty_state_image"
-        android:layout_width="128dp"
-        android:layout_height="128dp"
-        android:layout_marginBottom="24dp"
-        tools:src="@drawable/ic_empty_state_tasks"/>
+    <FrameLayout
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_empty_state_icon">
+
+        <ImageView
+            android:id="@+id/empty_state_image"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            app:tint="?attr/colorOnPrimaryContainer"
+            tools:src="@drawable/ic_empty_state_tasks" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/empty_state_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceHeadline5"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceHeadline6"
+        android:textColor="?android:attr/textColorPrimary"
         android:textStyle="bold"
-        tools:text="Tudo em dia!"/>
+        tools:text="Tudo em dia!" />
 
     <TextView
         android:id="@+id/empty_state_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:textAlignment="center"
-        android:textAppearance="?attr/textAppearanceBody1"
-        android:textColor="?attr/android:textColorSecondary"
-        tools:text="Toque em + para adicionar uma nova tarefa."/>
+        android:gravity="center"
+        android:maxWidth="320dp"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="Adicione uma tarefa para organizar o seu dia." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/empty_state_action"
+        style="@style/Widget.Material3.Button.TonalButton.Icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_add"
+        tools:text="Adicionar tarefa"
+        tools:visibility="visible" />
 
 </LinearLayout>

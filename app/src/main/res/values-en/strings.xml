@@ -61,11 +61,11 @@
 
     <!-- Tasks Screen -->
     <string name="tasks_empty_title">All caught up!</string>
-    <string name="tasks_empty_message">Tap + to add a new task and organize your day.</string>
+    <string name="tasks_empty_message">Add a task to organize your day.</string>
 
     <!-- Habits Screen -->
     <string name="habits_empty_title">Build Good Habits</string>
-    <string name="habits_empty_message">Tap + to add your first habit and start your journey.</string>
+    <string name="habits_empty_message">Add your first habit and start building streaks.</string>
     <string name="add_habit_title">New Habit</string>
     <string name="edit_habit_title">Edit Habit</string>
     <string name="habit_name_hint">Habit Name</string>
@@ -104,7 +104,7 @@
         <item quantity="one">%d task completed in the last 4 weeks</item>
         <item quantity="other">%d tasks completed in the last 4 weeks</item>
     </plurals>
-    <string name="stats_habits_empty">No habits yet. Create one in the Habits tab and follow your streaks here. 🌱</string>
+    <string name="stats_habits_empty">Create a habit to follow your streaks here.</string>
     <string name="stats_rate_daily">Last 30 days: %1$d%% (%2$d of %3$d days)</string>
     <string name="stats_rate_weekly">Last 4 weeks: %1$d%% (%2$d of %3$d weeks)</string>
     <string name="stats_rate_no_data">No data yet: log it once to get started.</string>
@@ -206,4 +206,34 @@
     <string name="widget_today_preview_task_1">Send the report</string>
     <string name="widget_today_preview_task_2">Pay the electricity bill</string>
     <string name="widget_today_preview_task_3">Call the dentist</string>
+
+    <!-- Empty states -->
+    <string name="empty_action_add_task">Add task</string>
+    <string name="empty_action_add_habit">Add habit</string>
+    <string name="stats_habits_empty_title">No habits yet</string>
+
+    <!-- Welcome screen (first launch) -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_title_1">Tasks, habits and focus in one place</string>
+    <string name="onboarding_message_1">Plan your day with tasks and reminders, build habits with streaks and concentrate with focus mode.</string>
+    <string name="onboarding_title_2">Private by design</string>
+    <string name="onboarding_message_2">No account and no ads. Your data stays on your phone: Productify doesn\'t collect or send it.</string>
+    <string name="onboarding_title_3">Widget and backups</string>
+    <string name="onboarding_message_3">See today\'s tasks on your home screen with the widget and, in Settings &gt; Data, back up your data whenever you like.</string>
+    <string name="onboarding_notifications_note">To get your task reminders, Productify will ask for permission to send notifications.</string>
+
+    <!-- Settings: system colors and "About" -->
+    <string name="dynamic_colors_title">System colors (Material You)</string>
+    <string name="dynamic_colors_summary">Uses the colors of your wallpaper. When off, uses Productify\'s colors.</string>
+    <string name="about_category">About</string>
+    <string name="about_version_title">Version</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_summary">Productify doesn\'t collect or send any data. No account, no ads: everything stays on your phone.</string>
+    <string name="about_source_title">Source code</string>
+    <string name="about_source_summary">View the code on GitHub</string>
+    <string name="about_rate_title">Rate on Google Play</string>
+    <string name="about_rate_summary">Enjoying Productify? Leave a review.</string>
+    <string name="about_link_error">Couldn\'t open the link.</string>
 </resources>

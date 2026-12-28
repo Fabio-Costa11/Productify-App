@@ -39,6 +39,7 @@ class TasksFragment : Fragment() {
         _binding = FragmentTasksBinding.inflate(inflater, container, false)
         setupRecyclerView()
         setupFab()
+        setupEmptyState()
         observeViewModels()
         return binding.root
     }
@@ -76,22 +77,28 @@ class TasksFragment : Fragment() {
     }
 
     private fun setupFab() {
-        binding.fabAddTask.setOnClickListener {
-            startActivity(Intent(requireContext(), AddTaskActivity::class.java))
-        }
+        binding.fabAddTask.setOnClickListener { openAddTask() }
+    }
+
+    private fun setupEmptyState() {
+        binding.emptyStateLayout.bind(
+            icon = R.drawable.ic_empty_state_tasks,
+            title = R.string.tasks_empty_title,
+            message = R.string.tasks_empty_message,
+            actionText = R.string.empty_action_add_task,
+            onAction = ::openAddTask
+        )
+    }
+
+    private fun openAddTask() {
+        startActivity(Intent(requireContext(), AddTaskActivity::class.java))
     }
 
     private fun observeViewModels() {
         taskViewModel.filteredTasksWithCategory.observe(viewLifecycleOwner) { tasksWithCategory ->
             val isEmpty = tasksWithCategory.isEmpty()
-            binding.emptyStateLayout.root.isVisible = isEmpty
+            binding.emptyStateLayout.root.setVisibleWithFade(isEmpty)
             binding.recyclerViewTasks.isVisible = !isEmpty
-
-            if (isEmpty) {
-                binding.emptyStateLayout.emptyStateImage.setImageResource(R.drawable.ic_empty_state_tasks)
-                binding.emptyStateLayout.emptyStateTitle.text = getString(R.string.tasks_empty_title)
-                binding.emptyStateLayout.emptyStateMessage.text = getString(R.string.tasks_empty_message)
-            }
             taskAdapter.submitList(tasksWithCategory)
         }
     }

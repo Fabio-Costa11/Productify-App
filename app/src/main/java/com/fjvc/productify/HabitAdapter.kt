@@ -1,14 +1,16 @@
 package com.fjvc.productify
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.fjvc.productify.databinding.HabitItemBinding
+import com.google.android.material.color.MaterialColors
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -76,15 +78,18 @@ class HabitAdapter(
         }
         
         private fun updateCheckInButton(isCheckedIn: Boolean) {
-            val context = itemView.context
+            // Cores do tema (marca ou Material You), para ficar bem nos modos claro e escuro.
+            val button = binding.checkInButton
+            val primary = MaterialColors.getColor(button, androidx.appcompat.R.attr.colorPrimary)
             if (isCheckedIn) {
-                binding.checkInButton.setIconResource(R.drawable.ic_check)
-                binding.checkInButton.iconTint = ContextCompat.getColorStateList(context, R.color.white)
-                binding.checkInButton.backgroundTintList = ContextCompat.getColorStateList(context, R.color.flowtask_blue_main)
+                val onPrimary = MaterialColors.getColor(button, com.google.android.material.R.attr.colorOnPrimary)
+                button.setIconResource(R.drawable.ic_check)
+                button.iconTint = ColorStateList.valueOf(onPrimary)
+                button.backgroundTintList = ColorStateList.valueOf(primary)
             } else {
-                binding.checkInButton.setIconResource(R.drawable.ic_add)
-                binding.checkInButton.iconTint = ContextCompat.getColorStateList(context, R.color.flowtask_blue_main)
-                binding.checkInButton.backgroundTintList = ContextCompat.getColorStateList(context, R.color.light_background)
+                button.setIconResource(R.drawable.ic_add)
+                button.iconTint = ColorStateList.valueOf(primary)
+                button.backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             }
         }
 
@@ -118,10 +123,10 @@ class HabitAdapter(
 
                 if (progress >= habit.goal) {
                     dayTextView.setBackgroundResource(R.drawable.day_checked_background)
-                    dayTextView.setTextColor(ContextCompat.getColor(itemView.context, android.R.color.white))
+                    dayTextView.setTextColor(MaterialColors.getColor(dayTextView, com.google.android.material.R.attr.colorOnPrimary))
                 } else {
-                     dayTextView.setBackgroundResource(0)
-                    dayTextView.setTextColor(ContextCompat.getColor(itemView.context, android.R.color.darker_gray))
+                    dayTextView.setBackgroundResource(0)
+                    dayTextView.setTextColor(MaterialColors.getColor(dayTextView, android.R.attr.textColorSecondary))
                 }
                 binding.weekProgressView.addView(dayTextView)
             }

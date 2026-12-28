@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.preference.Preference
@@ -105,7 +106,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
     }
 
     private fun showClearHistoryConfirmationDialog() {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.clear_history_dialog_title)
             .setMessage(R.string.clear_history_dialog_message)
             .setPositiveButton(R.string.delete) { _, _ ->
@@ -124,7 +125,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             data.habits.size,
             data.completedTasks.size
         )
-        return AlertDialog.Builder(requireContext())
+        return MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.backup_import_dialog_title)
             .setMessage(message)
             .setPositiveButton(R.string.backup_import_confirm) { _, _ -> backupViewModel.confirmImport() }

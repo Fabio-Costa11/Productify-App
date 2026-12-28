@@ -17,10 +17,8 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
             app:navigationIcon="@drawable/ic_arrow_back"
-            app:title="@string/focus_mode_title"
-            app:titleTextColor="?attr/colorOnPrimary" />
+            app:title="@string/focus_mode_title" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -76,7 +74,7 @@
 
             <Button
                 android:id="@+id/stop_button"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
